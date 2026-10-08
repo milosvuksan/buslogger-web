@@ -1,0 +1,13 @@
+{
+  "models": [
+    "Neobus",
+    "BMC",
+    "Mercedes",
+    "Ikarbus",
+    "Solaris",
+    "Irisbus",
+    "Hess",
+    "Feniksbus"
+  ]
+}
+

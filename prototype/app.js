@@ -293,7 +293,7 @@ function settings(){
   modal('Settings',`<div class="profile"><span class="avatar">MK</span><div><strong>Mila K.</strong><small>Private sample logbook</small></div></div>
     <h3>Log details</h3>
     <p>Choose which fields appear first.</p>
-    ${['Minimum','Recommended','Detailed'].map((x,i)=>`<button class="choice" data-act="detail:${x}" aria-pressed="${detail===x}"><span>${x}<small>${['Line and boarding stop','Adds the vehicle number','Expands times and exit stop'][i]}</small></span>${detail===x?icon('circle-check'):''}</button>`).join('')}
+    ${['Minimum','Recommended','Detailed'].map((x,i)=>`<button class="choice" data-act="detail:${x}" aria-pressed="${detail===x}"><span>${x}<small>${['Line, make or model, and size','Adds the garage number and boarding stop','Expands times and exit stop'][i]}</small></span>${detail===x?icon('circle-check'):''}</button>`).join('')}
     <button class="option" data-act="nav:Community">${icon('users-round')} Community ${icon('chevron-right')}</button>
     <button class="option" data-act="reset">${icon('rotate-ccw')} Reset preview</button>
     <p class="hint">The sample clock is set to 16 December 2026 at 08:36. Only the theme is remembered after reload. Nearby stops use a sample location unless you choose Use my location. Your position stays in the open form.</p>`);
@@ -376,7 +376,10 @@ function closeLog(r,exitStop=''){
 }
 function editor(existing,prefill){
   const r=existing||{line:'',date:today,start:now,open:true,city:tab==='Routes'?routeCity:city===bg?bg:ns,mode:'Bus',kind:tab==='Logbook'&&kind==='Sightings'?'Sighting':'Ride',...prefill};
-  const minimum=detail==='Minimum'&&!r.bus;
+  const minimum=detail==='Minimum';
+  const deferNumber=minimum&&!r.bus;
+  const deferStop=minimum&&!r.from;
+  const boarding=stopField('<span id="from-label">Boarding stop</span>','from',r.from);
   const remove=existing?`<button class="remove-entry" aria-label="Delete ${r.kind.toLowerCase()}" data-act="remove:${r.id}">${icon('trash-2',17)}Delete</button>`:'';
   modal(existing?'Edit '+r.kind.toLowerCase():prefill?.toward?'Repeat commute':'Log entry',`<form id="editor">
     <div class="radios">${['Ride','Sighting'].map(k=>`<label><input type="radio" name="kind" value="${k}" ${checked(k===r.kind)}>${icon(k==='Ride'?'bus-front':'eye',17)} ${k}</label>`).join('')}</div>
@@ -388,13 +391,19 @@ function editor(existing,prefill){
     </div>
     <div class="pair identity">
       ${input('<span id="line-label">Line</span>','line',r.line,'placeholder="e.g. 3A" list="lines" maxlength="48" autofocus')}
-      ${input('<span id="bus-label">Garage number</span>','bus',r.bus,'placeholder="e.g. 1124" maxlength="16"')}
+      <label ${deferNumber?'hidden':''}><span id="bus-label">Garage number</span><input name="bus" value="${h(r.bus)}" placeholder="e.g. 1124" maxlength="16"></label>
+      ${deferNumber?'<button type="button" class="link" id="add-number">Add garage number</button>':''}
     </div>
-    <p class="helper" id="identity-help">Enter a line or a vehicle number. Either is enough.</p>
-    ${stopField('<span id="from-label">Boarding stop</span>','from',r.from)}
+    <p class="helper" id="identity-help"></p>
+    <div class="pair">
+      ${input('Make or model','model',r.model,'placeholder="Optional" maxlength="60"')}
+      <label>Bus size<select name="size">${selectOptions(['Unknown','Single','Double'],r.size||'Unknown')}</select></label>
+    </div>
+    ${deferStop?'':boarding}
     ${r.toward?input('Direction','toward',r.toward,'maxlength="120"'):''}
     <details id="timing" ${detail==='Detailed'||existing?'open':''}>
       <summary>Time and stops <span id="time-info"></span>${icon('chevron-down',16)}</summary>
+      ${deferStop?boarding:''}
       ${input('Date','date',r.date,'type="date" max="'+today+'" required')}
       <div class="pair">
         ${input('<span id="start-label">Boarded</span>','start',r.start,'type="time"')}
@@ -402,14 +411,14 @@ function editor(existing,prefill){
       </div>
       ${stopField('Exit stop','to',r.to)}
     </details>
-    <details id="vehicle">
-      <summary>Vehicle details ${icon('chevron-down',16)}</summary>
-      ${input('Model','model',r.model,'placeholder="Optional" maxlength="60"')}
-      <label>Bus size<select name="size">${selectOptions(['Unknown','Single','Double'],r.size||'Unknown')}</select></label>
-    </details>
     ${entryFields(r)}
   </form>`,submit(existing?'Save changes':'Save entry'),remove);
-  if(minimum)$('#vehicle').insertBefore($('#editor').elements.bus.parentElement,$('#vehicle label'));
+  if(deferNumber)$('#add-number').onclick=()=>{
+    const field=$('#editor').elements.bus;
+    field.parentElement.hidden=false;
+    $('#add-number').remove();
+    field.focus();
+  };
   bindEditor(r,false);
 }
 
@@ -470,7 +479,8 @@ function bindEditor(r,closing){
       f.line.maxLength=train?48:12;
       f.line.placeholder=train?'e.g. BG:1':v.city===ns?'e.g. 3A':'e.g. 95';
       $('#bus-label').textContent=train?'Train marking':'Garage number';
-      $('#identity-help').textContent=train?'Enter a corridor or train marking.':'Enter a line or a vehicle number. Either is enough.';
+      if($('#add-number'))$('#add-number').textContent=train?'Add train marking':'Add garage number';
+      $('#identity-help').textContent=train?'Enter a corridor or train marking.':'A line or garage number is enough.';
       $('#from-label').textContent=ride?'Boarding stop':'Spotted at';
       $('#start-label').textContent=ride?'Boarded':'Time';
       f.end.parentElement.hidden=!ride;

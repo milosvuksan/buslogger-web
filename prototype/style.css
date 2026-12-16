@@ -469,6 +469,11 @@ form .line-head{margin:0}
 #keep span{color:var(--slate);font-weight:400;font-size:13px;margin-left:auto}
 #kind-note{margin:0;color:var(--fact);line-height:1.4}
 #identity-help{margin-top:-5px}
+#add-number{align-self:end}
+@media(max-height:580px){
+  .modal-body:has(#editor){padding-block:10px}
+  #editor{row-gap:9px}
+}
 .repeat{display:flex;gap:10px;width:100%;padding:10px var(--pad);margin-top:12px;
   color:var(--deep);background:var(--sky);border-radius:var(--radius);border:1px solid var(--edge);min-height:56px}
 .repeat:hover{border-color:var(--blue)}

@@ -12,6 +12,11 @@ async function check(browser,width,theme){
   const action=key=>loc('[data-act="'+key+'"]:visible').first().click();
   const field=name=>loc('#editor [name="'+name+'"]');
   const submit=()=>loc('button[form=editor]').click();
+  async function chooseDetail(level){
+    await action('settings');
+    await action('detail:'+level);
+    await action('dismiss');
+  }
   const confirm=()=>loc('#confirm-remove').click();
   const undo=()=>loc('#toast button').click();
   async function shot(name){
@@ -23,6 +28,60 @@ async function check(browser,width,theme){
   try{
     await page.goto(process.env.PREVIEW_URL||pathToFileURL(__dirname+'/index.html').href);
     if(theme==='light')await action('theme');
+    await page.evaluate(()=>{
+      window.locationRequests=0;
+      Object.defineProperty(navigator,'geolocation',{value:{getCurrentPosition(){window.locationRequests++}}});
+    });
+    await chooseDetail('Minimum');
+    await action('add');
+    assert(await field('from').isHidden(),'Minimum should defer the boarding stop');
+    assert(await field('bus').isHidden());
+    for(const name of ['line','model','size'])assert(await field(name).isVisible(),name);
+    await field('line').fill('3A');
+    await field('model').fill('Solaris');
+    await field('size').selectOption('Single');
+    assert.equal(await loc('.nearby:visible,.map-open:visible,.locate:visible').count(),0);
+    assert.equal(await loc('.station-choice').count(),0);
+    assert(await field('size').evaluate(el=>el.getBoundingClientRect().bottom<=el.closest('.modal-body').getBoundingClientRect().bottom));
+    await shot('minimum-ride');
+    await loc('.radios label').last().click();
+    assert(await field('from').isHidden(),'Minimum should defer the sighting stop');
+    assert.equal(await page.evaluate(()=>window.locationRequests),0);
+    await loc('#add-number').click();
+    await field('bus').fill('9021');
+    await loc('#timing summary').click();
+    assert.equal(await loc('#from-label').innerText(),'Spotted at');
+    assert(await field('to').isHidden());
+    assert.match(await loc('[data-key=from] .near-toggle').innerText(),/3A/);
+    await loc('[data-key=from] .station-choice').first().click();
+    const selectedStop=await field('from').inputValue();
+    assert(selectedStop);
+    await loc('#timing summary').click();
+    await submit();
+    await loc('.recent .entry').filter({hasText:'#9021'}).click();
+    assert.equal(await field('from').inputValue(),selectedStop);
+    assert.equal(await field('size').inputValue(),'Single');
+    assert.equal(await field('model').inputValue(),'Solaris');
+    await action('dismiss');
+    await action('add');
+    await field('line').fill('8B');
+    await submit();
+    await loc('#parallel').click();
+    assert.match(await loc('.feature').innerText(),/8B/);
+    await action('reset');await chooseDetail('Minimum');
+    await action('nav:Routes');await action('route:0');await action('board:0:3');
+    assert(await field('from').isVisible());
+    assert.equal(await field('from').inputValue(),'Dunavski park');
+    await submit();
+    await loc('#parallel').click();
+    await action('reset');
+    for(const level of ['Detailed','Recommended']){
+      await chooseDetail(level);await action('add');
+      for(const name of ['line','model','size','bus','from'])assert(await field(name).isVisible(),level+' '+name);
+      assert.equal(await field('to').isVisible(),level==='Detailed');
+      await action('dismiss');
+    }
+    assert.deepEqual(errors,[]);
     const totals=await loc('.totals').innerText();
     await action('nav:Logbook');
     await loc('#kind').selectOption('Sightings');

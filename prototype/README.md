@@ -13,6 +13,12 @@ Use the sun or moon in the header to switch themes. The preview starts in dark m
 3. Search Logbook for a stop or vehicle. Open an entry, enter 23:55 and 00:10, and confirm **Exit next day**. Check its 15-minute duration in Logbook and review the totals in Stats.
 4. Switch to Belgrade and try BG Voz. Open Settings to compare Minimum, Recommended and Detailed logging. On phones, Community is also in Settings.
 
+## Which details appear first
+
+Choose **Minimum** to start with the line, make or model, and size. **Add garage number** opens an optional vehicle field. Expand **Time and stops** for boarding or sighting locations, nearby suggestions, the map, or times. A stop chosen in Routes or Repeat commute stays visible.
+
+**Recommended** also shows the garage number and boarding or sighting stop. **Detailed** expands time and exit fields for rides. You can save with just a line or a vehicle number at any level.
+
 ## Repeat, transfer and review
 
 - Choose **Repeat commute** on Overview. The list groups previous rides by line, direction and boarding stop. Wide screens also have direct shortcuts to the two most frequent choices. A repeat uses today's date and time and leaves the vehicle and exit blank.

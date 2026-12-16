@@ -81,6 +81,7 @@ function searchStops(pool,text){
 }
 function bindStops(form,record){
   let scope,pool,fix,locating=false,denied=false;
+  const deferred=form.elements.from?.closest('details');
   const inputs=[...form.querySelectorAll('.stop-field')].map(box=>{
     const field=box.querySelector('textarea');
     const key=field.name;
@@ -151,9 +152,11 @@ function bindStops(form,record){
     }};
   });
   function update(){
+    if(deferred&&!deferred.open)return;
     pool=stationOptions(scope,fix);
     for(const item of inputs)item.draw();
   }
+  deferred?.addEventListener('toggle',update);
   function locate(){
     if(fix){fix=null;update();return}
     locating=true;update();

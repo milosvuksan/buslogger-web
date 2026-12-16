@@ -52,11 +52,15 @@ Choose a level during setup, when creating an account or under **Settings → Lo
 
 | Level | Fields shown first |
 | --- | --- |
-| Minimum | Line, boarding stop, make or model, and size |
-| Recommended (default) | Also shows the garage number for suggestions and vehicle history |
-| Detailed | Also expands both times and the exit station. |
+| Minimum | Line, make or model, and size |
+| Recommended (default) | Adds garage number and boarding or sighting stop |
+| Detailed | Also expands both times and the exit station |
+
+A fresh **Minimum** ride or sighting shows no station picker and requests no location until you expand the station fields. Stops chosen in Routes or saved on an existing entry stay visible.
 
 All levels prefill the current boarding time. For a ride today without exit details, **Keep log open** is on by default. Turn it off to skip the reminder. Choose **Close log** on Overview or Logbook to fill the current exit time and suggest stops again. Confirm to update the same ride. Cancel keeps it open. Older incomplete entries and sightings stay closed.
+
+Use **Repeat commute** to start with the line and boarding stop of a completed ride. When boarding another bus, transfer to close the previous ride at the new boarding time, or keep both open. Close overnight rides separately.
 
 Expand the other fields whenever you need them. Changing levels preserves saved data. In **Logbook → Entries**, select a row to edit it. Switch to **By vehicle** for vehicle history. Logs without a vehicle number stay separate and count toward activity without adding to the vehicle count.
 
@@ -76,7 +80,7 @@ Belgrade map and selector data come from Grad Beograd, Sekretarijat za javni pre
 
 ## Time on board
 
-In Stats, select a collection and a calendar period. Week totals start Monday. Month and year totals run through today. Rankings group vehicles and lines within networks and modes. Sort either by ride count or by cumulative time. The range under Logbook breakdown applies only to the charts below it.
+In Stats, select a collection and a calendar period or rolling range. Week totals start Monday. Month and year totals run through today. Rankings group vehicles and lines within networks and modes. Sort either by ride count or by cumulative time. The same range applies to ride totals, rankings, stop pairs and the logbook breakdown. Check your busiest month, weekday and boarding hour, or compare median and average ride times. Select a vehicle in Rankings for its full history in the chosen collections.
 
 Only entries marked as rides with valid dates through today contribute. Classify older entries in Logbook. A duration needs both local clock times and a positive span. If the exit is earlier than boarding, confirm **Exit next day** to count the overnight ride on its boarding date. Clock differences do not account for time zone or daylight saving changes. These statistics are private.
 
@@ -88,7 +92,7 @@ The picker asks for one location fix on opening. Use Near me to recenter and Fit
 
 Search Novi Sad line 4 by provider code, for example `0538B` or `0509A`. These codes distinguish two stops with the same name. Choose 4A or 4B to record a specific direction. The offline list filters by the entered line. Select All stations to remove that filter. For a Belgrade surface route with a matching boarding visit and verified stop order, later visits appear first in both pickers. Earlier visits remain available for detours.
 
-When logging or closing a ride, the form shows up to five nearby stations. A single foreground location fix stays on this device. Changing the line filters the bundled catalog locally. The station field is optional, including if permission is denied.
+When a station field is open, the form shows up to five nearby stations. A single foreground location fix stays on this device. Changing the line filters the bundled catalog locally. The station field is optional, including if permission is denied.
 
 ## Backend and release
 

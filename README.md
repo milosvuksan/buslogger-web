@@ -1,6 +1,8 @@
 # BusLogger · Web
 
-**Your transit logbook, offline maps and community in one browser tab.** Save rides and sightings in Novi Sad and Belgrade. Use a guest journal on one device, or sign in to sync with the [Android and iOS clients](https://github.com/milosvuksan/FindMyBusApp).
+**Your transit logbook, offline maps and community in one browser tab.** Save rides and sightings in Novi Sad and Belgrade. Start with a guest journal or sign in to sync across devices.
+
+This repository contains the **Next.js website, PocketBase backend and transit data tools**. The [Android and iOS apps](https://github.com/milosvuksan/FindMyBusApp) live in a separate repository. You can build and test the website from this checkout alone.
 
 [Quick start](#quick-start) · [Design preview](#design-preview) · [Log details](#log-details) · [Stats](#time-on-board) · [Backend](#backend-and-release)
 
@@ -8,13 +10,14 @@
 | --- | --- |
 | [app](app/) | Next.js App Router, React components and local journal storage |
 | [public/network](public/network/) | Offline maps, station selectors and fleet data |
-| [pocketbase](pocketbase/) | Combined sync, account, catalog and community backend |
+| [pocketbase](pocketbase/) | Account and sync APIs, public profiles, hooks and migrations |
+| [transit](transit/) and [scripts](scripts/) | Source data, catalog validation and fleet generators |
 | [tests](tests/) | Journal, network, analytics and sync regression tests |
-| [prototype](prototype/) | Separate phone and desktop design review with sample trips |
+| [prototype](prototype/) | Browser previews for phone and desktop layouts with sample trips |
 
 ## Quick start
 
-Use Node.js 22.13 or newer and pnpm 11.19.0, pinned in [package.json](package.json).
+Use Node.js 22.13 or newer and pnpm 11.19.0 as specified in [package.json](package.json). Run the Next.js commands from the repository root.
 
 ```sh
 git clone https://github.com/milosvuksan/buslogger.git
@@ -23,11 +26,13 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000) for the guest logbook. To enable accounts, copy `.env.example` to `.env.local`, set the server-side `POCKETBASE_URL` and restart Next.js. The browser uses the same-origin [API proxy](app/api/pocketbase/).
+Open [localhost:3000](http://localhost:3000). The guest logbook works without PocketBase.
+
+For accounts and sync, [start PocketBase locally](#backend-and-release), copy [`.env.example`](.env.example) to `.env.local` and restart Next.js. The template points to `http://127.0.0.1:8090`. Keep `POCKETBASE_URL` server-side. The browser uses the same-origin [API proxy](app/api/pocketbase/).
 
 ## Design preview
 
-The redesigned interface runs separately from the Next.js app. The preview uses a fictional account, resets trips on reload and remembers only the theme. Try **Repeat commute**, transfer to another line, or open a vehicle's history from Stats.
+This optional static preview runs in a browser independently of Next.js. The preview uses a fictional account, resets trips on reload and remembers only the theme. Try **Repeat commute**, transfer to another line, or open a vehicle's history from Stats.
 
 ```sh
 python3 -m http.server 4277 --bind 127.0.0.1 --directory prototype
@@ -59,7 +64,7 @@ Deploy the included PocketBase hooks before upgrading clients so line-only entri
 
 ## City guides
 
-Use Routes or Community to open `/#/cities/novi_sad` and `/#/cities/belgrade` directly. Search by line, destination, station, operator or model in Latin or Cyrillic. Open a direction on the map or start a log with a model and size. Personal presets are private suggestions you can manage in Settings. The standalone bundle includes `docs/FLEET-CATALOG.md` and `docs/HUB-SOURCES.md`. Apply the combined server migrations before releasing clients.
+Use Routes or Community to open `/#/cities/novi_sad` and `/#/cities/belgrade` directly. Search by line, destination, station, operator or model in Latin or Cyrillic. Open a direction on the map or start a log with a model and size. Personal presets are private suggestions you can manage in Settings. See the [fleet catalog](docs/FLEET-CATALOG.md) and [city guide sources](docs/HUB-SOURCES.md).
 
 ## Transport networks
 
@@ -67,7 +72,7 @@ Choose one city or both on first use. Existing journals open in Novi Sad. Set yo
 
 Use Community to compare individual cities or all public entries. Choose each city to publish under your profile settings. A hidden private view does not change publication. BG Voz rides with no physical train number contribute to journey totals and durations only where appropriate. Their optional service numbers stay private.
 
-Belgrade map and selector data come from Grad Beograd, Sekretarijat za javni prevoz, [urban](https://data.gov.rs/sr/datasets/gradski-javni-prevoz-u-beogradu-gtfs/) and [suburban](https://data.gov.rs/sr/datasets/prigradski-javni-prevoz-u-u-beogradu-gtfs/) GTFS, 5 November 2026, adapted under the [Serbian Open Data License](https://data.gov.rs/sr/terms/). Supplemental coordinates © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Standalone exports include the source notes and derived station coordinates under `transit/belgrade/`. See [Belgrade notes](docs/BELGRADE.md) for coverage limits.
+Belgrade map and selector data come from Grad Beograd, Sekretarijat za javni prevoz, [urban](https://data.gov.rs/sr/datasets/gradski-javni-prevoz-u-beogradu-gtfs/) and [suburban](https://data.gov.rs/sr/datasets/prigradski-javni-prevoz-u-u-beogradu-gtfs/) GTFS, 5 November 2026, adapted under the [Serbian Open Data License](https://data.gov.rs/sr/terms/). Supplemental coordinates © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The [Belgrade data directory](transit/belgrade/) includes source notes and derived station coordinates. See [Belgrade notes](docs/BELGRADE.md) for coverage limits.
 
 ## Time on board
 
@@ -87,23 +92,34 @@ When logging or closing a ride, the form shows up to five nearby stations. A sin
 
 ## Backend and release
 
-The [PocketBase directory](pocketbase/) contains both the private journal and public profile hooks. Use the version in [VERSION](pocketbase/VERSION) and keep local data, credentials and backups out of Git. For a local server, place the executable in `pocketbase/` and run the following in a separate terminal.
+The [PocketBase directory](pocketbase/) contains the [hooks](pocketbase/pb_hooks/) and [migrations](pocketbase/pb_migrations/) for private journals, public profiles and transit catalogs. Download the [pinned version](pocketbase/VERSION), place the executable in `pocketbase/` and start it in a separate terminal.
 
 ```sh
 cd pocketbase
 ./pocketbase serve --http=127.0.0.1:8090
 ```
 
-Run the web checks from the repository root.
+Follow the [local setup guide](pocketbase/README.md#local-development) for the first administrator and email configuration. Keep runtime data, credentials and backups out of Git.
+
+### Verify the checkout
+
+Run the web checks from the repository root. Use `pnpm start` to serve the production build after stopping the dev server.
 
 ```sh
 pnpm test
 pnpm lint
 pnpm build
-pnpm start
 ```
 
-For a server upgrade, start with the [backend guide](pocketbase/README.md) and [rollout checklist](docs/PRODUCTION.md). This repository already contains the combined hooks and migrations. The export step in the source project checklist only applies when assembling a release from that checkout. Rehearse migrations on a disposable copy before releasing clients.
+To validate the bundled catalogs and test sync with a disposable database, use Python 3.10+ and the pinned PocketBase executable. The `--export-dir .` argument points the test harness at this checkout.
+
+```sh
+python3 transit/catalog.py validate
+python3 -m unittest discover -s transit/tests
+python3 pocketbase/tests/smoke.py ./pocketbase/pocketbase --export-dir .
+```
+
+For a server upgrade, follow the [backend checks](pocketbase/README.md#regression-tests) and [rollout checklist](docs/PRODUCTION.md). Rehearse migrations on a disposable copy before releasing clients.
 
 ## Sources
 

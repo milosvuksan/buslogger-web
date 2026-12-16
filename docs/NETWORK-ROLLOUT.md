@@ -9,23 +9,21 @@ Run from the repository root. Set `PB` to the absolute path of the executable ma
 ```sh
 "$PB" --version
 python3 transit/catalog.py validate
-python3 transit/belgrade/build.py --check
 python3 -m unittest discover -s transit/tests
-python3 scripts/export_web.py build/network-release
-python3 scripts/export_web.py build/network-release --check
-python3 pocketbase/tests/network_upgrade.py "$PB" --export-dir build/network-release
-python3 pocketbase/tests/smoke.py "$PB" --export-dir build/network-release
-python3 pocketbase/tests/catalog_smoke.py "$PB" --export-dir build/network-release
-python3 pocketbase/tests/community_benchmark.py "$PB" --export-dir build/network-release
-./gradlew :shared:testDebugUnitTest :app:testDebugUnitTest :app:assembleDebug :app:lintDebug :shared:compileKotlinIosSimulatorArm64 :app:assembleRelease :app:bundleRelease :app:lintRelease
-(cd build/network-release && pnpm install --frozen-lockfile && pnpm audit && pnpm test && pnpm lint && pnpm build)
+python3 pocketbase/tests/network_upgrade.py "$PB" --export-dir .
+python3 pocketbase/tests/smoke.py "$PB" --export-dir .
+python3 pocketbase/tests/catalog_smoke.py "$PB" --export-dir .
+python3 pocketbase/tests/community_benchmark.py "$PB" --export-dir .
+pnpm install --frozen-lockfile
+pnpm audit
+pnpm test
+pnpm lint
+pnpm build
 ```
 
-The first clean build needs the [pinned GTFS downloads](../transit/belgrade/README.md). Fetch them with `python3 transit/belgrade/build.py --download` before the check. Review any data changes in [the release report](../transit/belgrade/report.json). A refreshed release must keep the maps, selector and line choices on the same version. For fleet changes regenerate the four representations with `python3 scripts/build_fleet.py`, review the aliases and retain manual entry for unverified numbers. Use a fresh export directory for every new candidate.
+To verify the Belgrade build byte for byte, fetch the [pinned GTFS downloads](../transit/belgrade/README.md) with `python3 transit/belgrade/build.py --download` and run `python3 transit/belgrade/build.py --check`. Review any data changes in [the release report](../transit/belgrade/report.json). A refreshed release must keep the maps, selector and line choices on the same version. For fleet changes regenerate the browser and backend lookups with `python3 scripts/build_fleet.py`, review the aliases and retain manual entry for unverified numbers. Review generated changes before committing the release.
 
-After the production web build, run `python3 pocketbase/tests/network_browser.py "$PB" --export-dir build/network-release` in the parent repository. The optional browser test requires Playwright on Node's module path and Chromium (or set `CHROME_BIN` to Chrome). It uses loopback ports 18091 and 3218 and a temporary account. Add `--web build/network-release` to test a built standalone checkout.
-
-On macOS generate the project with `./iosApp/generate-project.sh`, build the BusLogger scheme in Xcode, and exercise both cities on a simulator and device. Verify installation over a prior build with a local guest journal, pending changes and a signed-in account. Confirm cached maps, list pickers and journal editing still work in airplane mode on each client.
+After the production web build, run `python3 pocketbase/tests/network_browser.py "$PB" --export-dir .` from the repository root. The optional browser test requires Playwright on Node's module path and Chromium (or set `CHROME_BIN` to Chrome). It uses loopback ports 18091 and 3218 and a temporary account. Test cached maps, station pickers and journal editing offline in both phone and desktop browsers.
 
 ### Check storage limits on staging
 
@@ -52,7 +50,7 @@ Investigate any counts at the limits before release. A full sync rejects more th
 
 1. Record the PocketBase version, application revision, installed hook and migration directories, and active catalog manifests and checksums. Keep the encryption key and service configuration available through the existing secret store.
 2. Pause writes. Take a PocketBase backup and retain it securely with a copy of the previous server release. Test restoration on an isolated staging instance. Check entry counts, revisions, synced settings, restrictive access rules, retained versions and an existing public profile.
-3. On staging, install both combined directories from `build/network-release/pocketbase/` into the service layout in [the backend guide](../pocketbase/README.md). Retain previous migrations and server-specific hooks. Never replace the live data directory with a build directory. Restart PocketBase and confirm the logs show successful migrations `1794009604_networks.js`, `1794009605_public_networks.js`, `1794009606_fleet.js` and `1794009607_open_logs.js`. Verify [both fleet endpoints](FLEET-CATALOG.md) before opening traffic. Repeat on production after staging passes. Keep external traffic paused during migration.
+3. On staging, install `pb_hooks/` and `pb_migrations/` from [the backend directory](../pocketbase/) into the service layout in [the backend guide](../pocketbase/README.md). Retain previous migrations and server-specific hooks. Never replace the live data directory with a build directory. Restart PocketBase and confirm the logs show successful migrations `1794009604_networks.js`, `1794009605_public_networks.js`, `1794009606_fleet.js` and `1794009607_open_logs.js`. Verify [both fleet endpoints](FLEET-CATALOG.md) before opening traffic. Repeat on production after staging passes. Keep external traffic paused during migration.
 4. Check `GET /api/health` and run a verified test account sync with an empty mutation list. Confirm support for networks, station selections, entry kind, next-day exits and open logs. Compare a pre-upgrade collection and its history with the backup. Verify only the owner can retrieve private data. Use the private tunnel for administrative operations. The web proxy blocks catalog writes.
 
 ## 3. Stage and activate the selector
@@ -76,7 +74,7 @@ Confirm Belgrade reports `catalogAvailable: true` and `liveNearby: false`. Both 
 
 ## 4. Release gates and rollback
 
-- Deploy the new web build, then release Android and iOS to a small test group. Confirm guest-to-account sync, JSON import, mixed journals, scope changes, conflicts, history restore and cross-device edits. Test the same line and vehicle number in each city, aliases 1506 and 81506 on trams, an unnumbered BG Voz ride and a Cyrillic private vehicle prefix. Hidden entries must survive city and mode changes.
+- Deploy the new web build and verify compatibility with the [native clients](https://github.com/milosvuksan/FindMyBusApp). Confirm guest-to-account sync, JSON import, mixed journals, scope changes, conflicts, history restore and cross-device edits. Test the same line and vehicle number in each city, aliases 1506 and 81506 on trams, an unnumbered BG Voz ride and a Cyrillic private vehicle prefix. Hidden entries must survive city and mode changes.
 - Verify the legacy public endpoint returns only Novi Sad. Test `networkId=belgrade`, `novi_sad` and `all` against a private account, a legacy public account and an account sharing both. Remove one permission and repeat against a warm cache. Inspect logs, rankings, profiles and counts. No station snapshots, passenger times, service numbers, collection names or entry classifications should appear.
 - Compare sync errors, conflicts, community latency, catalog failures and per-city availability to staging. Investigate unexpected changes in counts or permissions before expanding distribution. Exclude credentials, journal contents, passenger coordinates and identifiers from telemetry.
 - If only the catalog is faulty, activate the previous pinned version with the same publisher and verify its checksum. Keep bundled assets and saved station snapshots intact. For a client regression, pause distribution and retain the network-aware server. Avoid reinstalling an older app over a migrated local database.

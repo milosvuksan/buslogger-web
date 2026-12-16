@@ -15,8 +15,8 @@ Run from the repository root with Python 3.10+:
 python3 transit/catalog.py build
 python3 transit/catalog.py validate
 python3 -m unittest discover -s transit/tests -v
-python3 pocketbase/tests/catalog_smoke.py /path/to/pocketbase
-python3 pocketbase/tests/smoke.py /path/to/pocketbase
+python3 pocketbase/tests/catalog_smoke.py /path/to/pocketbase --export-dir .
+python3 pocketbase/tests/smoke.py /path/to/pocketbase --export-dir .
 ```
 
 The current pipeline 3 build is `novi-sad-21f70522cb2788f547c53faa`. It includes

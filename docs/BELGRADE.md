@@ -34,6 +34,6 @@ The [city transport rules, article 31](https://www.bgprevoz.rs/storage/dokumenti
 | Banbus | Bus | 23001 | AKIA |
 | Lasta | Bus | 77811 | Otokar Territo U |
 
-The offline snapshot contains 15 vehicle mappings. Observed numbers remain strings. Only the listed aliases collapse to a single vehicle. Unknown numbers, leading zeros and manual corrections are supported. There is no verified complete roster, historical validity interval, operator-wide prefix rule or reliable Belgrade fleet percentage. Review each change against dated evidence before updating `scripts/build_fleet.py` in the parent project. Regenerate the client and server lookups together.
+The offline snapshot contains 15 vehicle mappings. Observed numbers remain strings. Only the listed aliases collapse to a single vehicle. Unknown numbers, leading zeros and manual corrections are supported. There is no verified complete roster, historical validity interval, operator-wide prefix rule or reliable Belgrade fleet percentage. Review each change against dated evidence before updating [the fleet generator](../scripts/build_fleet.py). Regenerate the client and server lookups together.
 
-See [rollout and rollback](https://github.com/milosvuksan/buslogger/blob/main/docs/NETWORK-ROLLOUT.md) for release order. In a standalone export run the publisher from the export root. Source regeneration and platform tests use the parent repository.
+Run the generators, tests and publisher from this repository’s root. See [rollout and rollback](NETWORK-ROLLOUT.md) for release order.

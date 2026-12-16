@@ -1,6 +1,6 @@
 # Belgrade release
 
-Run `python3 transit/belgrade/build.py --download` from the repository root for the first build. It fetches only missing ZIPs and checks pinned SHA-256 hashes. Further builds work offline. Run `python3 transit/belgrade/build.py --check` for byte-level verification and `python3 -m unittest discover -s transit/tests` to test the shipped assets without downloads. The shared Android, iOS and web assets are under `web/public/network/belgrade/`. Publish only `stations.json` as a selector. The full map is a separate local script. All three files carry the same content version.
+Run `python3 transit/belgrade/build.py --download` from the repository root for the first build. It fetches only missing ZIPs and checks pinned SHA-256 hashes. Further builds work offline. Run `python3 transit/belgrade/build.py --check` for byte-level verification and `python3 -m unittest discover -s transit/tests` to test the shipped assets without downloads. The website loads the [bundled assets](../../public/network/belgrade/) from `public/network/belgrade/`. Publish only `stations.json` as a selector. The full map is a separate local script. All three files carry the same content version.
 
 ## Sources and changes
 

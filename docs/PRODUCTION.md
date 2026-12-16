@@ -6,14 +6,13 @@ On 15 December 2026 the public [health check](https://db.losmi.rs/api/health) re
 
 Check the running service paths with `systemctl cat findmybus-pocketbase` and run its executable with `--version`. The tested pin is [PocketBase 0.39.11](https://github.com/pocketbase/pocketbase/releases/tag/v0.39.11). If versions differ, review intervening releases and test compatibility on a restored staging copy. Avoid a blind binary downgrade. Back up PocketBase, the old release and service configuration, including the original encryption key stored separately. Verify the restore and [storage limits](NETWORK-ROLLOUT.md#check-storage-limits-on-staging).
 
-Build the combined release from the parent repository and transfer only the backend package to a fresh staging directory on the server. Replace `HOST` with your SSH destination.
+Use the [verified commit](NETWORK-ROLLOUT.md#1-verify-a-candidate) from this repository. Run the following from its root and replace `HOST` with the SSH destination. Start with an empty staging directory on the server. Git archives only the committed backend files, keeping local databases, executables and environment settings out of the transfer.
 
 ```sh
-python3 scripts/export_web.py build/open-logs --check
-rsync -a build/open-logs/pocketbase/ HOST:buslogger-stage/
+stage=$(mktemp -d)
+git archive HEAD:pocketbase | tar -x -C "$stage"
+rsync -a "$stage/" HOST:buslogger-stage/
 ```
-
-For a new checkout run the export once without `--check` first. The source project's two PocketBase directories each contain only part of the release.
 
 ## 2. Install the backend first
 

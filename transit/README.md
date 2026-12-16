@@ -356,6 +356,6 @@ and [the next implementation phase](https://github.com/milosvuksan/buslogger/blo
 Integration tests use a temporary database and localhost server, never production:
 
 ```bash
-python3 pocketbase/tests/catalog_smoke.py /path/to/pocketbase
-python3 pocketbase/tests/smoke.py /path/to/pocketbase
+python3 pocketbase/tests/catalog_smoke.py /path/to/pocketbase --export-dir .
+python3 pocketbase/tests/smoke.py /path/to/pocketbase --export-dir .
 ```

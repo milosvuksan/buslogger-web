@@ -132,3 +132,7 @@ For a server upgrade, follow the [backend checks](pocketbase/README.md#regressio
 [City guide references](docs/HUB-SOURCES.md) · [Fleet catalog](docs/FLEET-CATALOG.md) · [Belgrade data credits](docs/BELGRADE.md) · [Novi Sad catalog](transit/README.md)
 
 BusLogger is an independent educational project. Transit operators do not sponsor or endorse it. Routes and fleet observations are snapshots and can change.
+
+## License
+
+BusLogger’s original source code is available under the [MIT License](LICENSE). Third-party code, data and assets retain their respective licenses and attribution requirements.

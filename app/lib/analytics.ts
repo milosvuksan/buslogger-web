@@ -1,3 +1,5 @@
+import { BG, vehicleKey, lineKey, groupKey } from "./identity.ts";
+import { lookup, modeLabel } from "./fleet.js";
 // Ports of the app's shared analytics (JournalAnalytics.kt, LogbookView.kt, BusCoreUtils.kt, DateUtils.kt)
 // so the web shows exactly the same numbers as Android and iOS.
 import type { JournalEntry, Point } from "./types";
@@ -74,7 +76,7 @@ export function getGarageRange(garage: string): string {
 }
 
 export function modelOf(entry: JournalEntry): string {
-  return entry.busModel.trim() || getBusModelFromGarage(entry.garageNumber);
+  return entry.busModel.trim() || (entry.networkId === BG ? lookup(entry.mode,entry.garageNumber,entry.operatorId)?.model || "Unknown" : getBusModelFromGarage(entry.garageNumber));
 }
 
 function counts(values: string[]): Map<string, number> {
@@ -106,13 +108,14 @@ function uniqueCount(values: string[]): number { return new Set(values.filter((v
 
 export function buildHomeStats(entries: JournalEntry[]) {
   const totalLogs = entries.length;
-  const uniqueBuses = uniqueCount(entries.map((e) => e.garageNumber));
+  const uniqueBuses = uniqueCount(entries.map(vehicleKey));
+  const numbered = entries.filter(e => vehicleKey(e)).length;
   return {
     totalLogs,
     uniqueBuses,
-    uniqueLines: uniqueCount(entries.map((e) => e.lineNumber)),
+    uniqueLines: uniqueCount(entries.map(lineKey)),
     currentStreak: calculateCurrentStreak(entries),
-    repeatRatePercent: totalLogs ? Math.floor(Math.max(0, totalLogs - uniqueBuses) / totalLogs * 100) : 0,
+    repeatRatePercent: numbered ? Math.floor(Math.max(0, numbered - uniqueBuses) / numbered * 100) : 0,
   };
 }
 
@@ -120,11 +123,12 @@ export type InsightsSummary = ReturnType<typeof buildInsightsSummary>;
 
 export function buildInsightsSummary(entries: JournalEntry[]) {
   const totalLogs = entries.length;
-  const uniqueBuses = uniqueCount(entries.map((e) => e.garageNumber));
-  const topLines = ranked(entries.map((e) => e.lineNumber).filter((l) => l.trim()), 6);
+  const uniqueBuses = uniqueCount(entries.map(vehicleKey));
+  const numbered = entries.filter(e => vehicleKey(e)).length;
+  const topLines = ranked(entries.map(lineKey).filter((l) => l.trim()), 6);
   const topModels = ranked(entries.map(modelOf).filter((m) => m.trim()), 6);
   const order = ["7xx", "8xx", "9xx", "10xx", "11xx", "Other"];
-  const garageRanges = [...counts(entries.map((e) => getGarageRange(e.garageNumber)))]
+  const garageRanges = [...counts(entries.filter(e => vehicleKey(e)).map((e) => e.networkId === BG ? "BG · " + modeLabel(e.mode) : getGarageRange(e.garageNumber)))]
     .map(([label, value]) => ({ label, value })).sort((a, b) => order.indexOf(a.label) - order.indexOf(b.label));
   const days = entries.map((e) => dayNumber(e.dateOfSighting)).filter((d): d is number => d !== null).sort((a, b) => a - b);
   const weekdayCounts = counts(days.map(weekdayOf));
@@ -137,7 +141,7 @@ export function buildInsightsSummary(entries: JournalEntry[]) {
     totalLogs,
     uniqueBuses,
     currentStreak: calculateCurrentStreak(entries),
-    repeatRatePercent: totalLogs ? Math.floor(Math.max(0, totalLogs - uniqueBuses) / totalLogs * 100) : 0,
+    repeatRatePercent: numbered ? Math.floor(Math.max(0, numbered - uniqueBuses) / numbered * 100) : 0,
     singleBuses: entries.filter((e) => e.busSize.toLowerCase() === "single").length,
     doubleBuses: entries.filter((e) => e.busSize.toLowerCase() === "double").length,
     topLineLabel: topLines[0]?.label ?? "No route data",
@@ -179,7 +183,7 @@ export function countNewBuses(entries: JournalEntry[], days: number, today = tod
   for (const e of entries) {
     const day = dayNumber(e.dateOfSighting);
     if (!e.garageNumber.trim() || day === null) continue;
-    first.set(e.garageNumber, Math.min(first.get(e.garageNumber) ?? Infinity, day));
+    first.set(vehicleKey(e), Math.min(first.get(vehicleKey(e)) ?? Infinity, day));
   }
   return [...first.values()].filter((d) => d >= start && d <= end).length;
 }
@@ -200,8 +204,7 @@ export function inDateRange(entry: JournalEntry, range: LogbookRange, today = to
   if (days === null) return true;
   const date = dayNumber(entry.dateOfSighting);
   const end = dayNumber(today);
-  if (date === null) return false;
-  return end === null || date >= end - days;
+  return date !== null && end !== null && date >= end - days + 1 && date <= end;
 }
 
 export type LogbookGroup = { garageNumber: string; entries: JournalEntry[]; latest: string; earliest: string };
@@ -211,10 +214,15 @@ function garageKey(garage: string): number { const n = Number(garage); return Nu
 /** Groups entries by garage number (newest first inside a group) and orders the groups like the app. */
 export function groupEntries(entries: JournalEntry[], sort: LogbookSort): LogbookGroup[] {
   const map = new Map<string, JournalEntry[]>();
-  for (const e of entries) map.set(e.garageNumber, [...(map.get(e.garageNumber) ?? []), e]);
+  for (const e of entries) {
+    const group = map.get(groupKey(e));
+    if (group) group.push(e);
+    else map.set(groupKey(e), [e]);
+  }
+  const key = (entry: JournalEntry) => `${entry.dateOfSighting} ${entry.timeOfSighting ?? ""}`;
   const groups = [...map].map(([garageNumber, list]) => {
-    const sorted = [...list].sort((a, b) => b.dateOfSighting.localeCompare(a.dateOfSighting));
-    return { garageNumber, entries: sorted, latest: sorted[0]?.dateOfSighting ?? "", earliest: sorted[sorted.length - 1]?.dateOfSighting ?? "" };
+    list.sort((a, b) => key(b).localeCompare(key(a)));
+    return { garageNumber, entries: list, latest: key(list[0]), earliest: key(list[list.length - 1]) };
   });
   const byGarage = (a: LogbookGroup, b: LogbookGroup) => garageKey(a.garageNumber) - garageKey(b.garageNumber) || a.garageNumber.localeCompare(b.garageNumber);
   const comparators: Record<LogbookSort, (a: LogbookGroup, b: LogbookGroup) => number> = {
@@ -233,3 +241,148 @@ export function groupEntries(entries: JournalEntry[], sort: LogbookSort): Logboo
 }
 
 export function percent(value: number, total: number): number { return total > 0 ? Math.floor(value * 100 / total) : 0; }
+
+/** Private passenger analytics. The saved clock is local and a station ID identifies a platform. */
+export function buildJourneyStats(entries: JournalEntry[]) {
+  const rides = entries.filter((e) => e.entryKind === "ride");
+  const sightings = entries.filter((e) => e.entryKind === "sighting").length;
+  const hours = Array<number>(24).fill(0);
+  const weekdays = WEEKDAYS.map(() => Array<number>(24).fill(0));
+  const stations = new Map<string, { id: string; name: string; boarding: number; exit: number; rides: number }>();
+  let knownTimes = 0, knownDays = 0, boardings = 0, exits = 0, both = 0;
+  for (const ride of rides) {
+    const clock = ride.timeOfSighting;
+    if (clock && /^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/.test(clock)) {
+      const hour = Number(clock.slice(0, 2));
+      hours[hour]++;
+      knownTimes++;
+      const day = dayNumber(ride.dateOfSighting);
+      if (day !== null) {
+        weekdays[WEEKDAYS.indexOf(weekdayOf(day))][hour]++;
+        knownDays++;
+      }
+    }
+    if (ride.boardingStation && ride.exitStation) both++;
+    for (const key of ["boardingStation", "exitStation"] as const) {
+      const station = ride[key];
+      if (!station) continue;
+      const id = station.stationId;
+      const keyId = (ride.networkId || "novi_sad") + ":" + id;
+      const row = stations.get(keyId) ?? { id, name: (ride.networkId === BG ? "BG · " : "") + station.nameSnapshot, boarding: 0, exit: 0, rides: 0 };
+      if (key === "boardingStation") { row.boarding++; boardings++; }
+      else { row.exit++; exits++; }
+      if (key === "boardingStation" || id !== ride.boardingStation?.stationId) row.rides++;
+      stations.set(keyId, row);
+    }
+  }
+  const peak = Math.max(...hours);
+  return {
+    rides: rides.length, sightings, unknown: entries.length - rides.length - sightings,
+    hours, weekdays, knownTimes, knownDays, boardings, exits, both, peak,
+    peakHours: hours.flatMap((count, hour) => peak && count === peak ? [hour] : []),
+    stations: [...stations.values()].sort((a, b) => b.rides - a.rides || a.name.localeCompare(b.name) || a.id.localeCompare(b.id)),
+  };
+}
+
+function clockSeconds(raw?: string) {
+  const value = raw?.trim();
+  if (!value || !/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/.test(value)) return null;
+  const [h, m, s = 0] = value.split(":").map(Number);
+  return h * 3600 + m * 60 + s;
+}
+
+function rideSeconds(start: number | null, end: number | null, nextDay: boolean) {
+  if (start === null || end === null || start === end || nextDay !== (end < start)) return null;
+  return end - start + (nextDay ? 86400 : 0);
+}
+
+function durationText(seconds: number) {
+  const h = Math.floor(seconds / 3600), m = Math.floor(seconds / 60) % 60, s = seconds % 60;
+  return [h && h + "h", m && m + "m", s && s + "s"].filter(Boolean).join(" ") || "0m";
+}
+
+export function durationLabel(boarding: string, exit: string, nextDay: boolean) {
+  const seconds = rideSeconds(clockSeconds(boarding), clockSeconds(exit), nextDay);
+  return seconds === null ? "" : durationText(seconds);
+}
+
+type RideTotals = { rides: number; timed: number; seconds: number };
+type RideRank = RideTotals & { label: string; duration: string };
+
+function rankRides(groups: Map<string, RideTotals>): RideRank[] {
+  return Array.from(groups, ([label, totals]) => ({
+    label, ...totals, duration: totals.timed ? durationText(totals.seconds) : "—",
+  })).sort((a, b) => b.rides - a.rides || (a.label < b.label ? -1 : a.label > b.label ? 1 : 0));
+}
+
+function leaders(rows: RideRank[], time: boolean) {
+  const top = rows[0];
+  if (!top) return "—";
+  const ties = rows.filter(r => time ? r.seconds === top.seconds : r.rides === top.rides).length;
+  const label = ties > 1 ? ties + " buses tied" : top.label.startsWith("BG ·") ? top.label : "#" + top.label;
+  return label + " · " + (time ? top.duration : top.rides === 1 ? "1 ride" : top.rides + " rides");
+}
+
+function addRide(totals: RideTotals, span: number | null) {
+  totals.rides++;
+  if (span !== null) { totals.timed++; totals.seconds += span; }
+}
+
+function addGroup(groups: Map<string, RideTotals>, label: string, span: number | null) {
+  if (!label) return;
+  const row = groups.get(label) ?? { rides: 0, timed: 0, seconds: 0 };
+  addRide(row, span);
+  groups.set(label, row);
+}
+
+/** Calendar periods use the local boarding date, including the whole of a confirmed overnight ride. */
+export function buildRidePeriods(entries: JournalEntry[], today = todayIso()) {
+  const day = dayNumber(today)!;
+  const periods = [
+    { label: "This week", start: isoFromDay(day - WEEKDAYS.indexOf(weekdayOf(day))) },
+    { label: "This month", start: today.slice(0, 7) + "-01" },
+    { label: "This year", start: today.slice(0, 4) + "-01-01" },
+    { label: "All time", start: "" },
+  ].map(p => ({
+    ...p, dates: new Set<string>(), totals: { rides: 0, timed: 0, seconds: 0 },
+    buses: new Map<string, RideTotals>(), lines: new Map<string, RideTotals>(),
+    unconfirmed: 0, longest: 0, longestCount: 0, longestDetail: "",
+  }));
+  let excludedDates = 0;
+  for (const entry of entries) {
+    if (entry.entryKind !== "ride") continue;
+    const date = entry.dateOfSighting.trim();
+    if (date.length !== 10 || dayNumber(date) === null || date > today) { excludedDates++; continue; }
+    const start = clockSeconds(entry.timeOfSighting), end = clockSeconds(entry.exitTime);
+    const span = rideSeconds(start, end, entry.exitNextDay === true);
+    const bus = vehicleKey(entry), line = entry.networkId === BG ? lineKey(entry) : entry.lineNumber.trim().toUpperCase();
+    for (const p of periods) {
+      if (date < p.start) continue;
+      p.dates.add(date);
+      addRide(p.totals, span);
+      addGroup(p.buses, bus, span);
+      addGroup(p.lines, line, span);
+      if (!entry.exitNextDay && start !== null && end !== null && end < start) p.unconfirmed++;
+      if (span === null || span < p.longest) continue;
+      if (span === p.longest) { p.longestCount++; continue; }
+      p.longest = span;
+      p.longestCount = 1;
+      p.longestDetail = [bus && "#" + bus, line && "Line " + line, date].filter(Boolean).join(" · ");
+    }
+  }
+  const byTime = (rows: RideRank[]) => rows.filter(r => r.timed).sort((a,b) => b.seconds - a.seconds);
+  return { excludedDates, periods: periods.map(p => {
+    const buses = rankRides(p.buses), lines = rankRides(p.lines), byBusTime = byTime(buses);
+    const { seconds, timed, rides } = p.totals;
+    return {
+      label: p.label, start: p.start || [...p.dates].sort()[0] || "", end: today, rides, timed, seconds,
+      coverage: timed + " of " + rides + " timed", activeDays: p.dates.size, unconfirmed: p.unconfirmed,
+      duration: timed ? durationText(seconds) : "—",
+      average: timed ? durationText(Math.round(seconds / timed)) : "—",
+      longest: p.longest ? durationText(p.longest) : "—",
+      longestDetail: p.longestCount > 1 ? p.longestCount + " rides tied" : p.longestDetail,
+      buses, lines, byBusTime, byLineTime: byTime(lines),
+      mostRidden: leaders(buses, false), mostTime: leaders(byBusTime, true),
+    };
+  }) };
+}

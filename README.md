@@ -1,10 +1,44 @@
 # BusLogger · Web
 
-**Your transit logbook, offline maps and community in one browser tab.** Save rides in Novi Sad and Belgrade. Start with a guest journal or sign in to sync across devices.
+Keep a personal transit journal for **Novi Sad and Belgrade**. Record a ride in your browser, explore offline maps and compare your most frequent lines. You can try the guest logbook without an account or a backend.
 
-This repository contains the **Next.js website, PocketBase backend and transit data tools**. The [Android and iOS apps](https://github.com/milosvuksan/buslogger-app) live in a separate repository. You can build and test the website from this checkout alone.
+[Project page](https://losmi.rs/projects/app/buslogger.html) · [Quick start](#quick-start) · [Contribute](#contributing) · [Design preview](#design-preview) · [Android and iOS](https://github.com/milosvuksan/buslogger-app)
 
-[Quick start](#quick-start) · [Design preview](#design-preview) · [Log details](#log-details) · [Stats](#time-on-board) · [Backend](#backend-and-release)
+This repository contains the Next.js website, PocketBase backend and transit catalogs. The mobile apps use the same network data.
+
+## Quick start
+
+Use Node.js 22.13 or newer and pnpm 11.19.0 as specified in [package.json](package.json). If you’re contributing, substitute your fork’s URL below. Run the Next.js commands from the repository root.
+
+```sh
+git clone https://github.com/milosvuksan/buslogger-web.git
+cd buslogger-web
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open [localhost:3000](http://localhost:3000), create a guest collection and try a sample ride on Novi Sad line 4. Open **Routes** to compare the two directions, 4A and 4B.
+
+For accounts and sync, [start PocketBase locally](#backend-and-release), copy [`.env.example`](.env.example) to `.env.local` and restart Next.js. The template points to `http://127.0.0.1:8090`. Keep `POCKETBASE_URL` server-side. The browser uses the same-origin [API proxy](app/api/pocketbase/).
+
+## Contributing
+
+Know your local route? A stop correction with a source is a useful first contribution. You can also [report a bug](https://github.com/milosvuksan/buslogger-web/issues/new), improve a guide or add a test.
+
+| If you want to help with… | Where to start |
+| --- | --- |
+| Stops, lines or vehicle details | [Open a data issue](https://github.com/milosvuksan/buslogger-web/issues/new) with the city, line, direction, stop code or vehicle number, and a dated public source. See the [Novi Sad](transit/README.md) and [Belgrade](transit/belgrade/README.md) source notes. |
+| Keyboard access or mobile layouts | Try saving a ride with just the keyboard or on a small screen. Check the [ride form](app/components/RideDialog.tsx) and [station picker](app/components/StationField.tsx). |
+| Statistics and ride times | Follow one trip through [the overnight test](tests/overnight-boarding-date.test.mjs) and [the calculations](app/lib/analytics.ts). |
+| Accounts and sync | Start with the [local PocketBase guide](pocketbase/README.md#local-development) and [sync tests](tests/sync.test.mjs). Use a disposable account. |
+
+For a bug report, include your browser, device and steps to reproduce the problem. Tell us what you expected and what happened. Mention whether you were offline or signed in. Use made-up rides and remove personal details from screenshots. Keep real exports, account tokens and location history private.
+
+For a pull request, fork this repository, work on a branch and keep the change focused. Include a regression test for a bug or a screenshot for a layout change. Run the [relevant checks](#verify-the-checkout) and tell us what you tested. For catalog changes, link the source and explain how you regenerated the affected files.
+
+## Repository guide
+
+[Backend setup](#backend-and-release) · [Run the checks](#verify-the-checkout) · [Log details](#log-details) · [Stats](#time-on-board) · [Station picker](#station-picker)
 
 | Directory | What it contains |
 | --- | --- |
@@ -15,20 +49,23 @@ This repository contains the **Next.js website, PocketBase backend and transit d
 | [tests](tests/) | Journal, network, analytics and sync regression tests |
 | [prototype](prototype/) | Browser previews for phone and desktop layouts with sample trips |
 
-## Quick start
+## Verify the checkout
 
-Use Node.js 22.13 or newer and pnpm 11.19.0 as specified in [package.json](package.json). Run the Next.js commands from the repository root.
+Run the web checks from the repository root. Use `pnpm start` to serve the production build after stopping the dev server.
 
 ```sh
-git clone https://github.com/milosvuksan/buslogger-web.git
-cd buslogger-web
-pnpm install --frozen-lockfile
-pnpm dev
+pnpm test
+pnpm lint
+pnpm build
 ```
 
-Open [localhost:3000](http://localhost:3000). The guest logbook works without PocketBase.
+To validate the bundled catalogs and test sync with a disposable database, use Python 3.10+ and the [pinned PocketBase executable](#backend-and-release). The `--export-dir .` argument points the test harness at this checkout.
 
-For accounts and sync, [start PocketBase locally](#backend-and-release), copy [`.env.example`](.env.example) to `.env.local` and restart Next.js. The template points to `http://127.0.0.1:8090`. Keep `POCKETBASE_URL` server-side. The browser uses the same-origin [API proxy](app/api/pocketbase/).
+```sh
+python3 transit/catalog.py validate
+python3 -m unittest discover -s transit/tests
+python3 pocketbase/tests/smoke.py ./pocketbase/pocketbase --export-dir .
+```
 
 ## Design preview
 
@@ -106,24 +143,6 @@ cd pocketbase
 ```
 
 Follow the [local setup guide](pocketbase/README.md#local-development) for the first administrator and email configuration. Keep runtime data, credentials and backups out of Git.
-
-### Verify the checkout
-
-Run the web checks from the repository root. Use `pnpm start` to serve the production build after stopping the dev server.
-
-```sh
-pnpm test
-pnpm lint
-pnpm build
-```
-
-To validate the bundled catalogs and test sync with a disposable database, use Python 3.10+ and the pinned PocketBase executable. The `--export-dir .` argument points the test harness at this checkout.
-
-```sh
-python3 transit/catalog.py validate
-python3 -m unittest discover -s transit/tests
-python3 pocketbase/tests/smoke.py ./pocketbase/pocketbase --export-dir .
-```
 
 For a server upgrade, follow the [backend checks](pocketbase/README.md#regression-tests) and [rollout checklist](docs/PRODUCTION.md). Rehearse migrations on a disposable copy before releasing clients.
 

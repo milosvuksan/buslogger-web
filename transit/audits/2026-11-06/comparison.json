@@ -1,0 +1,3203 @@
+{
+  "auditDate": "2026-11-06",
+  "baselineChecksums": {
+    "stations.json": "0742fdd3d4b5d7224eff700fc1aacdead7d300341e3d01b09e960d9af4267f7e",
+    "lines.json": "32454fda8debf2944588dfed19d31c6f0bdafebe665046018251d0e3a0ca76ab",
+    "line_lines.json": "86eabec405ebcde1481845d43a0860dec00753cf60dcfb9be3fdf3f018f9a1a4"
+  },
+  "sourceBaseUrl": "http://www.gspns.co.rs",
+  "counts": {
+    "savedRoutes": 196,
+    "currentRoutes": 196,
+    "checkedRouteResponses": 387,
+    "failedRoutesOrResponses": 5,
+    "routesWithStopsChecked": 194,
+    "routesWithStopsAndShapeChecked": 192,
+    "newRouteIds": 0,
+    "changedRoutes": 4,
+    "changedShapes": 4,
+    "extensionCandidates": 2,
+    "newStopCandidates": 7,
+    "coordinateMatchedLabelDifferences": 0
+  },
+  "newRoutes": [],
+  "routesNotListed": [],
+  "newStopCandidates": [
+    {
+      "name": "ŽELEZNIČKA STANICA (RUMENAČKI PUT)",
+      "coordinates": [
+        19.804492,
+        45.273896
+      ],
+      "zone": "I",
+      "sourceLineLabels": [
+        "4A",
+        "4B"
+      ],
+      "shapeVertexIndex": 0,
+      "savedStopId": null,
+      "matchMethod": null,
+      "nearestSavedStop": {
+        "id": 236,
+        "name": "PUT NOVOSADSKOG PARTIZANSKOG ODREDA - STANDARD",
+        "distanceM": 419.1
+      },
+      "routes": [
+        "4A",
+        "4B"
+      ]
+    },
+    {
+      "name": "Драгослава Срејовића - Марка Сервијског",
+      "coordinates": [
+        19.77156737647438,
+        45.25164950981721
+      ],
+      "zone": "I",
+      "sourceLineLabels": [
+        "52A"
+      ],
+      "shapeVertexIndex": 46,
+      "savedStopId": null,
+      "matchMethod": null,
+      "nearestSavedStop": {
+        "id": 457,
+        "name": "VETERNIK - FEŠTER",
+        "distanceM": 610.2
+      },
+      "routes": [
+        "52A"
+      ]
+    },
+    {
+      "name": "Драгослава Срејовића - Стевана Пеци Поповића",
+      "coordinates": [
+        19.76695802443947,
+        45.252738309130955
+      ],
+      "zone": "I",
+      "sourceLineLabels": [
+        "52A"
+      ],
+      "shapeVertexIndex": 46,
+      "savedStopId": null,
+      "matchMethod": null,
+      "nearestSavedStop": {
+        "id": 292,
+        "name": "VETERNIK - TOME MAKSIMOVIĆA - STADION",
+        "distanceM": 419.6
+      },
+      "routes": [
+        "52A"
+      ]
+    },
+    {
+      "name": "Драгослава Срејовића - Три багрема",
+      "coordinates": [
+        19.766866752781823,
+        45.25262241799572
+      ],
+      "zone": "I",
+      "sourceLineLabels": [
+        "52B"
+      ],
+      "shapeVertexIndex": 25,
+      "savedStopId": null,
+      "matchMethod": null,
+      "nearestSavedStop": {
+        "id": 292,
+        "name": "VETERNIK - TOME MAKSIMOVIĆA - STADION",
+        "distanceM": 418.8
+      },
+      "routes": [
+        "52B"
+      ]
+    },
+    {
+      "name": "Драгослава Срејовића 22",
+      "coordinates": [
+        19.77877615511144,
+        45.25002621287024
+      ],
+      "zone": "I",
+      "sourceLineLabels": [
+        "52A"
+      ],
+      "shapeVertexIndex": 45,
+      "savedStopId": null,
+      "matchMethod": null,
+      "nearestSavedStop": {
+        "id": 458,
+        "name": "SPORTSKI CENTAR",
+        "distanceM": 616.4
+      },
+      "routes": [
+        "52A"
+      ]
+    },
+    {
+      "name": "Драгослава Срејовића 37-39",
+      "coordinates": [
+        19.779120177312148,
+        45.24983619565658
+      ],
+      "zone": "I",
+      "sourceLineLabels": [
+        "52B"
+      ],
+      "shapeVertexIndex": 30,
+      "savedStopId": null,
+      "matchMethod": null,
+      "nearestSavedStop": {
+        "id": 458,
+        "name": "SPORTSKI CENTAR",
+        "distanceM": 613.6
+      },
+      "routes": [
+        "52B"
+      ]
+    },
+    {
+      "name": "Драгослава Срејовића 75",
+      "coordinates": [
+        19.77337295324791,
+        45.251171651987136
+      ],
+      "zone": "I",
+      "sourceLineLabels": [
+        "52B"
+      ],
+      "shapeVertexIndex": 27,
+      "savedStopId": null,
+      "matchMethod": null,
+      "nearestSavedStop": {
+        "id": 458,
+        "name": "SPORTSKI CENTAR",
+        "distanceM": 658.2
+      },
+      "routes": [
+        "52B"
+      ]
+    }
+  ],
+  "coordinateMatchedLabelDifferences": [],
+  "routeChanges": [
+    {
+      "routeId": "7",
+      "displayNumber": "4A",
+      "currentTitle": "LIMAN 4 - CENTAR - ŽELEZNIČKA STANICA",
+      "savedTitle": "LIMAN 4 - CENTAR - ŽELEZNIČKA STANICA",
+      "hasSavedPath": true,
+      "geometry": {
+        "changed": true,
+        "savedVertices": 94,
+        "currentVertices": 117,
+        "savedLengthM": 5808.5,
+        "currentLengthM": 8217.9,
+        "lengthDeltaM": 2409.4,
+        "currentShapeReversedForComparison": false,
+        "startDisplacementM": 2240.1,
+        "endDisplacementM": 0.0,
+        "savedEndpoints": [
+          [
+            19.829694628715515,
+            45.26448492693373
+          ],
+          [
+            19.826282858848572,
+            45.23705022771723
+          ]
+        ],
+        "currentEndpoints": [
+          [
+            19.804433584213257,
+            45.2739610576263
+          ],
+          [
+            19.826282858848572,
+            45.23705022771723
+          ]
+        ],
+        "savedStartOnCurrent": {
+          "segmentIndex": 28,
+          "fraction": 0.867374,
+          "distanceAlongShapeM": 2598.7,
+          "distanceFromShapeM": 46.81
+        },
+        "savedEndOnCurrent": {
+          "segmentIndex": 115,
+          "fraction": 1,
+          "distanceAlongShapeM": 8217.86,
+          "distanceFromShapeM": 0.0
+        },
+        "classification": "endpoint_extension_candidate"
+      },
+      "addedKnownStops": [
+        {
+          "name": "RUMENAČKI PUT - AVIJATIČARSKA",
+          "coordinates": [
+            19.8079135339,
+            45.2712216153
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "14A",
+            "14SA",
+            "14ĐA",
+            "41A",
+            "42A",
+            "42KNA",
+            "43A",
+            "10APTA",
+            "15APTA",
+            "42KRA",
+            "43RTKA",
+            "43TKA"
+          ],
+          "shapeVertexIndex": 9,
+          "savedStopId": 148,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 120,
+            "name": "AVIJATIČARSKA - RUMENAČKI PUT",
+            "distanceM": 90.8
+          }
+        },
+        {
+          "name": "RUMENAČKI PUT - BENZINSKA PUMPA",
+          "coordinates": [
+            19.8121474846,
+            45.2681204351
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "5A",
+            "10APTA",
+            "14A",
+            "14SA",
+            "14ĐA",
+            "15APTA"
+          ],
+          "shapeVertexIndex": 12,
+          "savedStopId": 119,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 119,
+            "name": "RUMENAČKI PUT - BENZINSKA PUMPA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "RUMENAČKA - RADNIČKO IGRALIŠTE",
+          "coordinates": [
+            19.8148147237,
+            45.2660444179
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "5A",
+            "10APTA",
+            "14A",
+            "14SA",
+            "41A",
+            "42A",
+            "42KRA",
+            "42KNA",
+            "43A",
+            "15APTA",
+            "43RTKA",
+            "43TKA"
+          ],
+          "shapeVertexIndex": 13,
+          "savedStopId": 137,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 137,
+            "name": "RUMENAČKA - RADNIČKO IGRALIŠTE",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "RUMENAČKA - BULEVAR JAŠE TOMIĆA",
+          "coordinates": [
+            19.8182127414,
+            45.2633439588
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "3A",
+            "4A",
+            "5A",
+            "7B",
+            "14A",
+            "14SA",
+            "18B",
+            "41A",
+            "42A",
+            "42KRA",
+            "43A",
+            "10APTA",
+            "15APTA",
+            "43RTKA",
+            "43TKA"
+          ],
+          "shapeVertexIndex": 16,
+          "savedStopId": 85,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 85,
+            "name": "RUMENAČKA - BULEVAR JAŠE TOMIĆA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR JAŠE TOMIĆA - ŽELEZNIČKI PARK",
+          "coordinates": [
+            19.8231059398,
+            45.2640771252
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "7B",
+            "10APTA",
+            "10ALA",
+            "10MALA",
+            "10ZKRA",
+            "11A",
+            "11ĐA",
+            "14A",
+            "14SA",
+            "15APTA"
+          ],
+          "shapeVertexIndex": 21,
+          "savedStopId": 199,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 199,
+            "name": "BULEVAR JAŠE TOMIĆA - ŽELEZNIČKI PARK",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR JAŠE TOMIĆA - ŽELEZNIČKA STANICA",
+          "coordinates": [
+            19.8291811843,
+            45.2640665923
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "7B",
+            "10APTA",
+            "10ALA",
+            "10MALA",
+            "10ZKRA",
+            "10APTA",
+            "11A",
+            "11ĐA",
+            "14A",
+            "14SA"
+          ],
+          "shapeVertexIndex": 28,
+          "savedStopId": 198,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 198,
+            "name": "BULEVAR JAŠE TOMIĆA - ŽELEZNIČKA STANICA",
+            "distanceM": 0.0
+          }
+        }
+      ],
+      "unknownStopCandidates": [
+        {
+          "name": "ŽELEZNIČKA STANICA (RUMENAČKI PUT)",
+          "coordinates": [
+            19.804492,
+            45.273896
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "4B"
+          ],
+          "shapeVertexIndex": 0,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 236,
+            "name": "PUT NOVOSADSKOG PARTIZANSKOG ODREDA - STANDARD",
+            "distanceM": 419.1
+          }
+        }
+      ],
+      "savedStopsNotReturned": [
+        {
+          "savedStopId": 107,
+          "name": "ŽELEZNIČKA STANICA - DOLASCI"
+        }
+      ],
+      "savedOccurrenceCount": 13,
+      "currentDeduplicatedStopCount": 19,
+      "currentStopsInShapeOrder": [
+        {
+          "name": "ŽELEZNIČKA STANICA (RUMENAČKI PUT)",
+          "coordinates": [
+            19.804492,
+            45.273896
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "4B"
+          ],
+          "shapeVertexIndex": 0,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 236,
+            "name": "PUT NOVOSADSKOG PARTIZANSKOG ODREDA - STANDARD",
+            "distanceM": 419.1
+          }
+        },
+        {
+          "name": "RUMENAČKI PUT - AVIJATIČARSKA",
+          "coordinates": [
+            19.8079135339,
+            45.2712216153
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "14A",
+            "14SA",
+            "14ĐA",
+            "41A",
+            "42A",
+            "42KNA",
+            "43A",
+            "10APTA",
+            "15APTA",
+            "42KRA",
+            "43RTKA",
+            "43TKA"
+          ],
+          "shapeVertexIndex": 9,
+          "savedStopId": 148,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 120,
+            "name": "AVIJATIČARSKA - RUMENAČKI PUT",
+            "distanceM": 90.8
+          }
+        },
+        {
+          "name": "RUMENAČKI PUT - BENZINSKA PUMPA",
+          "coordinates": [
+            19.8121474846,
+            45.2681204351
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "5A",
+            "10APTA",
+            "14A",
+            "14SA",
+            "14ĐA",
+            "15APTA"
+          ],
+          "shapeVertexIndex": 12,
+          "savedStopId": 119,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 119,
+            "name": "RUMENAČKI PUT - BENZINSKA PUMPA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "RUMENAČKA - RADNIČKO IGRALIŠTE",
+          "coordinates": [
+            19.8148147237,
+            45.2660444179
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "5A",
+            "10APTA",
+            "14A",
+            "14SA",
+            "41A",
+            "42A",
+            "42KRA",
+            "42KNA",
+            "43A",
+            "15APTA",
+            "43RTKA",
+            "43TKA"
+          ],
+          "shapeVertexIndex": 13,
+          "savedStopId": 137,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 137,
+            "name": "RUMENAČKA - RADNIČKO IGRALIŠTE",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "RUMENAČKA - BULEVAR JAŠE TOMIĆA",
+          "coordinates": [
+            19.8182127414,
+            45.2633439588
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "3A",
+            "4A",
+            "5A",
+            "7B",
+            "14A",
+            "14SA",
+            "18B",
+            "41A",
+            "42A",
+            "42KRA",
+            "43A",
+            "10APTA",
+            "15APTA",
+            "43RTKA",
+            "43TKA"
+          ],
+          "shapeVertexIndex": 16,
+          "savedStopId": 85,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 85,
+            "name": "RUMENAČKA - BULEVAR JAŠE TOMIĆA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR JAŠE TOMIĆA - ŽELEZNIČKI PARK",
+          "coordinates": [
+            19.8231059398,
+            45.2640771252
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "7B",
+            "10APTA",
+            "10ALA",
+            "10MALA",
+            "10ZKRA",
+            "11A",
+            "11ĐA",
+            "14A",
+            "14SA",
+            "15APTA"
+          ],
+          "shapeVertexIndex": 21,
+          "savedStopId": 199,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 199,
+            "name": "BULEVAR JAŠE TOMIĆA - ŽELEZNIČKI PARK",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR JAŠE TOMIĆA - ŽELEZNIČKA STANICA",
+          "coordinates": [
+            19.8291811843,
+            45.2640665923
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "7B",
+            "10APTA",
+            "10ALA",
+            "10MALA",
+            "10ZKRA",
+            "10APTA",
+            "11A",
+            "11ĐA",
+            "14A",
+            "14SA"
+          ],
+          "shapeVertexIndex": 28,
+          "savedStopId": 198,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 198,
+            "name": "BULEVAR JAŠE TOMIĆA - ŽELEZNIČKA STANICA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR OSLOBOĐENJA - BULEVAR KRALJA PETRA PRVOG",
+          "coordinates": [
+            19.8318492939,
+            45.2613766166
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "3AB",
+            "4A",
+            "5NB",
+            "7B",
+            "10ALA",
+            "14A",
+            "15NKA",
+            "17B",
+            "19B"
+          ],
+          "shapeVertexIndex": 39,
+          "savedStopId": 102,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 80,
+            "name": "BULEVAR KRALJA PETRA PRVOG - BULEVAR OSLOBOĐENJA",
+            "distanceM": 95.3
+          }
+        },
+        {
+          "name": "BULEVAR OSLOBOĐENJA - POKRAJINSKI SUP",
+          "coordinates": [
+            19.8351029309,
+            45.255629856
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "3AB",
+            "4A",
+            "5NB",
+            "7B",
+            "10ALA",
+            "10MALA",
+            "14A",
+            "15NKA",
+            "15NPA",
+            "17B",
+            "18B",
+            "19B",
+            "64B",
+            "68B",
+            "68ISB",
+            "68KPB",
+            "69B",
+            "69ĐB",
+            "71B",
+            "71ČB",
+            "71ČTB",
+            "71ISB",
+            "72B",
+            "73B",
+            "74B",
+            "76B"
+          ],
+          "shapeVertexIndex": 45,
+          "savedStopId": 106,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 106,
+            "name": "BULEVAR OSLOBOĐENJA - POKRAJINSKI SUP",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR OSLOBOĐENJA - FUTOŠKA PIJACA",
+          "coordinates": [
+            19.8368000824,
+            45.2525198464
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "3AB",
+            "4A",
+            "5A",
+            "5NB",
+            "7B",
+            "10A",
+            "14A",
+            "15NKA",
+            "15NPA",
+            "18B",
+            "19B",
+            "60B",
+            "61B",
+            "62B",
+            "63B",
+            "64B",
+            "68B",
+            "68ISB",
+            "68KPB",
+            "69B",
+            "69ĐB",
+            "71B",
+            "71ČB",
+            "71ISB",
+            "71ČTB",
+            "71AB",
+            "72B",
+            "73B",
+            "74B",
+            "76B",
+            "77B",
+            "78B",
+            "79B",
+            "80B",
+            "81B",
+            "84B",
+            "86B"
+          ],
+          "shapeVertexIndex": 46,
+          "savedStopId": 105,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 105,
+            "name": "BULEVAR OSLOBOĐENJA - FUTOŠKA PIJACA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR MIHAJLA PUPINA - POTHODNIK",
+          "coordinates": [
+            19.844141,
+            45.253519
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "1GLB",
+            "1B",
+            "1JB",
+            "3A",
+            "3AB",
+            "4A",
+            "6A",
+            "6DA",
+            "8B",
+            "12B",
+            "18B"
+          ],
+          "shapeVertexIndex": 61,
+          "savedStopId": 3,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 3,
+            "name": "BULEVAR MIHAJLA PUPINA - POTHODNIK",
+            "distanceM": 20.6
+          }
+        },
+        {
+          "name": "ŽARKA ZRENJANINA - IZVRŠNO VEĆE",
+          "coordinates": [
+            19.8475593745,
+            45.2528535063
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "1GLB",
+            "1B",
+            "1JB",
+            "4A",
+            "8B",
+            "9A",
+            "9AA",
+            "12B",
+            "18B",
+            "60A",
+            "61A",
+            "62A",
+            "63A",
+            "64A",
+            "69A",
+            "71VMČA"
+          ],
+          "shapeVertexIndex": 70,
+          "savedStopId": 24,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 24,
+            "name": "ŽARKA ZRENJANINA - IZVRŠNO VEĆE",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "STRAŽILOVSKA - URBIS",
+          "coordinates": [
+            19.8492059684,
+            45.2481301777
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "1GLB",
+            "1B",
+            "1JB",
+            "4A",
+            "8B",
+            "9A",
+            "9AA",
+            "11A",
+            "18B"
+          ],
+          "shapeVertexIndex": 81,
+          "savedStopId": 25,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 25,
+            "name": "STRAŽILOVSKA - URBIS",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "FRUŠKOGORSKA - DOKTORA ILIJE ĐURIČIĆA",
+          "coordinates": [
+            19.847528317,
+            45.2429842112
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "1GLB",
+            "1B",
+            "1JB",
+            "4A",
+            "8B",
+            "11A",
+            "13B"
+          ],
+          "shapeVertexIndex": 97,
+          "savedStopId": 26,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 26,
+            "name": "FRUŠKOGORSKA - DOKTORA ILIJE ĐURIČIĆA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "NARODNOG FRONTA - BULEVAR OSLOBOĐENJA",
+          "coordinates": [
+            19.843435786,
+            45.2417640206
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "11A"
+          ],
+          "shapeVertexIndex": 103,
+          "savedStopId": 116,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 116,
+            "name": "NARODNOG FRONTA - BULEVAR OSLOBOĐENJA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "NARODNOG FRONTA - ŠEKSPIROVA",
+          "coordinates": [
+            19.8384767147,
+            45.2403689153
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "7B",
+            "11A"
+          ],
+          "shapeVertexIndex": 105,
+          "savedStopId": 115,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 115,
+            "name": "NARODNOG FRONTA - ŠEKSPIROVA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "NARODNOG FRONTA - BALZAKOVA",
+          "coordinates": [
+            19.833210388,
+            45.2388659784
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "7B",
+            "11A"
+          ],
+          "shapeVertexIndex": 106,
+          "savedStopId": 114,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 114,
+            "name": "NARODNOG FRONTA - BALZAKOVA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "NARODNOG FRONTA - IVE ANDRIĆA",
+          "coordinates": [
+            19.8276347235,
+            45.2373436138
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "7B",
+            "11A"
+          ],
+          "shapeVertexIndex": 108,
+          "savedStopId": 113,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 113,
+            "name": "NARODNOG FRONTA - IVE ANDRIĆA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "NARODNOG FRONTA - OKRETNICA",
+          "coordinates": [
+            19.8262756442,
+            45.2371046813
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "4B"
+          ],
+          "shapeVertexIndex": 116,
+          "savedStopId": 117,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 117,
+            "name": "NARODNOG FRONTA - OKRETNICA",
+            "distanceM": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "routeId": "8",
+      "displayNumber": "4B",
+      "currentTitle": "ŽELEZNIČKA STANICA - CENTAR - LIMAN 4",
+      "savedTitle": "ŽELEZNIČKA STANICA - CENTAR - LIMAN 4",
+      "hasSavedPath": true,
+      "geometry": {
+        "changed": true,
+        "savedVertices": 160,
+        "currentVertices": 204,
+        "savedLengthM": 5433.7,
+        "currentLengthM": 8938.1,
+        "lengthDeltaM": 3504.3,
+        "currentShapeReversedForComparison": false,
+        "startDisplacementM": 2347.7,
+        "endDisplacementM": 0.0,
+        "savedEndpoints": [
+          [
+            19.830506958057867,
+            45.2633858040623
+          ],
+          [
+            19.826338826387655,
+            45.23704959690586
+          ]
+        ],
+        "currentEndpoints": [
+          [
+            19.804483353157423,
+            45.273889310177
+          ],
+          [
+            19.826338826387655,
+            45.23704959690586
+          ]
+        ],
+        "savedStartOnCurrent": {
+          "segmentIndex": 43,
+          "fraction": 0.577522,
+          "distanceAlongShapeM": 3504.27,
+          "distanceFromShapeM": 1.15
+        },
+        "savedEndOnCurrent": {
+          "segmentIndex": 202,
+          "fraction": 1,
+          "distanceAlongShapeM": 8938.05,
+          "distanceFromShapeM": 0.0
+        },
+        "classification": "endpoint_extension_candidate"
+      },
+      "addedKnownStops": [
+        {
+          "name": "RUMENAČKI PUT - KRUŽNI TOK",
+          "coordinates": [
+            19.8018176756,
+            45.2747023047
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4B",
+            "14B",
+            "14SB",
+            "14ĐB",
+            "41B",
+            "42B",
+            "42NKB",
+            "43B",
+            "43KRB",
+            "43TKB"
+          ],
+          "shapeVertexIndex": 21,
+          "savedStopId": 283,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 283,
+            "name": "RUMENAČKI PUT - KRUŽNI TOK",
+            "distanceM": 205.0
+          }
+        },
+        {
+          "name": "RUMENAČKI PUT - AVIJATIČARSKA",
+          "coordinates": [
+            19.8089150153,
+            45.2702133075
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4B",
+            "5B",
+            "10APTB",
+            "14B",
+            "14SB",
+            "14ĐB",
+            "41B",
+            "42B",
+            "42NKB",
+            "43B",
+            "15APTB",
+            "43KRB",
+            "43TKB"
+          ],
+          "shapeVertexIndex": 27,
+          "savedStopId": 148,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 148,
+            "name": "RUMENAČKI PUT - AVIJATIČARSKA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "RUMENAČKA - POLICIJSKA STANICA",
+          "coordinates": [
+            19.8130603695,
+            45.2670846403
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4B",
+            "5B",
+            "10APTB",
+            "14B",
+            "14SB",
+            "14ĐB",
+            "15APTB",
+            "41B",
+            "42B",
+            "42NKB",
+            "43B",
+            "43KRB",
+            "43TKB"
+          ],
+          "shapeVertexIndex": 28,
+          "savedStopId": 149,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 149,
+            "name": "RUMENAČKA - POLICIJSKA STANICA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "RUMENAČKA - KORNELIJA STANKOVIĆA",
+          "coordinates": [
+            19.8174016008,
+            45.2636389127
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "3B",
+            "4B",
+            "5B",
+            "7A",
+            "10ALB",
+            "10APTB",
+            "10ALMB",
+            "14B",
+            "14SB",
+            "15APTB",
+            "18A"
+          ],
+          "shapeVertexIndex": 32,
+          "savedStopId": 100,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 100,
+            "name": "RUMENAČKA - KORNELIJA STANKOVIĆA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR JAŠE TOMIĆA - PARISKE KOMUNE",
+          "coordinates": [
+            19.8246328903,
+            45.2637816804
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4B",
+            "7A",
+            "10ALB",
+            "10ALMB",
+            "10APTB",
+            "11B",
+            "11ĐB",
+            "14B",
+            "14SB",
+            "15APTB"
+          ],
+          "shapeVertexIndex": 39,
+          "savedStopId": 191,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 191,
+            "name": "BULEVAR JAŠE TOMIĆA - PARISKE KOMUNE",
+            "distanceM": 0.0
+          }
+        }
+      ],
+      "unknownStopCandidates": [
+        {
+          "name": "ŽELEZNIČKA STANICA (RUMENAČKI PUT)",
+          "coordinates": [
+            19.804492,
+            45.273896
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "4B"
+          ],
+          "shapeVertexIndex": 0,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 236,
+            "name": "PUT NOVOSADSKOG PARTIZANSKOG ODREDA - STANDARD",
+            "distanceM": 419.1
+          }
+        }
+      ],
+      "savedStopsNotReturned": [],
+      "savedOccurrenceCount": 13,
+      "currentDeduplicatedStopCount": 19,
+      "currentStopsInShapeOrder": [
+        {
+          "name": "ŽELEZNIČKA STANICA (RUMENAČKI PUT)",
+          "coordinates": [
+            19.804492,
+            45.273896
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "4B"
+          ],
+          "shapeVertexIndex": 0,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 236,
+            "name": "PUT NOVOSADSKOG PARTIZANSKOG ODREDA - STANDARD",
+            "distanceM": 419.1
+          }
+        },
+        {
+          "name": "RUMENAČKI PUT - KRUŽNI TOK",
+          "coordinates": [
+            19.8018176756,
+            45.2747023047
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4B",
+            "14B",
+            "14SB",
+            "14ĐB",
+            "41B",
+            "42B",
+            "42NKB",
+            "43B",
+            "43KRB",
+            "43TKB"
+          ],
+          "shapeVertexIndex": 21,
+          "savedStopId": 283,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 283,
+            "name": "RUMENAČKI PUT - KRUŽNI TOK",
+            "distanceM": 205.0
+          }
+        },
+        {
+          "name": "RUMENAČKI PUT - AVIJATIČARSKA",
+          "coordinates": [
+            19.8089150153,
+            45.2702133075
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4B",
+            "5B",
+            "10APTB",
+            "14B",
+            "14SB",
+            "14ĐB",
+            "41B",
+            "42B",
+            "42NKB",
+            "43B",
+            "15APTB",
+            "43KRB",
+            "43TKB"
+          ],
+          "shapeVertexIndex": 27,
+          "savedStopId": 148,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 148,
+            "name": "RUMENAČKI PUT - AVIJATIČARSKA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "RUMENAČKA - POLICIJSKA STANICA",
+          "coordinates": [
+            19.8130603695,
+            45.2670846403
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4B",
+            "5B",
+            "10APTB",
+            "14B",
+            "14SB",
+            "14ĐB",
+            "15APTB",
+            "41B",
+            "42B",
+            "42NKB",
+            "43B",
+            "43KRB",
+            "43TKB"
+          ],
+          "shapeVertexIndex": 28,
+          "savedStopId": 149,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 149,
+            "name": "RUMENAČKA - POLICIJSKA STANICA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "RUMENAČKA - KORNELIJA STANKOVIĆA",
+          "coordinates": [
+            19.8174016008,
+            45.2636389127
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "3B",
+            "4B",
+            "5B",
+            "7A",
+            "10ALB",
+            "10APTB",
+            "10ALMB",
+            "14B",
+            "14SB",
+            "15APTB",
+            "18A"
+          ],
+          "shapeVertexIndex": 32,
+          "savedStopId": 100,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 100,
+            "name": "RUMENAČKA - KORNELIJA STANKOVIĆA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR JAŠE TOMIĆA - PARISKE KOMUNE",
+          "coordinates": [
+            19.8246328903,
+            45.2637816804
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4B",
+            "7A",
+            "10ALB",
+            "10ALMB",
+            "10APTB",
+            "11B",
+            "11ĐB",
+            "14B",
+            "14SB",
+            "15APTB"
+          ],
+          "shapeVertexIndex": 39,
+          "savedStopId": 191,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 191,
+            "name": "BULEVAR JAŠE TOMIĆA - PARISKE KOMUNE",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR OSLOBOĐENJA - BULEVAR JAŠE TOMIĆA",
+          "coordinates": [
+            19.8304838937,
+            45.263325649
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "3AA",
+            "4B",
+            "5NA",
+            "7A",
+            "10ALB",
+            "10ALMB",
+            "10APTB",
+            "14B",
+            "14SB",
+            "15KNB",
+            "15NPB",
+            "19A"
+          ],
+          "shapeVertexIndex": 44,
+          "savedStopId": 104,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 104,
+            "name": "BULEVAR OSLOBOĐENJA - BULEVAR JAŠE TOMIĆA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR OSLOBOĐENJA - BULEVAR KRALJA PETRA PRVOG",
+          "coordinates": [
+            19.8322222835,
+            45.2601777537
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "3AA",
+            "4B",
+            "5NA",
+            "7A",
+            "10ALB",
+            "10ALMB",
+            "14B",
+            "14SB",
+            "15KNB",
+            "15NPB",
+            "18A",
+            "19A"
+          ],
+          "shapeVertexIndex": 52,
+          "savedStopId": 102,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 102,
+            "name": "BULEVAR OSLOBOĐENJA - BULEVAR KRALJA PETRA PRVOG",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR OSLOBOÐENJA - NOVOSADSKOG SAJMA",
+          "coordinates": [
+            19.8353175469,
+            45.2545506888
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "3AA",
+            "4B",
+            "5B",
+            "5NA",
+            "7A",
+            "10ALB",
+            "10ALMB",
+            "14B",
+            "14SB",
+            "15KNB",
+            "15NPB",
+            "18A",
+            "19A",
+            "64A",
+            "68A",
+            "68ISA",
+            "69A",
+            "71A",
+            "71ČA",
+            "71ISA",
+            "71VMČA",
+            "72A",
+            "73A",
+            "74A",
+            "76A"
+          ],
+          "shapeVertexIndex": 61,
+          "savedStopId": 103,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 103,
+            "name": "BULEVAR OSLOBOÐENJA - NOVOSADSKOG SAJMA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "JEVREJSKA - BULEVAR OSLOBOĐENJA",
+          "coordinates": [
+            19.8377609655,
+            45.2522080286
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "2B",
+            "3AA",
+            "4B",
+            "5B",
+            "5NA",
+            "6B",
+            "6DB",
+            "10ALB",
+            "10ALMB",
+            "14B",
+            "14SB",
+            "15KNB",
+            "15NPB",
+            "18A"
+          ],
+          "shapeVertexIndex": 72,
+          "savedStopId": 66,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 66,
+            "name": "JEVREJSKA - BULEVAR OSLOBOĐENJA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR MIHAJLA PUPINA - POTHODNIK",
+          "coordinates": [
+            19.844187,
+            45.253337
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "1GLA",
+            "1A",
+            "1JA",
+            "3B",
+            "3AA",
+            "4B",
+            "6B",
+            "6DB",
+            "8A",
+            "12A",
+            "18A"
+          ],
+          "shapeVertexIndex": 102,
+          "savedStopId": 3,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 3,
+            "name": "BULEVAR MIHAJLA PUPINA - POTHODNIK",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "ŽARKA ZRENJANINA - OPŠTINA",
+          "coordinates": [
+            19.8471827488,
+            45.2524025428
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "1GLA",
+            "1A",
+            "1JA",
+            "4B",
+            "8A",
+            "9B",
+            "9AB",
+            "12A",
+            "60B",
+            "61B",
+            "62B",
+            "63B",
+            "64B",
+            "69B",
+            "18A"
+          ],
+          "shapeVertexIndex": 120,
+          "savedStopId": 20,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 20,
+            "name": "ŽARKA ZRENJANINA - OPŠTINA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR CARA LAZARA - URBIS",
+          "coordinates": [
+            19.8488525074,
+            45.2474414598
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "1GLA",
+            "1A",
+            "1JA",
+            "4B",
+            "8A",
+            "9B",
+            "9AB",
+            "11B",
+            "18A",
+            "71ČTB"
+          ],
+          "shapeVertexIndex": 145,
+          "savedStopId": 5,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 5,
+            "name": "BULEVAR CARA LAZARA - URBIS",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "NARODNOG FRONTA - FRUŠKOGORSKA",
+          "coordinates": [
+            19.8467941518,
+            45.2424582038
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4B",
+            "11B"
+          ],
+          "shapeVertexIndex": 172,
+          "savedStopId": 118,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 118,
+            "name": "NARODNOG FRONTA - FRUŠKOGORSKA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "NARODNOG FRONTA - BULEVAR OSLOBOĐENJA",
+          "coordinates": [
+            19.8415475397,
+            45.2414328005
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4B",
+            "7A",
+            "11B"
+          ],
+          "shapeVertexIndex": 187,
+          "savedStopId": 116,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 327,
+            "name": "BULEVAR OSLOBOĐENJA - MOST SLOBODE",
+            "distanceM": 109.1
+          }
+        },
+        {
+          "name": "NARODNOG FRONTA - ŠEKSPIROVA",
+          "coordinates": [
+            19.8370412179,
+            45.2400602044
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4B",
+            "7A",
+            "11B"
+          ],
+          "shapeVertexIndex": 191,
+          "savedStopId": 115,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 115,
+            "name": "NARODNOG FRONTA - ŠEKSPIROVA",
+            "distanceM": 117.5
+          }
+        },
+        {
+          "name": "NARODNOG FRONTA - BALZAKOVA",
+          "coordinates": [
+            19.8316359129,
+            45.23861537
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4B",
+            "7A",
+            "11B"
+          ],
+          "shapeVertexIndex": 196,
+          "savedStopId": 114,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 114,
+            "name": "NARODNOG FRONTA - BALZAKOVA",
+            "distanceM": 126.4
+          }
+        },
+        {
+          "name": "NARODNOG FRONTA - IVE ANDRIĆA",
+          "coordinates": [
+            19.8273963747,
+            45.2374119519
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4B",
+            "7A",
+            "11B"
+          ],
+          "shapeVertexIndex": 199,
+          "savedStopId": 113,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 113,
+            "name": "NARODNOG FRONTA - IVE ANDRIĆA",
+            "distanceM": 20.2
+          }
+        },
+        {
+          "name": "NARODNOG FRONTA - OKRETNICA",
+          "coordinates": [
+            19.8262756442,
+            45.2371046813
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "4A",
+            "4B"
+          ],
+          "shapeVertexIndex": 203,
+          "savedStopId": 117,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 117,
+            "name": "NARODNOG FRONTA - OKRETNICA",
+            "distanceM": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "routeId": "58",
+      "displayNumber": "52A",
+      "currentTitle": "NOVI SAD (ŽELEZNIČKA STANICA) - VETERNIK",
+      "savedTitle": "NOVI SAD (ŽELEZNIČKA STANICA) - VETERNIK",
+      "hasSavedPath": true,
+      "geometry": {
+        "changed": true,
+        "savedVertices": 77,
+        "currentVertices": 60,
+        "savedLengthM": 10437.0,
+        "currentLengthM": 9975.4,
+        "lengthDeltaM": -461.6,
+        "currentShapeReversedForComparison": false,
+        "startDisplacementM": 0.0,
+        "endDisplacementM": 0.0,
+        "savedEndpoints": [
+          [
+            19.830381274223328,
+            45.26511596295158
+          ],
+          [
+            19.756392538547516,
+            45.25660129224481
+          ]
+        ],
+        "currentEndpoints": [
+          [
+            19.830381274223328,
+            45.26511596295158
+          ],
+          [
+            19.756392538547516,
+            45.25660129224481
+          ]
+        ],
+        "savedStartOnCurrent": {
+          "segmentIndex": 0,
+          "fraction": 0,
+          "distanceAlongShapeM": 0.0,
+          "distanceFromShapeM": 0.0
+        },
+        "savedEndOnCurrent": {
+          "segmentIndex": 58,
+          "fraction": 1,
+          "distanceAlongShapeM": 9975.44,
+          "distanceFromShapeM": 0.0
+        },
+        "classification": "route_geometry_change"
+      },
+      "addedKnownStops": [
+        {
+          "name": "BULEVAR EVROPE - FUTOŠKA",
+          "coordinates": [
+            19.816518,
+            45.249118
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "13B",
+            "52A"
+          ],
+          "shapeVertexIndex": 31,
+          "savedStopId": 266,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 53,
+            "name": "FUTOŠKA - BULEVAR EVROPE",
+            "distanceM": 96.9
+          }
+        },
+        {
+          "name": "RAŠE RADUJKOVA - STOJANA NOVAKOVIĆA",
+          "coordinates": [
+            19.8064282878,
+            45.2540476132
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "8B",
+            "52A"
+          ],
+          "shapeVertexIndex": 35,
+          "savedStopId": 216,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 216,
+            "name": "RAŠE RADUJKOVA - STOJANA NOVAKOVIĆA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR JOVANA DUČIĆA - BULEVAR KNEZA MILOŠA",
+          "coordinates": [
+            19.7915144259,
+            45.2489713023
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "2A",
+            "7A",
+            "7B",
+            "8B",
+            "9B",
+            "9AB",
+            "18A",
+            "18B",
+            "52A"
+          ],
+          "shapeVertexIndex": 36,
+          "savedStopId": 52,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 52,
+            "name": "BULEVAR JOVANA DUČIĆA - BULEVAR KNEZA MILOŠA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "NOVO NASELJE - KRUŽNI TOK",
+          "coordinates": [
+            19.786933,
+            45.248251
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "2A",
+            "7A",
+            "7B",
+            "8B",
+            "9B",
+            "9AB",
+            "18A",
+            "18B",
+            "52A"
+          ],
+          "shapeVertexIndex": 39,
+          "savedStopId": 57,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 57,
+            "name": "NOVO NASELJE - KRUŽNI TOK",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "VETERNIK - TOME MAKSIMOVIĆA - STADION",
+          "coordinates": [
+            19.7620929551699,
+            45.2543231427185
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "14B",
+            "52A"
+          ],
+          "shapeVertexIndex": 47,
+          "savedStopId": 292,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 292,
+            "name": "VETERNIK - TOME MAKSIMOVIĆA - STADION",
+            "distanceM": 0.0
+          }
+        }
+      ],
+      "unknownStopCandidates": [
+        {
+          "name": "Драгослава Срејовића 22",
+          "coordinates": [
+            19.77877615511144,
+            45.25002621287024
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52A"
+          ],
+          "shapeVertexIndex": 45,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 458,
+            "name": "SPORTSKI CENTAR",
+            "distanceM": 616.4
+          }
+        },
+        {
+          "name": "Драгослава Срејовића - Марка Сервијског",
+          "coordinates": [
+            19.77156737647438,
+            45.25164950981721
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52A"
+          ],
+          "shapeVertexIndex": 46,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 457,
+            "name": "VETERNIK - FEŠTER",
+            "distanceM": 610.2
+          }
+        },
+        {
+          "name": "Драгослава Срејовића - Стевана Пеци Поповића",
+          "coordinates": [
+            19.76695802443947,
+            45.252738309130955
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52A"
+          ],
+          "shapeVertexIndex": 46,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 292,
+            "name": "VETERNIK - TOME MAKSIMOVIĆA - STADION",
+            "distanceM": 419.6
+          }
+        }
+      ],
+      "savedStopsNotReturned": [
+        {
+          "savedStopId": 53,
+          "name": "FUTOŠKA - BULEVAR EVROPE"
+        },
+        {
+          "savedStopId": 56,
+          "name": "FUTOŠKA - JODNA BANJA"
+        },
+        {
+          "savedStopId": 58,
+          "name": "FUTOŠKI PUT - SATELITSKA PIJACA"
+        },
+        {
+          "savedStopId": 59,
+          "name": "FUTOŠKA - JUGOALAT"
+        },
+        {
+          "savedStopId": 284,
+          "name": "VETERNIK - CENTAR"
+        },
+        {
+          "savedStopId": 289,
+          "name": "VETERNIK - STADION"
+        },
+        {
+          "savedStopId": 452,
+          "name": "VETERNIK - NOVOSADSKI PUT - SONJE MARINKOVIĆ"
+        },
+        {
+          "savedStopId": 453,
+          "name": "NOVOSADSKI PUT - ZORANA RADMILOVIĆA"
+        },
+        {
+          "savedStopId": 454,
+          "name": "FUTOŠKI PUT - BENZINSKA PUMPA"
+        },
+        {
+          "savedStopId": 455,
+          "name": "FUTOŠKI PUT - GARAŽA GSP-A"
+        },
+        {
+          "savedStopId": 457,
+          "name": "VETERNIK - FEŠTER"
+        },
+        {
+          "savedStopId": 458,
+          "name": "SPORTSKI CENTAR"
+        },
+        {
+          "savedStopId": 460,
+          "name": "FUTOŠKI PUT - GRAFIKA"
+        }
+      ],
+      "savedOccurrenceCount": 20,
+      "currentDeduplicatedStopCount": 15,
+      "currentStopsInShapeOrder": [
+        {
+          "name": "ŽELEZNIČKA STANICA TERMINAL",
+          "coordinates": [
+            19.8303881347,
+            45.2650262948
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52A",
+            "56A"
+          ],
+          "shapeVertexIndex": 0,
+          "savedStopId": 304,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 107,
+            "name": "ŽELEZNIČKA STANICA - DOLASCI",
+            "distanceM": 20.0
+          }
+        },
+        {
+          "name": "BULEVAR OSLOBOĐENJA - BULEVAR KRALJA PETRA PRVOG",
+          "coordinates": [
+            19.8322222835,
+            45.2601777537
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52A",
+            "53A",
+            "53CGA",
+            "54A",
+            "54ŽAA",
+            "54AA",
+            "55A",
+            "55CGA",
+            "60A",
+            "61A",
+            "62A",
+            "63A",
+            "64A",
+            "68A",
+            "68ISA",
+            "69A",
+            "71A",
+            "71ČA",
+            "71ISA",
+            "71VMČA",
+            "72A",
+            "73A",
+            "74A",
+            "76A",
+            "77A",
+            "78A",
+            "79A",
+            "80A",
+            "81A",
+            "84A",
+            "86A"
+          ],
+          "shapeVertexIndex": 14,
+          "savedStopId": 102,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 102,
+            "name": "BULEVAR OSLOBOĐENJA - BULEVAR KRALJA PETRA PRVOG",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "FUTOŠKA - BULEVAR OSLOBOĐENJA",
+          "coordinates": [
+            19.8364491963,
+            45.2518040573
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52A",
+            "53A",
+            "53CGA",
+            "54A",
+            "54AA",
+            "54ŽAA",
+            "55A",
+            "55CGA",
+            "56A"
+          ],
+          "shapeVertexIndex": 20,
+          "savedStopId": 44,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 44,
+            "name": "FUTOŠKA - BULEVAR OSLOBOĐENJA",
+            "distanceM": 40.9
+          }
+        },
+        {
+          "name": "FUTOŠKA - BOLNICA",
+          "coordinates": [
+            19.8235646906,
+            45.2494540403
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52A",
+            "53A",
+            "53CGA",
+            "54A",
+            "54ŽAA",
+            "54AA",
+            "55A",
+            "55CGA",
+            "56A"
+          ],
+          "shapeVertexIndex": 26,
+          "savedStopId": 49,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 49,
+            "name": "FUTOŠKA - BOLNICA",
+            "distanceM": 21.3
+          }
+        },
+        {
+          "name": "BULEVAR EVROPE - FUTOŠKA",
+          "coordinates": [
+            19.816518,
+            45.249118
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "13B",
+            "52A"
+          ],
+          "shapeVertexIndex": 31,
+          "savedStopId": 266,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 53,
+            "name": "FUTOŠKA - BULEVAR EVROPE",
+            "distanceM": 96.9
+          }
+        },
+        {
+          "name": "RAŠE RADUJKOVA - STOJANA NOVAKOVIĆA",
+          "coordinates": [
+            19.8064282878,
+            45.2540476132
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "8B",
+            "52A"
+          ],
+          "shapeVertexIndex": 35,
+          "savedStopId": 216,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 216,
+            "name": "RAŠE RADUJKOVA - STOJANA NOVAKOVIĆA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR JOVANA DUČIĆA - BULEVAR KNEZA MILOŠA",
+          "coordinates": [
+            19.7915144259,
+            45.2489713023
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "2A",
+            "7A",
+            "7B",
+            "8B",
+            "9B",
+            "9AB",
+            "18A",
+            "18B",
+            "52A"
+          ],
+          "shapeVertexIndex": 36,
+          "savedStopId": 52,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 52,
+            "name": "BULEVAR JOVANA DUČIĆA - BULEVAR KNEZA MILOŠA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "NOVO NASELJE - KRUŽNI TOK",
+          "coordinates": [
+            19.786933,
+            45.248251
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "2A",
+            "7A",
+            "7B",
+            "8B",
+            "9B",
+            "9AB",
+            "18A",
+            "18B",
+            "52A"
+          ],
+          "shapeVertexIndex": 39,
+          "savedStopId": 57,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 57,
+            "name": "NOVO NASELJE - KRUŽNI TOK",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "Драгослава Срејовића 22",
+          "coordinates": [
+            19.77877615511144,
+            45.25002621287024
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52A"
+          ],
+          "shapeVertexIndex": 45,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 458,
+            "name": "SPORTSKI CENTAR",
+            "distanceM": 616.4
+          }
+        },
+        {
+          "name": "Драгослава Срејовића - Марка Сервијског",
+          "coordinates": [
+            19.77156737647438,
+            45.25164950981721
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52A"
+          ],
+          "shapeVertexIndex": 46,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 457,
+            "name": "VETERNIK - FEŠTER",
+            "distanceM": 610.2
+          }
+        },
+        {
+          "name": "Драгослава Срејовића - Стевана Пеци Поповића",
+          "coordinates": [
+            19.76695802443947,
+            45.252738309130955
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52A"
+          ],
+          "shapeVertexIndex": 46,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 292,
+            "name": "VETERNIK - TOME MAKSIMOVIĆA - STADION",
+            "distanceM": 419.6
+          }
+        },
+        {
+          "name": "VETERNIK - TOME MAKSIMOVIĆA - STADION",
+          "coordinates": [
+            19.7620929551699,
+            45.2543231427185
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "14B",
+            "52A"
+          ],
+          "shapeVertexIndex": 47,
+          "savedStopId": 292,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 292,
+            "name": "VETERNIK - TOME MAKSIMOVIĆA - STADION",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "VETERNIK - RENO SERVIS",
+          "coordinates": [
+            19.7646595404,
+            45.2568003751
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52A"
+          ],
+          "shapeVertexIndex": 50,
+          "savedStopId": 459,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 459,
+            "name": "VETERNIK - RENO SERVIS",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "VETERNIK - VOJVODE PUTNIKA 16",
+          "coordinates": [
+            19.758905971,
+            45.2595710981
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52A"
+          ],
+          "shapeVertexIndex": 54,
+          "savedStopId": 451,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 451,
+            "name": "VETERNIK - VOJVODE PUTNIKA 16",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "VETERNIK - VOJVODE BOJOVIĆA 57",
+          "coordinates": [
+            19.7562757223,
+            45.2563655281
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52A",
+            "52B"
+          ],
+          "shapeVertexIndex": 59,
+          "savedStopId": 456,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 456,
+            "name": "VETERNIK - VOJVODE BOJOVIĆA 57",
+            "distanceM": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "routeId": "59",
+      "displayNumber": "52B",
+      "currentTitle": "VETERNIK - NOVI SAD (ŽELEZNIČKA STANICA)",
+      "savedTitle": "VETERNIK - NOVI SAD (ŽELEZNIČKA STANICA)",
+      "hasSavedPath": true,
+      "geometry": {
+        "changed": true,
+        "savedVertices": 78,
+        "currentVertices": 71,
+        "savedLengthM": 10726.0,
+        "currentLengthM": 11567.3,
+        "lengthDeltaM": 841.3,
+        "currentShapeReversedForComparison": false,
+        "startDisplacementM": 0.0,
+        "endDisplacementM": 0.0,
+        "savedEndpoints": [
+          [
+            19.75629597902298,
+            45.256319965369066
+          ],
+          [
+            19.83006477355957,
+            45.26503856260571
+          ]
+        ],
+        "currentEndpoints": [
+          [
+            19.75629597902298,
+            45.256319965369066
+          ],
+          [
+            19.83006477355957,
+            45.26503856260571
+          ]
+        ],
+        "savedStartOnCurrent": {
+          "segmentIndex": 0,
+          "fraction": 0,
+          "distanceAlongShapeM": 0.0,
+          "distanceFromShapeM": 0.0
+        },
+        "savedEndOnCurrent": {
+          "segmentIndex": 69,
+          "fraction": 1,
+          "distanceAlongShapeM": 11567.31,
+          "distanceFromShapeM": 0.0
+        },
+        "classification": "route_geometry_change"
+      },
+      "addedKnownStops": [
+        {
+          "name": "VETERNIK - CENTAR",
+          "coordinates": [
+            19.7570349816,
+            45.2502026841
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "14A",
+            "52B"
+          ],
+          "shapeVertexIndex": 22,
+          "savedStopId": 284,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 284,
+            "name": "VETERNIK - CENTAR",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "VETERNIK - STADION",
+          "coordinates": [
+            19.7606394502,
+            45.2531656254
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "14B",
+            "52B"
+          ],
+          "shapeVertexIndex": 24,
+          "savedStopId": 289,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 289,
+            "name": "VETERNIK - STADION",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "NOVO NASELJE - KRUŽNI TOK",
+          "coordinates": [
+            19.787416,
+            45.247888
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "2B",
+            "7A",
+            "7B",
+            "8A",
+            "9A",
+            "9AA",
+            "18A",
+            "52B"
+          ],
+          "shapeVertexIndex": 36,
+          "savedStopId": 57,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 57,
+            "name": "NOVO NASELJE - KRUŽNI TOK",
+            "distanceM": 55.3
+          }
+        },
+        {
+          "name": "BULEVAR JOVANA DUČIĆA - IGRALIŠTE",
+          "coordinates": [
+            19.7936823203,
+            45.2495765937
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "7A",
+            "9A",
+            "9AA",
+            "18A",
+            "52B"
+          ],
+          "shapeVertexIndex": 39,
+          "savedStopId": 179,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 179,
+            "name": "BULEVAR JOVANA DUČIĆA - IGRALIŠTE",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "RAŠE RADUJKOVA - VLADIKE ĆIRIĆA",
+          "coordinates": [
+            19.8072929653,
+            45.2542051645
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "8A",
+            "52B"
+          ],
+          "shapeVertexIndex": 44,
+          "savedStopId": 210,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 210,
+            "name": "RAŠE RADUJKOVA - VLADIKE ĆIRIĆA",
+            "distanceM": 0.0
+          }
+        }
+      ],
+      "unknownStopCandidates": [
+        {
+          "name": "Драгослава Срејовића - Три багрема",
+          "coordinates": [
+            19.766866752781823,
+            45.25262241799572
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52B"
+          ],
+          "shapeVertexIndex": 25,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 292,
+            "name": "VETERNIK - TOME MAKSIMOVIĆA - STADION",
+            "distanceM": 418.8
+          }
+        },
+        {
+          "name": "Драгослава Срејовића 75",
+          "coordinates": [
+            19.77337295324791,
+            45.251171651987136
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52B"
+          ],
+          "shapeVertexIndex": 27,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 458,
+            "name": "SPORTSKI CENTAR",
+            "distanceM": 658.2
+          }
+        },
+        {
+          "name": "Драгослава Срејовића 37-39",
+          "coordinates": [
+            19.779120177312148,
+            45.24983619565658
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52B"
+          ],
+          "shapeVertexIndex": 30,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 458,
+            "name": "SPORTSKI CENTAR",
+            "distanceM": 613.6
+          }
+        }
+      ],
+      "savedStopsNotReturned": [
+        {
+          "savedStopId": 58,
+          "name": "FUTOŠKI PUT - SATELITSKA PIJACA"
+        },
+        {
+          "savedStopId": 69,
+          "name": "FUTOŠKI PUT - BULEVAR PATRIJARHA PAVLA"
+        },
+        {
+          "savedStopId": 71,
+          "name": "FUTOŠKI PUT - VRŠAČKA"
+        },
+        {
+          "savedStopId": 107,
+          "name": "ŽELEZNIČKA STANICA - DOLASCI"
+        },
+        {
+          "savedStopId": 452,
+          "name": "VETERNIK - NOVOSADSKI PUT - SONJE MARINKOVIĆ"
+        },
+        {
+          "savedStopId": 454,
+          "name": "FUTOŠKI PUT - BENZINSKA PUMPA"
+        },
+        {
+          "savedStopId": 457,
+          "name": "VETERNIK - FEŠTER"
+        },
+        {
+          "savedStopId": 458,
+          "name": "SPORTSKI CENTAR"
+        },
+        {
+          "savedStopId": 461,
+          "name": "VETERNIK - PRAVOSLAVNA CRKVA"
+        },
+        {
+          "savedStopId": 465,
+          "name": "NOVOSADSKI PUT - STEVANA SINĐELIĆA"
+        },
+        {
+          "savedStopId": 468,
+          "name": "FUTOŠKI PUT - GARAŽA GSP"
+        }
+      ],
+      "savedOccurrenceCount": 23,
+      "currentDeduplicatedStopCount": 20,
+      "currentStopsInShapeOrder": [
+        {
+          "name": "VETERNIK - VOJVODE BOJOVIĆA 57",
+          "coordinates": [
+            19.7562757223,
+            45.2563655281
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52A",
+            "52B"
+          ],
+          "shapeVertexIndex": 0,
+          "savedStopId": 456,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 456,
+            "name": "VETERNIK - VOJVODE BOJOVIĆA 57",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "VETERNIK - ŠKOLA",
+          "coordinates": [
+            19.7540706069,
+            45.2537168486
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52B"
+          ],
+          "shapeVertexIndex": 3,
+          "savedStopId": 463,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 463,
+            "name": "VETERNIK - ŠKOLA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "VETERNIK - GASNA PODSTANICA",
+          "coordinates": [
+            19.7495228035,
+            45.2527996498
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52B"
+          ],
+          "shapeVertexIndex": 4,
+          "savedStopId": 462,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 462,
+            "name": "VETERNIK - GASNA PODSTANICA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "VETERNIK - ŠKOLSKA - BRAĆE TOKIN",
+          "coordinates": [
+            19.744452,
+            45.251508
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52B"
+          ],
+          "shapeVertexIndex": 5,
+          "savedStopId": 467,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 467,
+            "name": "VETERNIK - ŠKOLSKA - BRAĆE TOKIN",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "VETERNIK - BRAĆE TOKIN - OMLADINSKA",
+          "coordinates": [
+            19.748075,
+            45.249245
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52B"
+          ],
+          "shapeVertexIndex": 7,
+          "savedStopId": 464,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 464,
+            "name": "VETERNIK - BRAĆE TOKIN - OMLADINSKA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "VETERNIK - OMLADINSKA - PIJACA VETERNIK",
+          "coordinates": [
+            19.7534046769,
+            45.2503360437
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52B"
+          ],
+          "shapeVertexIndex": 10,
+          "savedStopId": 466,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 466,
+            "name": "VETERNIK - OMLADINSKA - PIJACA VETERNIK",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "VETERNIK - CENTAR",
+          "coordinates": [
+            19.7570349816,
+            45.2502026841
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "14A",
+            "52B"
+          ],
+          "shapeVertexIndex": 22,
+          "savedStopId": 284,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 284,
+            "name": "VETERNIK - CENTAR",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "VETERNIK - STADION",
+          "coordinates": [
+            19.7606394502,
+            45.2531656254
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "14B",
+            "52B"
+          ],
+          "shapeVertexIndex": 24,
+          "savedStopId": 289,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 289,
+            "name": "VETERNIK - STADION",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "Драгослава Срејовића - Три багрема",
+          "coordinates": [
+            19.766866752781823,
+            45.25262241799572
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52B"
+          ],
+          "shapeVertexIndex": 25,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 292,
+            "name": "VETERNIK - TOME MAKSIMOVIĆA - STADION",
+            "distanceM": 418.8
+          }
+        },
+        {
+          "name": "Драгослава Срејовића 75",
+          "coordinates": [
+            19.77337295324791,
+            45.251171651987136
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52B"
+          ],
+          "shapeVertexIndex": 27,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 458,
+            "name": "SPORTSKI CENTAR",
+            "distanceM": 658.2
+          }
+        },
+        {
+          "name": "Драгослава Срејовића 37-39",
+          "coordinates": [
+            19.779120177312148,
+            45.24983619565658
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52B"
+          ],
+          "shapeVertexIndex": 30,
+          "savedStopId": null,
+          "matchMethod": null,
+          "nearestSavedStop": {
+            "id": 458,
+            "name": "SPORTSKI CENTAR",
+            "distanceM": 613.6
+          }
+        },
+        {
+          "name": "NOVO NASELJE - KRUŽNI TOK",
+          "coordinates": [
+            19.787416,
+            45.247888
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "2B",
+            "7A",
+            "7B",
+            "8A",
+            "9A",
+            "9AA",
+            "18A",
+            "52B"
+          ],
+          "shapeVertexIndex": 36,
+          "savedStopId": 57,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 57,
+            "name": "NOVO NASELJE - KRUŽNI TOK",
+            "distanceM": 55.3
+          }
+        },
+        {
+          "name": "BULEVAR JOVANA DUČIĆA - IGRALIŠTE",
+          "coordinates": [
+            19.7936823203,
+            45.2495765937
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "7A",
+            "9A",
+            "9AA",
+            "18A",
+            "52B"
+          ],
+          "shapeVertexIndex": 39,
+          "savedStopId": 179,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 179,
+            "name": "BULEVAR JOVANA DUČIĆA - IGRALIŠTE",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "RAŠE RADUJKOVA - VLADIKE ĆIRIĆA",
+          "coordinates": [
+            19.8072929653,
+            45.2542051645
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "8A",
+            "52B"
+          ],
+          "shapeVertexIndex": 44,
+          "savedStopId": 210,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 210,
+            "name": "RAŠE RADUJKOVA - VLADIKE ĆIRIĆA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "FUTOŠKA - HIGIJENSKI ZAVOD",
+          "coordinates": [
+            19.8177958089,
+            45.2488161894
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "2B",
+            "6B",
+            "6DB",
+            "9A",
+            "9AA",
+            "52B",
+            "53B",
+            "53CGB",
+            "54B",
+            "54KFB",
+            "54AB",
+            "54AŽGB",
+            "55B",
+            "55CGB"
+          ],
+          "shapeVertexIndex": 47,
+          "savedStopId": 68,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 68,
+            "name": "FUTOŠKA - HIGIJENSKI ZAVOD",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "FUTOŠKA - CARA DUŠANA",
+          "coordinates": [
+            19.8252968807,
+            45.2491656314
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "2B",
+            "6B",
+            "6DB",
+            "52B",
+            "53B",
+            "53CGB",
+            "54B",
+            "54KFB",
+            "54AB",
+            "54AŽGB",
+            "55B",
+            "55CGB",
+            "56B"
+          ],
+          "shapeVertexIndex": 53,
+          "savedStopId": 70,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 70,
+            "name": "FUTOŠKA - CARA DUŠANA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "FUTOŠKA - ANTONA ČEHOVA",
+          "coordinates": [
+            19.8300215701,
+            45.2490835157
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "2B",
+            "6B",
+            "6DB",
+            "52B",
+            "53B",
+            "53CGB",
+            "54B",
+            "54KFB",
+            "54AB",
+            "54AŽGB",
+            "55B",
+            "55CGB"
+          ],
+          "shapeVertexIndex": 56,
+          "savedStopId": 67,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 67,
+            "name": "FUTOŠKA - ANTONA ČEHOVA",
+            "distanceM": 0.0
+          }
+        },
+        {
+          "name": "BULEVAR OSLOBOĐENJA - FUTOŠKA PIJACA",
+          "coordinates": [
+            19.8366307617,
+            45.2528681592
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "10ALA",
+            "10MALA",
+            "17B",
+            "52B",
+            "53B",
+            "53CGB",
+            "54B",
+            "54KFB",
+            "54AŽGB",
+            "54AB",
+            "55B",
+            "55CGB",
+            "56B"
+          ],
+          "shapeVertexIndex": 63,
+          "savedStopId": 105,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 105,
+            "name": "BULEVAR OSLOBOĐENJA - FUTOŠKA PIJACA",
+            "distanceM": 40.9
+          }
+        },
+        {
+          "name": "BULEVAR OSLOBOĐENJA - BULEVAR KRALJA PETRA PRVOG",
+          "coordinates": [
+            19.8318492939,
+            45.2613766166
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "52B",
+            "53B",
+            "53CGB",
+            "54B",
+            "54KFB",
+            "54AŽGB",
+            "54AB",
+            "55B",
+            "55CGB",
+            "60B",
+            "61B",
+            "62B",
+            "63B",
+            "64B",
+            "68B",
+            "68ISB",
+            "68KPB",
+            "69B",
+            "69ĐB",
+            "71B",
+            "71ČB",
+            "71ISB",
+            "71ČTB",
+            "72B",
+            "73B",
+            "74B",
+            "76B",
+            "77B",
+            "78B",
+            "79B",
+            "80B",
+            "81B",
+            "84B",
+            "86B"
+          ],
+          "shapeVertexIndex": 67,
+          "savedStopId": 102,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 80,
+            "name": "BULEVAR KRALJA PETRA PRVOG - BULEVAR OSLOBOĐENJA",
+            "distanceM": 95.3
+          }
+        },
+        {
+          "name": "DOLAZNI PERON",
+          "coordinates": [
+            19.830784,
+            45.26467
+          ],
+          "zone": "I",
+          "sourceLineLabels": [
+            "20B",
+            "22B",
+            "22KCB",
+            "23B",
+            "24B",
+            "25B",
+            "41B",
+            "42B",
+            "43B",
+            "43KRB",
+            "43TKB",
+            "52B",
+            "53B",
+            "53CGB",
+            "54B",
+            "54KFB",
+            "54AŽGB",
+            "54AB",
+            "55B",
+            "55CGB",
+            "56B",
+            "64B",
+            "68B",
+            "68ISB",
+            "68KPB",
+            "69B",
+            "71B",
+            "71ČB",
+            "71ISB",
+            "72B",
+            "73B",
+            "74B",
+            "76B"
+          ],
+          "shapeVertexIndex": 69,
+          "savedStopId": 332,
+          "matchMethod": "saved_name",
+          "nearestSavedStop": {
+            "id": 332,
+            "name": "DOLAZNI PERON",
+            "distanceM": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "error": "HTTP Error 500: Internal Server Error",
+      "kind": "stops",
+      "routeId": "275",
+      "url": "http://www.gspns.co.rs/mreza-get-stajalista-tacke?linija=275"
+    },
+    {
+      "error": "HTTP Error 500: Internal Server Error",
+      "kind": "shape",
+      "routeId": "301",
+      "url": "http://www.gspns.co.rs/mreza-get-linija-tacke?linija=301"
+    },
+    {
+      "error": "HTTP Error 500: Internal Server Error",
+      "kind": "shape",
+      "routeId": "341",
+      "url": "http://www.gspns.co.rs/mreza-get-linija-tacke?linija=341"
+    },
+    {
+      "error": "HTTP Error 500: Internal Server Error",
+      "kind": "stops",
+      "routeId": "344",
+      "url": "http://www.gspns.co.rs/mreza-get-stajalista-tacke?linija=344"
+    },
+    {
+      "error": "HTTP Error 500: Internal Server Error",
+      "kind": "shape",
+      "routeId": "344",
+      "url": "http://www.gspns.co.rs/mreza-get-linija-tacke?linija=344"
+    }
+  ],
+  "partialRouteComparisons": [
+    {
+      "routeId": "301",
+      "displayNumber": "13UĐA",
+      "checked": "stops_only",
+      "reason": "shape_request_failed"
+    },
+    {
+      "routeId": "341",
+      "displayNumber": "54AB",
+      "checked": "stops_only",
+      "reason": "shape_request_failed"
+    }
+  ],
+  "limitations": [
+    "The baseline scraper merged opposite platforms by name; their original individual coordinates are lost.",
+    "Names may have been manually corrected; coordinate-only label differences are not asserted to be new stops.",
+    "A new-stop candidate means absent by saved name and no unambiguous coordinate match within 40m; manual review is required.",
+    "Geometry growth with a moved endpoint is an extension candidate, not proof of current operating schedules.",
+    "The source index can retain stale titles and does not establish service direction from polyline order.",
+    "Only public network GET requests were made; no source/catalog/matching data was modified."
+  ]
+}

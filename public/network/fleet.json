@@ -1,0 +1,186 @@
+{
+  "version": "2026-12-13",
+  "modes": {
+    "bus": "Bus",
+    "minibus": "Minibus",
+    "electric_bus": "Electric bus",
+    "trolleybus": "Trolleybus",
+    "tram": "Tram",
+    "bg_voz": "BG Voz"
+  },
+  "models": {
+    "bus": [
+      "Ikarbus",
+      "Mercedes-Benz",
+      "Higer",
+      "Solaris",
+      "BMC",
+      "Otokar",
+      "MAN",
+      "MAZ",
+      "Yutong",
+      "AKIA",
+      "Solaris Urbino 18",
+      "Higer KLQ6129GQ2",
+      "BMC Procity Plus 18 CNG",
+      "Otokar Kent LF CNG",
+      "AKIA Ultra LF12",
+      "Yutong U12",
+      "Otokar Territo U"
+    ],
+    "electric_bus": [
+      "Higer-Chariot",
+      "Higer",
+      "Higer KLQ6125GEV"
+    ],
+    "minibus": [
+      "Mercedes-Benz Sprinter",
+      "Iveco Daily"
+    ],
+    "tram": [
+      "ČKD Tatra KT4YU",
+      "Düwag GT6",
+      "CAF Urbos 3",
+      "Bozankaya"
+    ],
+    "trolleybus": [
+      "BKM 321",
+      "BKM 333"
+    ],
+    "bg_voz": [
+      "RVR 412/416"
+    ]
+  },
+  "vehicles": [
+    {
+      "mode": "bus",
+      "operatorId": "GSP",
+      "vehicleId": "3006",
+      "model": "Solaris Urbino 18",
+      "size": "Double",
+      "aliases": [
+        "93006"
+      ]
+    },
+    {
+      "mode": "bus",
+      "operatorId": "GSP",
+      "vehicleId": "3456",
+      "model": "Higer KLQ6129GQ2",
+      "size": "Single",
+      "aliases": [
+        "93456"
+      ]
+    },
+    {
+      "mode": "bus",
+      "operatorId": "GSP",
+      "vehicleId": "93666",
+      "model": "BMC Procity Plus 18 CNG",
+      "size": "Double",
+      "aliases": []
+    },
+    {
+      "mode": "bus",
+      "operatorId": "GSP",
+      "vehicleId": "93746",
+      "model": "Otokar Kent LF CNG",
+      "size": "Single",
+      "aliases": []
+    },
+    {
+      "mode": "trolleybus",
+      "operatorId": "GSP",
+      "vehicleId": "82026",
+      "model": "BKM 321",
+      "size": "Single",
+      "aliases": []
+    },
+    {
+      "mode": "trolleybus",
+      "operatorId": "GSP",
+      "vehicleId": "82172",
+      "model": "BKM 333",
+      "size": "Double",
+      "aliases": []
+    },
+    {
+      "mode": "electric_bus",
+      "operatorId": "GSP",
+      "vehicleId": "82101",
+      "model": "Higer KLQ6125GEV",
+      "size": "Single",
+      "aliases": []
+    },
+    {
+      "mode": "tram",
+      "operatorId": "GSP",
+      "vehicleId": "80236",
+      "model": "ČKD Tatra KT4YU",
+      "size": "",
+      "aliases": []
+    },
+    {
+      "mode": "tram",
+      "operatorId": "GSP",
+      "vehicleId": "80649",
+      "model": "Düwag GT6",
+      "size": "",
+      "aliases": []
+    },
+    {
+      "mode": "tram",
+      "operatorId": "GSP",
+      "vehicleId": "1506",
+      "model": "CAF Urbos 3",
+      "size": "",
+      "aliases": [
+        "81506"
+      ]
+    },
+    {
+      "mode": "tram",
+      "operatorId": "GSP",
+      "vehicleId": "81536",
+      "model": "Bozankaya",
+      "size": "",
+      "aliases": []
+    },
+    {
+      "mode": "bus",
+      "operatorId": "Beobus City",
+      "vehicleId": "П22529",
+      "model": "AKIA Ultra LF12",
+      "size": "Single",
+      "aliases": [
+        "P22529"
+      ]
+    },
+    {
+      "mode": "bus",
+      "operatorId": "Strela Beograd",
+      "vehicleId": "П72002",
+      "model": "Yutong U12",
+      "size": "Single",
+      "aliases": [
+        "P72002"
+      ]
+    },
+    {
+      "mode": "bus",
+      "operatorId": "Banbus",
+      "vehicleId": "23001",
+      "model": "AKIA",
+      "size": "",
+      "aliases": []
+    },
+    {
+      "mode": "bus",
+      "operatorId": "Lasta",
+      "vehicleId": "77811",
+      "model": "Otokar Territo U",
+      "size": "Single",
+      "aliases": []
+    }
+  ]
+}

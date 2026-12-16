@@ -1,0 +1,141 @@
+:root { color-scheme: dark; --bg:#0d1117; --surface:#161b22; --border:#30363d; --muted:#a4b0bf; --text:#eef3fb; --blue:#94b0ff; --teal:#57d6ce }
+* { box-sizing:border-box }
+body { margin:0; font:.875rem/1.45 system-ui,sans-serif; color:var(--text); background:var(--bg) }
+main { padding:14px; max-width:1200px; margin:auto }
+header,.search,.line,.heading,.actions { display:flex; gap:8px; align-items:center; min-width:0 }
+header { flex-wrap:wrap; margin-bottom:10px }
+.search { flex:1 1 270px }
+.line { flex:2 1 390px }
+button,input,select { color:var(--text); background:var(--surface); border:1px solid var(--border); border-radius:9px; min-height:44px; font:inherit; touch-action:manipulation; padding:8px 12px }
+input,select { border-color:#758396; min-width:0; flex:1; width:0; font-size:1rem; text-overflow:ellipsis }
+button { font-weight:600; cursor:pointer; color:var(--blue) }
+button:hover,button[aria-pressed=true] { background:#22314b; color:white }
+button:disabled { opacity:.55; cursor:default }
+:focus-visible { outline:2px solid var(--teal); outline-offset:-2px }
+#locate,#boardHere { background:#355acb; color:white; border-color:transparent }
+p,footer,small { color:var(--muted); font-size:.8125rem; margin:0 }
+p:empty { display:none }
+.feedback { display:flex; align-items:center; gap:8px; flex-basis:100%; min-width:0 }
+#status { flex:1; overflow-wrap:anywhere }
+#jump { background:transparent; padding-inline:8px; flex:none }
+#backSearch:not(:focus) { position:absolute; width:1px; height:1px; min-height:0; padding:0; border:none; overflow:hidden; clip-path:inset(50%) }
+#title { font:inherit; font-weight:650; margin:0; min-width:0 }
+#name { min-width:0 }
+#stops button { min-height:44px; scroll-margin-block:4px }
+input::placeholder { color:var(--muted); opacity:1 }
+#stops button[aria-pressed=true] { box-shadow:inset 3px 0 var(--teal); padding-left:8px }
+@media (forced-colors:active) {
+  #stops button[aria-pressed=true] { border-left:3px solid Highlight }
+  :focus-visible { outline-color:Highlight }
+}
+#board { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(310px,1fr); gap:12px }
+#plot,#details { background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; min-width:0; height:clamp(365px,68vh,690px) }
+#plot { position:relative; background:#101a27 }
+canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; display:block }
+.control { position:absolute; top:10px; right:10px; display:grid; gap:4px }
+.control button { padding:6px; min-width:44px; min-height:44px; font-size:18px; box-shadow:0 1px 6px #0004 }
+#fit { font-size:.875rem }
+#scale { position:absolute; bottom:10px; left:10px; max-width:calc(100% - 84px); background:#0d1117dc; padding:4px 8px; border-radius:5px; pointer-events:none }
+#details { overflow:auto; padding:0 14px 10px; overscroll-behavior:contain }
+.heading { justify-content:space-between; padding:12px 0; overflow-wrap:anywhere }
+.heading small { flex:none; max-width:42%; text-align:right }
+#selection { border-bottom:1px solid var(--border); padding-bottom:12px }
+#close { font-size:20px; background:none; border:0; min-height:44px; min-width:44px; padding:0 8px }
+#connections { display:flex; flex-wrap:wrap; gap:5px; margin:10px 0 }
+#connections button { min-height:44px; padding:6px 9px; font-size:.8125rem }
+#connections button[aria-pressed=true] { border-color:var(--teal) }
+.actions button { flex:1; padding:7px }
+#stops button { display:flex; gap:11px; align-items:center; width:100%; text-align:left; background:transparent; font-weight:500; color:var(--text); border:0; border-top:1px solid #293443; border-radius:0; padding:11px 2px; overflow-wrap:anywhere }
+#stops button[aria-pressed=true],#stops button:hover { color:var(--blue); background:#1a2942 }
+#stops b { font:600 .875rem ui-monospace,monospace; color:var(--teal); min-width:26px; text-align:center }
+#stops small { margin-left:auto; flex-shrink:0; max-width:42%; text-align:right }
+footer { margin-top:10px; overflow-wrap:anywhere }
+@media(max-width:720px) {
+ main { padding:10px }
+ #board { grid-template-columns:1fr; gap:9px }
+ #plot { height:clamp(210px,36vh,350px) }
+ #details { height:auto; overflow:visible }
+ .search,.line { flex-basis:100% }
+ #selection { scroll-margin-top:10px }
+}
+
+/* Let the picker grow on short screens instead of clipping the confirmation. */
+.picker main { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; padding:8px }
+.picker #version,.picker #connections { display:none }
+.picker header { gap:6px; margin-bottom:8px }
+
+.picker #status { min-height:17px; padding-left:3px }
+.picker #board { flex:auto; min-height:275px }
+.picker #plot,.picker #details { height:auto; min-height:0 }
+.picker #details { display:flex; flex-direction:column; padding:0 10px; overflow:visible }
+.picker #stops { flex:auto; min-height:132px; height:0; overflow:auto }
+.picker #selection { padding-bottom:8px }
+.picker .heading { padding:8px 0 }
+.picker #selection .heading { padding:2px 0 }
+.picker #precision { margin-bottom:6px }
+.picker #selection:not([hidden]) ~ .heading { display:none }
+.picker .actions button { min-height:44px }
+@media(max-width:720px) {
+ .picker #board { grid-template-rows:clamp(170px,32dvh,330px) auto }
+ .picker .heading { font-size:.875rem }
+}
+@media(max-height:480px) and (min-width:540px) {
+ .picker #board { grid-template-columns:minmax(0,1.3fr) minmax(240px,1fr); grid-template-rows:auto }
+ .picker .search,.picker .line { flex:1 1 15rem; min-width:0 }
+}
+.picker #stops b { flex:0 0 auto; max-width:28%; white-space:normal; overflow-wrap:anywhere }
+#transport { flex:0 0 116px; padding-inline:6px; font-size:.875rem; }
+
+@media(max-width:430px) {
+  .line:has(#transport:not([hidden])) { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+  .line:has(#transport:not([hidden])) #line { width:100%; grid-row:2; grid-column:1/-1; }
+  #transport { width:100%; font-size:1rem; }
+}
+
+/* Keep the stop and primary action together while the connections scroll. */
+#selection[hidden] + #stopServices, .picker #stopServices { display:none }
+body.pinned #selection { position:sticky; top:0; z-index:2 }
+body:not(.picker) #selection {
+  background:var(--surface);
+  padding:0 0 10px; box-shadow:0 6px 8px -8px #000;
+}
+body:not(.picker) #selection .heading { padding:2px 0 }
+body:not(.picker) #precision { margin-bottom:8px; overflow-wrap:anywhere }
+#close { flex:none }
+body:not(.picker) .actions button { min-height:44px }
+body:not(.picker) #connections button { min-height:44px; text-align:left; overflow-wrap:anywhere }
+#connections:empty { display:none }
+body.pinned #details:not(:has(#selection:focus-within)) { scroll-padding-top:var(--panel) }
+@media (min-width:721px) {
+  /* Let the entire two-column panel fit in a short landscape iframe. */
+  body:not(.picker) #plot, body:not(.picker) #details { max-height:100dvh }
+}
+@media (max-width:720px) {
+  body:not(.picker) #details { overflow:visible; padding-inline:10px }
+  body:not(.picker) #selection { scroll-margin-top:0 }
+  html:has(body.pinned):not(:has(#selection:focus-within)) { scroll-padding-top:var(--panel) }
+  main { padding-bottom:calc(10px + env(safe-area-inset-bottom)) }
+}
+@media (max-height:410px) {
+  body:not(.picker) #selection .heading { padding:0 }
+  body:not(.picker) #selection { padding-bottom:5px }
+  body:not(.picker) #precision { margin-bottom:4px }
+}
+
+/* Reserve enough readable space for long labels and accessibility text sizes. */
+@media (max-width:32rem) {
+  .search,.line { flex-wrap:wrap }
+  .search input,.line select { flex:1 1 7rem }
+  #transport { flex:1 1 7rem }
+  .actions { flex-wrap:wrap }
+  .actions button { min-width:min(100%,6rem) }
+  #stops button { flex-wrap:wrap; gap:4px 8px }
+  #stops small { max-width:100% }
+  #scale { font-size:.75rem }
+  .picker #stops { height:clamp(160px,32dvh,420px) }
+}
+@media (max-width:22rem) {
+  .line:has(#transport:not([hidden])) { display:flex }
+  .line:has(#transport:not([hidden])) #line { order:1; flex-basis:100% }
+  #jump { max-width:42% }
+}

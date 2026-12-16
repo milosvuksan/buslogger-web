@@ -1,0 +1,601 @@
+{
+  "schemaVersion": 1,
+  "networkId": "belgrade",
+  "sizes": [
+    "Single",
+    "Double"
+  ],
+  "models": [
+    {
+      "name": "BMC Procity 12",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "BMC Procity Plus 18 CNG",
+      "size": "Double",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Higer KLQ6129GQ2",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Ikarbus IK-112LE",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Ikarbus IK-112M",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Ikarbus IK-218M",
+      "size": "Double",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Otokar Kent LF CNG",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Solaris Urbino 18",
+      "size": "Double",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://www.solarisbus.com/en/press/pdf/429#page=1",
+      "status": "documented"
+    },
+    {
+      "name": "Higer KLQ6125GEV",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "electric_bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Iveco Daily",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "minibus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Sprinter",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "minibus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "AKIA Ultra LF12",
+      "size": "Single",
+      "operatorId": "Banbus",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Conecto",
+      "size": "Single",
+      "operatorId": "Banbus",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Iveco Daily",
+      "size": "Single",
+      "operatorId": "Banbus",
+      "mode": "minibus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Sprinter",
+      "size": "Single",
+      "operatorId": "Banbus",
+      "mode": "minibus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "AKIA Ultra LF12",
+      "size": "Single",
+      "operatorId": "Beobus City",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Sprinter",
+      "size": "Single",
+      "operatorId": "Beobus City",
+      "mode": "minibus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "BMC Procity 12",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "BMC Procity 18",
+      "size": "Double",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Iveco Crossway LE Hybrid",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Intouro",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Otokar Kent C 18",
+      "size": "Double",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Otokar Territo U",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "SOR C 12",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Temsa Avenue LF 12",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Temsa LD 12 SB Plus",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Temsa LD 13 SB Plus",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Iveco Daily",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "minibus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Iveco Crossway LE Hybrid",
+      "size": "Single",
+      "operatorId": "Lastra Lazarevac",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Otokar Kent C 18",
+      "size": "Double",
+      "operatorId": "Lastra Lazarevac",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Otokar Territo U",
+      "size": "Single",
+      "operatorId": "Lastra Lazarevac",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Conecto G LF",
+      "size": "Double",
+      "operatorId": "Strela Beograd",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Intouro Hybrid",
+      "size": "Single",
+      "operatorId": "Strela Beograd",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Yutong U12",
+      "size": "Single",
+      "operatorId": "Strela Beograd",
+      "mode": "electric_bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Sprinter",
+      "size": "Single",
+      "operatorId": "Strela Beograd",
+      "mode": "minibus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Leyland",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://www.gsp.rs/iznajmljivanje_vozila.aspx",
+      "status": "historical"
+    },
+    {
+      "name": "BKM 321",
+      "mode": "trolleybus",
+      "size": "Single",
+      "operatorId": "GSP",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "BKM 333",
+      "mode": "trolleybus",
+      "size": "Double",
+      "operatorId": "GSP",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "ČKD Tatra KT4YU",
+      "mode": "tram",
+      "size": "",
+      "operatorId": "GSP",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Düwag GT6",
+      "mode": "tram",
+      "size": "",
+      "operatorId": "GSP",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "CAF Urbos 3",
+      "mode": "tram",
+      "size": "",
+      "operatorId": "GSP",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Bozankaya",
+      "mode": "tram",
+      "size": "",
+      "operatorId": "GSP",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Yutong U12",
+      "mode": "bus",
+      "size": "Single",
+      "operatorId": "Strela Beograd",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "preset"
+    },
+    {
+      "name": "AKIA",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "Banbus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Ikarbus",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "Mercedes-Benz",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "Higer",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "Solaris",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "BMC",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "Otokar",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "MAN",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "MAZ",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "Yutong",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "Higer-Chariot",
+      "mode": "electric_bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "Higer",
+      "mode": "electric_bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "RVR 412/416",
+      "mode": "bg_voz",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    }
+  ],
+  "vehicles": [
+    {
+      "mode": "bus",
+      "operatorId": "GSP",
+      "vehicleId": "3006",
+      "model": "Solaris Urbino 18",
+      "size": "Double",
+      "aliases": [
+        "93006"
+      ]
+    },
+    {
+      "mode": "bus",
+      "operatorId": "GSP",
+      "vehicleId": "3456",
+      "model": "Higer KLQ6129GQ2",
+      "size": "Single",
+      "aliases": [
+        "93456"
+      ]
+    },
+    {
+      "mode": "bus",
+      "operatorId": "GSP",
+      "vehicleId": "93666",
+      "model": "BMC Procity Plus 18 CNG",
+      "size": "Double",
+      "aliases": []
+    },
+    {
+      "mode": "bus",
+      "operatorId": "GSP",
+      "vehicleId": "93746",
+      "model": "Otokar Kent LF CNG",
+      "size": "Single",
+      "aliases": []
+    },
+    {
+      "mode": "trolleybus",
+      "operatorId": "GSP",
+      "vehicleId": "82026",
+      "model": "BKM 321",
+      "size": "Single",
+      "aliases": []
+    },
+    {
+      "mode": "trolleybus",
+      "operatorId": "GSP",
+      "vehicleId": "82172",
+      "model": "BKM 333",
+      "size": "Double",
+      "aliases": []
+    },
+    {
+      "mode": "electric_bus",
+      "operatorId": "GSP",
+      "vehicleId": "82101",
+      "model": "Higer KLQ6125GEV",
+      "size": "Single",
+      "aliases": []
+    },
+    {
+      "mode": "tram",
+      "operatorId": "GSP",
+      "vehicleId": "80236",
+      "model": "ČKD Tatra KT4YU",
+      "size": "",
+      "aliases": []
+    },
+    {
+      "mode": "tram",
+      "operatorId": "GSP",
+      "vehicleId": "80649",
+      "model": "Düwag GT6",
+      "size": "",
+      "aliases": []
+    },
+    {
+      "mode": "tram",
+      "operatorId": "GSP",
+      "vehicleId": "1506",
+      "model": "CAF Urbos 3",
+      "size": "",
+      "aliases": [
+        "81506"
+      ]
+    },
+    {
+      "mode": "tram",
+      "operatorId": "GSP",
+      "vehicleId": "81536",
+      "model": "Bozankaya",
+      "size": "",
+      "aliases": []
+    },
+    {
+      "mode": "bus",
+      "operatorId": "Beobus City",
+      "vehicleId": "П22529",
+      "model": "AKIA Ultra LF12",
+      "size": "Single",
+      "aliases": [
+        "P22529"
+      ]
+    },
+    {
+      "mode": "bus",
+      "operatorId": "Strela Beograd",
+      "vehicleId": "П72002",
+      "model": "Yutong U12",
+      "size": "Single",
+      "aliases": [
+        "P72002"
+      ]
+    },
+    {
+      "mode": "bus",
+      "operatorId": "Banbus",
+      "vehicleId": "23001",
+      "model": "AKIA",
+      "size": "",
+      "aliases": []
+    },
+    {
+      "mode": "bus",
+      "operatorId": "Lasta",
+      "vehicleId": "77811",
+      "model": "Otokar Territo U",
+      "size": "Single",
+      "aliases": []
+    },
+    {
+      "mode": "electric_bus",
+      "operatorId": "Strela Beograd",
+      "vehicleId": "П72002",
+      "model": "Yutong U12",
+      "size": "Single",
+      "aliases": [
+        "P72002"
+      ]
+    }
+  ],
+  "version": "fleet-33c2482fe494c6e1a6d6"
+}

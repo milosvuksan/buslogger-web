@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "networkId": "novi_sad",
+  "sizes": [
+    "Single",
+    "Double"
+  ],
+  "models": [
+    {
+      "name": "BMC Procity 12 CNG",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "BMC Procity 18 CNG",
+      "size": "Double",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Feniksbus FBI 83M",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Hess CO-BOLT 3",
+      "size": "Double",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "documented"
+    },
+    {
+      "name": "Ikarbus IK-112LE",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "documented"
+    },
+    {
+      "name": "Ikarbus IK-112N",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "documented"
+    },
+    {
+      "name": "Ikarbus IK-218N",
+      "size": "Double",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "documented"
+    },
+    {
+      "name": "Irisbus Citelis 12 CNG",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Irisbus Crossway LE 12M",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Conecto NGT",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Neobus 405G",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Neobus 405GZ",
+      "size": "Double",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Neobus 501G",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Solaris Urbino 12 CNG",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Solaris Urbino 12 electric",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://www.solarisbus.com/en/press/solaris-electrifies-the-bus-fleet-in-novi-sad-1984",
+      "status": "documented"
+    },
+    {
+      "name": "Solaris Urbino 18",
+      "size": "Double",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Volvo 7000",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "documented"
+    },
+    {
+      "name": "Ikarbus IK-103",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "historical"
+    },
+    {
+      "name": "Ikarbus IK-201",
+      "size": "Double",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "historical"
+    },
+    {
+      "name": "Neobus",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "BMC",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "Mercedes",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "Ikarbus",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "Solaris",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "Irisbus",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "Hess",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    },
+    {
+      "name": "Feniksbus",
+      "mode": "bus",
+      "size": "",
+      "operatorId": "",
+      "source": "",
+      "status": "preset"
+    }
+  ],
+  "vehicles": [],
+  "version": "fleet-84b0fd69d7f816d602e6"
+}

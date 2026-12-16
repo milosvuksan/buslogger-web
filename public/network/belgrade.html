@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0d1117">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Belgrade routes</title>
+<link rel="stylesheet" href="network.css">
+<script defer src="belgrade/catalog.js"></script>
+<script defer src="picker.js"></script>
+<script defer src="network.js"></script>
+</head>
+<body>
+<main>
+<header>
+<div class="search"><input type="search" aria-label="Find a line or station" name="station" enterkeyhint="search" placeholder="Line or station…" autocomplete="off" id="search"><button id="locate">Near me</button></div>
+<div class="line"><select id="transport" aria-label="Transport mode"><option value="">All modes</option></select><select id="line" aria-label="Route and direction"></select><button id="swap" title="Show all lines">All lines</button></div>
+<div class="feedback"><p id="status" role="status"></p><button id="jump" aria-controls="stops" aria-describedby="count">Stop list <span aria-hidden="true">↓</span></button></div>
+</header>
+<div id="board">
+<section id="plot" aria-label="Interactive route diagram">
+<canvas aria-label="Network map. Choose any stop in the list for the same details." role="img"></canvas>
+<div class="control"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit route to map">Fit</button></div>
+<small id="scale"></small>
+</section>
+<section id="details" aria-labelledby="title">
+<div id="selection" hidden>
+<div class="heading"><strong id="name"></strong><button id="close" aria-label="Close stop details">×</button></div>
+<p id="precision"></p>
+<div class="actions"><button id="boardHere" aria-describedby="name precision">Board here</button></div>
+</div>
+<div id="stopServices">
+<div id="connections" role="group" aria-label="Connecting lines"></div>
+</div>
+<div class="heading"><h1 id="title"></h1><small id="count" role="status" aria-atomic="true"></small></div>
+<button id="backSearch">Back to search</button>
+<div id="stops" role="group" aria-labelledby="title"></div>
+</section>
+</div>
+<footer id="version"></footer>
+</main>
+</body>
+</html>

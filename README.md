@@ -1,6 +1,6 @@
 # BusLogger · Web
 
-**Your transit logbook, offline maps and community in one browser tab.** Save rides and sightings in Novi Sad and Belgrade. Start with a guest journal or sign in to sync across devices.
+**Your transit logbook, offline maps and community in one browser tab.** Save rides in Novi Sad and Belgrade. Start with a guest journal or sign in to sync across devices.
 
 This repository contains the **Next.js website, PocketBase backend and transit data tools**. The [Android and iOS apps](https://github.com/milosvuksan/buslogger-app) live in a separate repository. You can build and test the website from this checkout alone.
 
@@ -53,12 +53,12 @@ Choose a level during setup, when creating an account or under **Settings → Lo
 | Level | Fields shown first |
 | --- | --- |
 | Minimum | Line, make or model, and size |
-| Recommended (default) | Adds garage number and boarding or sighting stop |
+| Recommended (default) | Adds garage number and boarding stop |
 | Detailed | Also expands both times and the exit station |
 
-A fresh **Minimum** ride or sighting shows no station picker and requests no location until you expand the station fields. Stops chosen in Routes or saved on an existing entry stay visible.
+A fresh **Minimum** ride shows no station picker and requests no location until you expand the station fields. Stops chosen in Routes or saved on an existing entry stay visible.
 
-All levels prefill the current boarding time. For a ride today without exit details, **Keep log open** is on by default. Turn it off to skip the reminder. Choose **Close log** on Overview or Logbook to fill the current exit time and suggest stops again. Confirm to update the same ride. Cancel keeps it open. Older incomplete entries and sightings stay closed.
+All levels prefill the current boarding time. For a ride today without exit details, **Keep log open** is on by default. Turn it off to skip the reminder. Choose **Close log** on Overview or Logbook to fill the current exit time and suggest stops again. Confirm to update the same ride. Cancel keeps it open. Older incomplete entries stay closed.
 
 Use **Repeat commute** to start with the line and boarding stop of a completed ride. When boarding another bus, transfer to close the previous ride at the new boarding time, or keep both open. Close overnight rides separately.
 
@@ -82,13 +82,13 @@ Belgrade map and selector data come from Grad Beograd, Sekretarijat za javni pre
 
 In Stats, select a collection and a calendar period or rolling range. Week totals start Monday. Month and year totals run through today. Rankings group vehicles and lines within networks and modes. Sort either by ride count or by cumulative time. The same range applies to ride totals, rankings, stop pairs and the logbook breakdown. Check your busiest month, weekday and boarding hour, or compare median and average ride times. Select a vehicle in Rankings for its full history in the chosen collections.
 
-On Overview, **Last 7 days** counts all entries, including sightings and unclassified logs. **Top lines** ranks all entries with a line through today. In **Logbook**, filter the collection, choose **Classify entries**, review the selection and confirm rides or sightings. For a single collection, you can also classify the selected date range in Stats. Existing classifications stay unchanged.
+On Overview, **Last 7 days** counts all entries, including historical entries. **Top lines** ranks all entries with a line through today. In **Logbook**, filter the collection, choose **Mark as rides**, review the selection and confirm the rides. For a single collection, you can also classify the selected date range in Stats. New entries are always rides. Existing classifications stay unchanged.
 
 Only rides with valid dates through today contribute to time on board. A duration needs both local clock times and a positive span. If the exit is earlier than boarding, confirm **Exit next day** to count the overnight ride on its boarding date. Clock differences do not account for time zone or daylight saving changes. These statistics are private.
 
 ## Station picker
 
-Choose a boarding, exit or sighting station to open the bundled map. Select a line in the entry form to restrict the map to that service. For example, Novi Sad line 4 shows both 4A and 4B. Choose a specific variant to save an exact stop occurrence. All stops allows detours. The List tab can fetch a newer catalog and works with the bundled snapshot offline.
+Choose a boarding or exit station to open the bundled map. Select a line in the entry form to restrict the map to that service. For example, Novi Sad line 4 shows both 4A and 4B. Choose a specific variant to save an exact stop occurrence. All stops allows detours. The List tab can fetch a newer catalog and works with the bundled snapshot offline.
 
 The picker asks for one location fix on opening. Use Near me to recenter and Fit for the whole route. When location is unavailable or the closest stop is over 2 km away, the map fits the route. The user confirms the station before the form changes.
 

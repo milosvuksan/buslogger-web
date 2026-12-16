@@ -1,0 +1,46 @@
+# PocketBase listens on loopback only. The web app uses its same-origin Next proxy.
+db.losmi.rs {
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+	}
+
+	request_body {
+		max_size 10MB
+	}
+
+	# The default email links use /_/#/auth/... . Serve only our confirmation
+	# page here. The fragment never reaches the server or its access logs.
+	@email {
+		method GET HEAD
+		path /_/ /_/confirm.js
+	}
+	handle @email {
+		root * /srv/buslogger-account
+		header Cache-Control no-store
+		header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+		uri strip_prefix /_
+		file_server
+	}
+
+	@read {
+		method GET
+		path_regexp reads ^/api/(health|realtime|findmybus/(history/[a-zA-Z0-9_-]+|public/(profile|profiles(/[a-zA-Z0-9_-]+)?)|networks/(novi_sad|belgrade)/(capabilities|fleet)|(networks/(novi_sad|belgrade)/)?catalog(/manifest|/versions/[a-zA-Z0-9_.-]+)?))$
+	}
+	@write {
+		method POST
+		path_regexp writes ^/api/(realtime|collections/users/(records|auth-with-password|auth-refresh|request-verification|confirm-verification|request-password-reset|confirm-password-reset)|findmybus/(sync|history/[a-zA-Z0-9_-]+/restore|conflicts/[a-zA-Z0-9_-]+/resolve))$
+	}
+	@profile {
+		method PATCH
+		path /api/findmybus/public/profile
+	}
+
+	route {
+		reverse_proxy @read 127.0.0.1:8090
+		reverse_proxy @write 127.0.0.1:8090
+		reverse_proxy @profile 127.0.0.1:8090
+		respond 404
+	}
+}

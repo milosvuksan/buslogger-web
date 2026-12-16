@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bus Logger account</title>
+<style>
+  :root { color-scheme:dark; font:100%/1.5 system-ui,sans-serif; background:#0d1117; color:#edf2fa }
+  main { max-width:25rem; padding:1.5rem; margin:12vh auto }
+  strong { font:600 .875rem monospace; letter-spacing:.08em; color:#80e5d9 }
+  h1 { font-size:1.65rem; margin:.5rem 0 }
+  p { color:#bbc6d7 }
+  input,button { box-sizing:border-box; width:100%; margin:.4rem 0 1rem; border:1px solid #627087; border-radius:.6rem; padding:.75rem; font:inherit }
+  button { color:white; background:#3157c1; font-weight:600; cursor:pointer }
+  button:disabled { opacity:.6 }
+</style>
+<main>
+  <strong>BUS LOGGER</strong>
+  <h1>Account confirmation</h1>
+  <p role="status">Open the link from your verification or password reset email.</p>
+  <form hidden>
+    <div hidden>
+      <label>New password<input type="password" autocomplete="new-password" required></label>
+      <label>Confirm new password<input type="password" autocomplete="new-password" required></label>
+    </div>
+    <button type="submit">Verify email</button>
+  </form>
+</main>
+<script src="/_/confirm.js"></script>
+</html>

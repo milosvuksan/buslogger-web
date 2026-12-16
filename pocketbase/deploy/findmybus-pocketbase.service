@@ -1,0 +1,23 @@
+[Unit]
+Description=Find My Bus PocketBase
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pocketbase
+Group=pocketbase
+EnvironmentFile=/etc/findmybus-pocketbase.env
+WorkingDirectory=/opt/findmybus-pocketbase
+ExecStart=/opt/findmybus-pocketbase/pocketbase serve --http=127.0.0.1:8090 --dir=/var/lib/findmybus-pocketbase/pb_data --hooksDir=/opt/findmybus-pocketbase/pb_hooks --migrationsDir=/opt/findmybus-pocketbase/pb_migrations --encryptionEnv=PB_ENCRYPTION_KEY
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=4096
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/findmybus-pocketbase
+
+[Install]
+WantedBy=multi-user.target

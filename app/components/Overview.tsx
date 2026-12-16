@@ -145,9 +145,9 @@ export default function Overview({ logger, onLog, onCreateJournal, onRepeat, onO
         <div className="dash-info">
           <span className="dash-status"><Icon name="book" size={17}/> Your logbook</span>
           <h2>{entries.length ? "Ready for the next ride?" : journals ? "No rides yet" : "Start logging"}</h2>
-          <p>Save a ride or a vehicle you spotted.</p>
+          <p>Log your trip and add the exit time when you arrive.</p>
           <button type="button" className="button button-primary" onClick={journals ? onLog : onCreateJournal}><Icon name="plus"/>
-            {journals ? entries.length ? "Log entry" : "Log first ride" : "Create collection"}
+            {journals ? entries.length ? "Log ride" : "Log first ride" : "Create collection"}
           </button>
         </div>
         {!!entries.length && <div className="dash-lifetime">{[[stats.totalLogs,"Entries"],[stats.uniqueBuses,"Vehicles"],[stats.uniqueLines,"Lines"]].map(([value,label]) =>
@@ -159,7 +159,7 @@ export default function Overview({ logger, onLog, onCreateJournal, onRepeat, onO
         <section className="dash-panel">
           <div className="dash-heading"><h2>Recent entries</h2><button type="button" className="dash-link" onClick={() => onOpenRides()}>View all <Icon name="right" size={16}/></button></div>
           {done.slice(0,6).map(item => <RecentEntry key={item.entry.id} entry={item.entry} today={today} onClick={() => setEditing(item)}/>)}
-          {!done.length && <p className="dash-empty">Your completed rides and sightings will appear here.</p>}
+          {!done.length && <p className="dash-empty">Your completed rides will appear here.</p>}
         </section>
         {journals>1 && <section className="dash-panel">
           <div className="dash-heading"><h2>Collections</h2></div>

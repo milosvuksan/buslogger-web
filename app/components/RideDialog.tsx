@@ -26,7 +26,7 @@ function legTitle(ride: Draft) {
     .filter(Boolean).join(" · ");
 }
 
-export type RidePrefill = { entryKind?: "sighting"; busSize?:string; busModel?:string; networkId?:string; mode?:string; operatorId?:string; routeId?:string; garageNumber?: string; lineNumber?: string; lineTitle?: string; boardingStation?: RideStationSelection };
+export type RidePrefill = { busSize?:string; busModel?:string; networkId?:string; mode?:string; operatorId?:string; routeId?:string; garageNumber?: string; lineNumber?: string; lineTitle?: string; boardingStation?: RideStationSelection };
 
 type Props = {
   prefill?: RidePrefill;
@@ -62,7 +62,8 @@ export default function RideDialog({ logger, journalId: initialJournal, entry, i
   const [lineTitle, setLineTitle] = useState(entry?.lineTitle ?? prefill?.lineTitle ?? "");
   const [titleEdited, setTitleEdited] = useState(() => Boolean(entry?.lineTitle &&
     !lineOptions.some((o) => o.number.toLowerCase() === entry.lineNumber.toLowerCase() && o.title === entry.lineTitle)));
-  const [entryKind, setKind] = useState<EntryKind>(entry ? entry.entryKind ?? "unknown" : prefill?.entryKind ?? "ride");
+  // Keep historical classifications intact when editing unrelated details.
+  const entryKind: EntryKind = entry ? entry.entryKind ?? "unknown" : "ride";
   const [saving, setSaving] = useState(false);
   // Undefined means untouched. A deliberate blank remains blank even when the garage number changes.
   const [manualModel, setModel] = useState<string | undefined>(entry?.busModel ?? prefill?.busModel);
@@ -297,25 +298,15 @@ export default function RideDialog({ logger, journalId: initialJournal, entry, i
     </div>
   </details>;
 
-  return <Modal eyebrow={"Logbook · " + detail} title={editing ? "Edit " + savedKind : "Log entry"}
+  return <Modal eyebrow={"Logbook · " + detail} title={editing ? "Edit " + savedKind : "Log ride"}
     subtitle={legacyRail ? undefined : missing} onClose={onClose}
     footer={<>
       {editing && <button type="button" className="ride-delete" disabled={saving} aria-label={"Delete " + savedKind} onClick={() => setConfirmDelete(true)}>
         <Icon name="trash" size={17}/> Delete
       </button>}
       <button type="button" className="button button-ghost" onClick={onClose} disabled={saving}>Cancel</button>
-      <button type="submit" form="ride-form" className="button button-primary" disabled={cannotSave}>{editing ? "Save" : entryKind === "sighting" ? "Log sighting" : entryKind === "ride" ? "Log ride" : "Log entry"}</button></>}>
+      <button type="submit" form="ride-form" className="button button-primary" disabled={cannotSave}>{editing ? "Save" : "Log ride"}</button></>}>
     <form id="ride-form" className="form-grid" data-log-detail={detail} onSubmit={submit}>
-      <fieldset className="entry-kinds wide">
-        <legend className="sr-only">Entry type</legend>
-        {(["ride", "sighting", "unknown"] as const).map(kind => <label key={kind}>
-          <input type="radio" name="entry-kind" checked={entryKind === kind} onChange={() => setKind(kind)} />
-          {kind === "unknown" ? "Unclassified" : kind === "ride" ? "Ride" : "Sighting"}
-        </label>)}
-      </fieldset>
-      {entry?.isOpen && entryKind !== "ride" && <p className="notice warning wide" role="status">
-        Saving as {entryKind === "sighting" ? "a sighting" : "unclassified"} ends the open ride without adding an exit time.
-      </p>}
       {logger.prefs.enabled.length > 1 && <label className={bg ? undefined : "wide"}>Network<select value={networkId} onChange={e => changeScope(e.target.value,e.target.value === BG ? logger.prefs.preferredMode : "bus")}>
         {logger.prefs.enabled.map(n => <option key={n} value={n}>{cityName(n)}</option>)}
       </select></label>}

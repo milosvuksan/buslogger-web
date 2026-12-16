@@ -130,7 +130,7 @@ test("bulk review changes only selected unclassified entries and imports keep ex
   const original = { id: "main", name: "Main", entries: [
     legacy, { ...legacy, id: "y", entryKind: "unknown" }, { ...legacy, id: "z", entryKind: "sighting" }, { ...legacy, id: "w" },
   ] };
-  const reviewed = classifyEntries(original, new Set(["x", "y", "z"]), "ride");
+  const reviewed = classifyEntries(original, new Set(["x", "y", "z"]));
   assert.deepEqual(reviewed.entries.map((e) => e.entryKind), ["ride", "ride", "sighting", undefined]);
   assert.equal(original.entries[0].entryKind, undefined);
   assert.deepEqual(decodeJournalImport(JSON.stringify(reviewed), []), reviewed);

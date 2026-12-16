@@ -135,9 +135,10 @@ function TravelStats({ travel, onReview, canClassify }: { canClassify: boolean; 
     <SectionLabel title="Private travel stats" />
     <Panel highlighted className="travel-summary">
       <strong className="mono">{rides} {rides === 1 ? "ride" : "rides"}</strong>
-      <span>{sightings} {sightings === 1 ? "sighting" : "sightings"} · {unknown} unclassified</span>
-      {unknown > 0 && <button type="button" onClick={onReview} className="text-button">{canClassify ? "Classify entries" : "Review in Logbook"}</button>}
-      <p className="muted small">Only entries marked as rides count toward boarding times and station visits.</p>
+      {sightings > 0 && <span>{sightings} historical {sightings === 1 ? "entry" : "entries"}</span>}
+      {unknown > 0 && <span>{unknown} unclassified</span>}
+      {unknown > 0 && <button type="button" onClick={onReview} className="text-button">{canClassify ? "Mark as rides" : "Review in Logbook"}</button>}
+      {sightings + unknown > 0 && <p className="muted small">Only rides count toward boarding times and station visits.</p>}
     </Panel>
     {rides > 0 && <>
       <details className="stats-breakdown"><summary>Hourly counts by weekday</summary>

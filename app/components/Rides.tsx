@@ -1,13 +1,13 @@
 "use client";
 
-import { ChangeEvent, useEffect, useMemo, useState } from "react";
+import { ChangeEvent, useMemo, useState } from "react";
 import { modeLabel } from "../lib/fleet.js";
 import { groupKey,vehicleLabel,cityName,lineKey } from "../lib/identity";
 import { modelOf, groupEntries, inDateRange, LogbookRange, LogbookSort, RANGES, SORT_LABELS } from "../lib/analytics";
 import { kindLabels, sightingSortKey } from "../lib/store";
 import { stationSearchText, stationSummary } from "../lib/transit";
 import type { BusLogger } from "../lib/useBusLogger";
-import type { EntryKind, Journal, JournalEntry } from "../lib/types";
+import type { Journal, JournalEntry } from "../lib/types";
 import RideDialog from "./RideDialog";
 import { LineBadge } from "./OpenLogs";
 import { BusLogo, EmptyState, Eyebrow, Icon, IconButton, KeyValueRow, Menu, Modal, Panel, Pill, PillRow, ScreenHeader, SectionLabel, Tag, toast, unnumberedTitle, useShowMore } from "./ui";
@@ -22,7 +22,6 @@ type Props = {
   garage: string | null;
   onOpenBus: (garage: string | null, replace?: boolean) => void;
   onLog: (journalId: string, garage?: string) => void;
-  onFilterKindChange?: (isSighting: boolean) => void;
   onCreateJournal: () => void;
 };
 
@@ -38,7 +37,7 @@ export function exportJournal(journal: Journal) {
 }
 
 /** JournalScreen.kt: rides grouped by vehicle inside the selected collection. */
-export default function Rides({ logger, journalId, onSelectJournal, garage, onOpenBus, onLog, onFilterKindChange, onCreateJournal }: Props) {
+export default function Rides({ logger, journalId, onSelectJournal, garage, onOpenBus, onLog, onCreateJournal }: Props) {
   const journals = logger.journals;
   const selected = journals.find((j) => j.id === journalId) ?? journals.find((j) => j.id === logger.defaultJournalId) ?? journals[0];
   const full = logger.fullJournals.find(j => j.id === selected?.id);
@@ -53,11 +52,6 @@ export default function Rides({ logger, journalId, onSelectJournal, garage, onOp
   }
   const [sort, setSort] = useState<LogbookSort>("GARAGE_ASC");
   const [oldest, setOldest] = useState(false);
-  const [kind, setKind] = useState<EntryKind | "all">("all");
-  useEffect(() => {
-    onFilterKindChange?.(kind === "sighting");
-    return () => onFilterKindChange?.(false);
-  }, [kind, onFilterKindChange]);
   const [review, setReview] = useState<Journal | null>(null);
   const [range, setRange] = useState<LogbookRange>("ALL");
   const [dialog, setDialog] = useState<"filters" | "export" | "delete" | "merge" | "rename" | null>(null);
@@ -67,22 +61,21 @@ export default function Rides({ logger, journalId, onSelectJournal, garage, onOp
   const filtered = useMemo(() => {
     const query = stationSearchText(filters.search);
     return entries.filter((e) =>
-      (kind === "all" || (e.entryKind ?? "unknown") === kind) &&
       (!query || [vehicleLabel(e), e.garageNumber, e.serviceNumber || "", e.lineNumber, e.lineTitle, e.busModel, e.boardingStation?.nameSnapshot ?? "", e.exitStation?.nameSnapshot ?? ""].some((v) => stationSearchText(v).includes(query))) &&
       (!filters.lines.length || filters.lines.includes(lineKey(e))) &&
       (!filters.models.length || filters.models.includes(e.busModel)) &&
       (!filters.sizes.length || filters.sizes.includes(e.busSize)) &&
       inDateRange(e, range));
-  }, [entries, filters, range, kind]);
+  }, [entries, filters, range]);
   const hiddenCount = Math.max(0,(full?.entries.length ?? 0) - filtered.length);
   const unclassified = filtered.filter((e) => (e.entryKind ?? "unknown") === "unknown");
   const groups = useMemo(() => byVehicle ? groupEntries(filtered, sort) : [], [byVehicle, filtered, sort]);
-  const activeFilters = Number(kind !== "all") + Number(range !== "ALL") + (filters.lines.length ? 1 : 0) + (filters.models.length ? 1 : 0) + (filters.sizes.length ? 1 : 0);
-  const clear = () => { setFilters(NO_FILTERS); setRange("ALL"); setKind("all"); };
+  const activeFilters = Number(range !== "ALL") + (filters.lines.length ? 1 : 0) + (filters.models.length ? 1 : 0) + (filters.sizes.length ? 1 : 0);
+  const clear = () => { setFilters(NO_FILTERS); setRange("ALL"); };
 
   if (!journals.length) {
     return <><ScreenHeader title="Logbook" />
-      <EmptyState icon="bus" title="No collections yet" subtitle="Group rides and sightings in collections, one for everything, or split by city, depot or season." action="Create collection" onAction={onCreateJournal} />
+      <EmptyState icon="bus" title="No collections yet" subtitle="Group rides by city, depot or season, or keep them all in one collection." action="Create collection" onAction={onCreateJournal} />
     </>;
   }
 
@@ -132,12 +125,6 @@ export default function Rides({ logger, journalId, onSelectJournal, garage, onOp
         <button type="button" className={byVehicle ? "" : "active"} aria-pressed={!byVehicle} onClick={() => changeView(false)}>Entries</button>
         <button type="button" className={byVehicle ? "active" : ""} aria-pressed={byVehicle} onClick={() => changeView(true)}>By vehicle</button>
       </div>
-      <select aria-label="Entry type" value={kind} onChange={e => setKind(e.target.value as EntryKind | "all")}>
-        <option value="all">All entries</option>
-        <option value="ride">Rides</option>
-        <option value="sighting">Sightings</option>
-        <option value="unknown">Unclassified</option>
-      </select>
       <div className="toolbar">
       <label className="search-field"><Icon name="search" /><span className="sr-only">Search logbook</span><input type="search" value={filters.search} onChange={(e) => setFilters({ ...filters, search: e.target.value })} placeholder="Line, number, stop or model" /></label>
         <IconButton icon="filter" label="Filters" badge={activeFilters} onClick={() => setDialog("filters")} />
@@ -147,7 +134,7 @@ export default function Rides({ logger, journalId, onSelectJournal, garage, onOp
 
     {unclassified.length > 0 && selected && <div className="review-entries">
       <span>{unclassified.length} unclassified</span>
-      <button type="button" className="text-button" onClick={() => setReview({ ...selected, entries: unclassified })}>Classify entries</button>
+      <button type="button" className="text-button" onClick={() => setReview({ ...selected, entries: unclassified })}>Mark as rides</button>
     </div>}
     {review && <ClassifyDialog journal={review} logger={logger} onClose={() => setReview(null)} />}
     {!entries.length ? <EmptyState icon="bus" title={`No entries in ${selected?.name ?? "this collection"}`} subtitle="Log by line or vehicle number. Entries with the same vehicle share a history." action="Log first ride" onAction={() => selected && onLog(selected.id)} />
@@ -160,7 +147,7 @@ export default function Rides({ logger, journalId, onSelectJournal, garage, onOp
     {dialog === "filters" && <Modal eyebrow="Logbook" title="Filters" onClose={() => setDialog(null)}
       footer={<><button type="button" className="button button-ghost" onClick={() => {
         setFilters({ ...NO_FILTERS, search: filters.search });
-        setRange("ALL"); setKind("all"); setOldest(false); setSort("GARAGE_ASC");
+        setRange("ALL"); setOldest(false); setSort("GARAGE_ASC");
       }}>Reset</button><button type="button" className="button button-primary" onClick={() => setDialog(null)}>Show {filtered.length} entries</button></>}>
     <div className="option-row entry-options">
       <label className="option-chip"><Eyebrow tone="muted">Sort</Eyebrow>{!byVehicle
@@ -226,14 +213,13 @@ function EntryList({ entries, oldest, onEdit }: {
 
 export function ClassifyDialog({ journal, logger, onClose }: { journal: Journal; logger: BusLogger; onClose: () => void }) {
   const [ids, setIds] = useState(() => new Set(journal.entries.map((e) => e.id)));
-  const [kind, setKind] = useState<"ride" | "sighting" | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function apply() {
-    if (busy || !kind || !ids.size) return;
+    if (busy || !ids.size) return;
     setBusy(true);
     try {
-      const count = await logger.classify(journal.id, ids, kind);
+      const count = await logger.classify(journal.id, ids);
       toast(`Classified ${count} of ${ids.size}. Already classified entries were skipped.`);
       onClose();
     } catch (e) {
@@ -241,16 +227,11 @@ export function ClassifyDialog({ journal, logger, onClose }: { journal: Journal;
       setBusy(false);
     }
   }
-  return <Modal title="Classify entries" subtitle={`From “${journal.name}” · Only the selected unclassified entries will change.`} onClose={onClose}
+  return <Modal title="Mark as rides" subtitle={`From “${journal.name}” · Only the selected unclassified entries will change.`} onClose={onClose}
     footer={<><button type="button" className="button button-ghost" onClick={onClose}>Cancel</button>
-      <button type="button" className="button button-primary" disabled={!kind || !ids.size || busy} onClick={apply}>
-        {kind ? `Confirm ${ids.size} as ${ids.size === 1 ? kind : kind + "s"}` : "Choose a type"}
+      <button type="button" className="button button-primary" disabled={!ids.size || busy} onClick={apply}>
+        {`Confirm ${ids.size} as ${ids.size === 1 ? "a ride" : "rides"}`}
       </button></>}>
-    <label>Mark selected entries as
-      <select value={kind ?? ""} onChange={(e) => setKind(e.target.value === "ride" ? "ride" : e.target.value === "sighting" ? "sighting" : null)}>
-        <option value="">Choose a type</option><option value="ride">Rides · I travelled on these vehicles</option><option value="sighting">Sightings · I saw these vehicles</option>
-      </select>
-    </label>
     <div className="review-entries"><span>{ids.size} of {journal.entries.length} selected</span><button type="button" className="text-button" onClick={() => setIds(ids.size ? new Set() : new Set(journal.entries.map((e) => e.id)))}>{ids.size ? "Clear selection" : "Select all"}</button></div>
     <div className="radio-list">{journal.entries.map((e) => <label key={e.id} className="radio-row">
       <input type="checkbox" checked={ids.has(e.id)} onChange={(event) => {

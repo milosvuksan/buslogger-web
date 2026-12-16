@@ -504,9 +504,9 @@ export function decodeJournalImport(json: string, existing: Journal[]): Journal 
 export const kindLabels: Record<EntryKind, string> = { ride: "Ride", sighting: "Sighting", unknown: "Unclassified" };
 
 /** Classify only the reviewed IDs, preserving edits made since the preview opened. */
-export function classifyEntries(journal: Journal, ids: Set<string>, kind: Exclude<EntryKind, "unknown">): Journal {
+export function classifyEntries(journal: Journal, ids: Set<string>): Journal {
   return { ...journal, entries: journal.entries.map((entry) =>
-    ids.has(entry.id) && (entry.entryKind ?? "unknown") === "unknown" ? { ...entry, entryKind: kind } : entry) };
+    ids.has(entry.id) && (entry.entryKind ?? "unknown") === "unknown" ? { ...entry, entryKind: "ride" } : entry) };
 }
 
 /** Look up each vehicle attribute independently across collections. Empty values are never suggestions. */

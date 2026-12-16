@@ -7,7 +7,7 @@ import { cloud } from "./cloud";
 import { DEFAULT_LINES, DEFAULT_MODELS } from "./defaults";
 import { classifyEntries, decodeJournalImport, journalStore, mergeJournals, newId } from "./store";
 import { canTransfer } from "./transfer";
-import type { EntryKind, Journal, JournalEntry, LineOption, Settings } from "./types";
+import type { Journal, JournalEntry, LineOption, Settings } from "./types";
 
 const serverCloud = { session: null, state: { kind: "disabled" as const } };
 
@@ -126,9 +126,9 @@ export function useBusLogger() {
         saveJournals(mergeJournals(current, sourceId, targetId));
         if (journalStore.loadSettings(ns)?.defaultJournalId === sourceId) saveSettings({ defaultJournalId: targetId });
       }),
-      classify: (journalId: string, ids: Set<string>, kind: Exclude<EntryKind, "unknown">) => edit((current) => {
+      classify: (journalId: string, ids: Set<string>) => edit((current) => {
         const journal = requireJournal(current, journalId);
-        const updated = classifyEntries(journal, ids, kind);
+        const updated = classifyEntries(journal, ids);
         saveJournals(current.map((j) => j === journal ? updated : j));
         return updated.entries.filter((e, i) => e !== journal.entries[i]).length;
       }),

@@ -104,7 +104,6 @@ function Logbook({ logger: source }: { logger: BusLogger }) {
   }, [selectedJournal, selectionKey]);
   const [statsScope, setStatsScope] = useState<string | null>(null);
   const [logInto, setLogInto] = useState<{ journalId: string; garage?: string } | null>(null);
-  const [sightingFilter, setSightingFilter] = useState(false);
   const [prefill, setPrefill] = useState<RidePrefill>();
   const [creating, setCreating] = useState<"plain" | "then-log" | null>(null);
 
@@ -176,10 +175,9 @@ function Logbook({ logger: source }: { logger: BusLogger }) {
     const network = suggestion?.networkId || (existing ? existing.networkId || NS : chosen?.networkId || activeNetwork);
     const matches = source.fullJournals.filter(j => !j.networkId || j.networkId === network);
     const target = [journalId, prefs.defaults[network], source.defaultJournalId].map(id => matches.find(j => j.id === id)).find(Boolean) || matches[0];
-    const kind = route.tab === "rides" && sightingFilter ? {entryKind:"sighting" as const} : {};
-    setPrefill(existing ? {...kind,networkId:network,mode:existing.mode,operatorId:existing.operatorId,garageNumber:existing.garageNumber,
+    setPrefill(existing ? {networkId:network,mode:existing.mode,operatorId:existing.operatorId,garageNumber:existing.garageNumber,
       ...(!existing.garageNumber ? {lineNumber:existing.lineNumber,lineTitle:existing.lineTitle,routeId:existing.routeId} : {})}
-      : {...kind,networkId:network,mode:publicPage ? undefined : activeMode || undefined,...suggestion});
+      : {networkId:network,mode:publicPage ? undefined : activeMode || undefined,...suggestion});
     if (!target) { setCreating("then-log"); return; }
     setLogInto({ journalId:target.id });
   }
@@ -212,7 +210,7 @@ function Logbook({ logger: source }: { logger: BusLogger }) {
   }
   const dashboard = route.tab === "overview";
   const action = <button type="button" aria-label={preview ? "Network settings" : "Log ride"} className="button button-primary header-log" onClick={logHere}>
-    <Icon name={preview ? "settings" : "plus"} size={19} /><span>{preview ? "Choose networks" : "Log entry"}</span>
+    <Icon name={preview ? "settings" : "plus"} size={19} /><span>{preview ? "Choose networks" : "Log ride"}</span>
   </button>;
   return <div className="app" data-tab={active}>
     <button type="button" className="skip-main" onClick={() => main.current?.focus()}>Skip to content</button>
@@ -270,7 +268,7 @@ function Logbook({ logger: source }: { logger: BusLogger }) {
           </select>}
           {action}
         </Overview>
-        : route.tab === "rides" ? <Rides onFilterKindChange={setSightingFilter} key={[currentJournal,current,activeMode].join(":")} logger={logger} journalId={currentJournal} onSelectJournal={setSelectedJournal} garage={route.garage} onOpenBus={(g, replace) => go(g ? `#/rides/bus/${encodeURIComponent(g)}` : "#/rides", replace)} onLog={openLog} onCreateJournal={() => setCreating("plain")} />
+        : route.tab === "rides" ? <Rides key={[currentJournal,current,activeMode].join(":")} logger={logger} journalId={currentJournal} onSelectJournal={setSelectedJournal} garage={route.garage} onOpenBus={(g, replace) => go(g ? `#/rides/bus/${encodeURIComponent(g)}` : "#/rides", replace)} onLog={openLog} onCreateJournal={() => setCreating("plain")} />
         : route.tab === "cities" ? <HubPage key={JSON.stringify([route.city,route.target])} networkId={route.city} enabled={!preview}
           target={route.target} resume={route.resume} onRemember={rememberGuide}
           onCity={city => go("#/cities/" + city)} onMap={showMap} onLog={suggestion => openLog(undefined,undefined,suggestion)} />

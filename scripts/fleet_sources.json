@@ -1,0 +1,446 @@
+{
+  "novi_sad": [
+    {
+      "name": "BMC Procity 12 CNG",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "BMC Procity 18 CNG",
+      "size": "Double",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Feniksbus FBI 83M",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Hess CO-BOLT 3",
+      "size": "Double",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "documented"
+    },
+    {
+      "name": "Ikarbus IK-112LE",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "documented"
+    },
+    {
+      "name": "Ikarbus IK-112N",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "documented"
+    },
+    {
+      "name": "Ikarbus IK-218N",
+      "size": "Double",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "documented"
+    },
+    {
+      "name": "Irisbus Citelis 12 CNG",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Irisbus Crossway LE 12M",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Conecto NGT",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Neobus 405G",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Neobus 405GZ",
+      "size": "Double",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Neobus 501G",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Solaris Urbino 12 CNG",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Solaris Urbino 12 electric",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://www.solarisbus.com/en/press/solaris-electrifies-the-bus-fleet-in-novi-sad-1984",
+      "status": "documented"
+    },
+    {
+      "name": "Solaris Urbino 18",
+      "size": "Double",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://sr.wikipedia.org/wiki/ЈГСП_Нови_Сад#Возни_парк",
+      "status": "documented"
+    },
+    {
+      "name": "Volvo 7000",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "documented"
+    },
+    {
+      "name": "Ikarbus IK-103",
+      "size": "Single",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "historical"
+    },
+    {
+      "name": "Ikarbus IK-201",
+      "size": "Double",
+      "operatorId": "JGSP",
+      "mode": "bus",
+      "source": "https://fotobus.me/depot/5932/stats",
+      "status": "historical"
+    }
+  ],
+  "belgrade": [
+    {
+      "name": "BMC Procity 12",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "BMC Procity Plus 18 CNG",
+      "size": "Double",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Higer KLQ6129GQ2",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Ikarbus IK-112LE",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Ikarbus IK-112M",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Ikarbus IK-218M",
+      "size": "Double",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Otokar Kent LF CNG",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Solaris Urbino 18",
+      "size": "Double",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://www.solarisbus.com/en/press/pdf/429#page=1",
+      "status": "documented"
+    },
+    {
+      "name": "Higer KLQ6125GEV",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "electric_bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Iveco Daily",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "minibus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Sprinter",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "minibus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "AKIA Ultra LF12",
+      "size": "Single",
+      "operatorId": "Banbus",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Conecto",
+      "size": "Single",
+      "operatorId": "Banbus",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Iveco Daily",
+      "size": "Single",
+      "operatorId": "Banbus",
+      "mode": "minibus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Sprinter",
+      "size": "Single",
+      "operatorId": "Banbus",
+      "mode": "minibus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "AKIA Ultra LF12",
+      "size": "Single",
+      "operatorId": "Beobus City",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Sprinter",
+      "size": "Single",
+      "operatorId": "Beobus City",
+      "mode": "minibus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "BMC Procity 12",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "BMC Procity 18",
+      "size": "Double",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Iveco Crossway LE Hybrid",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Intouro",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Otokar Kent C 18",
+      "size": "Double",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Otokar Territo U",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "SOR C 12",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Temsa Avenue LF 12",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Temsa LD 12 SB Plus",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Temsa LD 13 SB Plus",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Iveco Daily",
+      "size": "Single",
+      "operatorId": "Lasta",
+      "mode": "minibus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Iveco Crossway LE Hybrid",
+      "size": "Single",
+      "operatorId": "Lastra Lazarevac",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Otokar Kent C 18",
+      "size": "Double",
+      "operatorId": "Lastra Lazarevac",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Otokar Territo U",
+      "size": "Single",
+      "operatorId": "Lastra Lazarevac",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Conecto G LF",
+      "size": "Double",
+      "operatorId": "Strela Beograd",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Intouro Hybrid",
+      "size": "Single",
+      "operatorId": "Strela Beograd",
+      "mode": "bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Yutong U12",
+      "size": "Single",
+      "operatorId": "Strela Beograd",
+      "mode": "electric_bus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Mercedes-Benz Sprinter",
+      "size": "Single",
+      "operatorId": "Strela Beograd",
+      "mode": "minibus",
+      "source": "https://beograd.prometko.si/info/vehicles",
+      "status": "documented"
+    },
+    {
+      "name": "Leyland",
+      "size": "Single",
+      "operatorId": "GSP",
+      "mode": "bus",
+      "source": "https://www.gsp.rs/iznajmljivanje_vozila.aspx",
+      "status": "historical"
+    }
+  ]
+}

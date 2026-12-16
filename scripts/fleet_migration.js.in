@@ -1,0 +1,47 @@
+// A read-only public projection is served by fleet.pb.js. Administrators manage
+// model records and the size vocabulary without requiring client updates.
+migrate(app => {
+  const locked = { type: "base", listRule:null, viewRule:null, createRule:null, updateRule:null, deleteRule:null }
+  const city = () => ({type:"select", name:"network_id", values:["novi_sad","belgrade"], maxSelect:1, required:true})
+  const sizes = new Collection({ ...locked, name:"fleet_sizes", fields:[
+    city(), {type:"text", name:"label", required:true, max:50}
+  ], indexes:["CREATE UNIQUE INDEX idx_size_network ON fleet_sizes(network_id,label COLLATE NOCASE)"] })
+  app.save(sizes)
+  const models = new Collection({ ...locked, name:"fleet_models", fields:[
+    city(), {type:"text", name:"model", required:true, max:200},
+    {type:"select", name:"mode", values:["bus","tram","trolleybus","minibus","electric_bus","bg_voz"], maxSelect:1, required:true},
+    {type:"relation", name:"vehicle_size", collectionId:sizes.id, maxSelect:1, cascadeDelete:false},
+    {type:"text", name:"operator_id", max:100},
+    {type:"url", name:"source_url"},
+    {type:"select", name:"status", values:["documented","historical","preset"], maxSelect:1, required:true}
+  ], indexes:["CREATE UNIQUE INDEX idx_model_network ON fleet_models(network_id,mode,model COLLATE NOCASE,operator_id COLLATE NOCASE)"] })
+  app.save(models)
+  const vehicles = new Collection({ ...locked, name:"fleet_vehicles", fields:[
+    city(), {type:"text", name:"vehicle_id", required:true, max:50},
+    {type:"relation", name:"vehicle_model", collectionId:models.id, maxSelect:1, required:true, cascadeDelete:false},
+    {type:"json", name:"aliases", maxSize:2048}
+  ] })
+  app.save(vehicles)
+  const seed = /*SEED*/
+  for (const catalog of seed) {
+    const save = (table, fields) => {
+      const item = new Record(table)
+      item.set("network_id", catalog.networkId)
+      for (const key in fields) item.set(key, fields[key])
+      app.save(item)
+      return item.id
+    }
+    const refs = {}
+    for (const label of catalog.sizes) refs[label] = save(sizes, {label})
+    for (const m of catalog.models) {
+      m.id = save(models, {model:m.name, mode:m.mode, operator_id:m.operatorId,
+        source_url:m.source, status:m.status, vehicle_size:refs[m.size] || ""})
+    }
+    for (const v of catalog.vehicles) {
+      const model = catalog.models.find(m => m.name === v.model && m.operatorId === v.operatorId && m.mode === v.mode)
+      save(vehicles, {vehicle_id:v.vehicleId, vehicle_model:model.id, aliases:v.aliases})
+    }
+  }
+}, app => {
+  for (const name of ["fleet_vehicles", "fleet_models", "fleet_sizes"]) app.delete(app.findCollectionByNameOrId(name))
+})

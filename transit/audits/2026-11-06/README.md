@@ -1,6 +1,6 @@
 # Read-only JGSP network audit · 6 November 2026
 
-The archived network page has one third-party map key replaced with `REDACTED`. The fetch manifest keeps the original response hash because the catalog references that manifest. The verifier also checks the exact redacted page hash. All route and stop responses are unchanged.
+The archived network page has one third-party map key replaced with `REDACTED`. The fetch manifest keeps the original response hash because the catalog references that manifest. The verifier also checks the exact redacted page hash. All route and stop responses are unchanged. The comparison lists baseline filenames without local directories. The merge tool recognizes the exact sanitized file and preserves the original comparison hash in the November catalog.
 
 **4A and 4B have been extended to Železnička stanica (Rumenački put).**
 52A and 52B also have changed alignments and six new-to-snapshot stop locations

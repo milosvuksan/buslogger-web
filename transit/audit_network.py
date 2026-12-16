@@ -123,6 +123,9 @@ class Fetcher:
         request = urllib.request.Request(url, headers={"User-Agent": "FindMyBus-network-audit/1.0 (read-only comparison)"})
         with urllib.request.urlopen(request, timeout=25) as response:
             raw, final_url = response.read(), response.url
+        if filename == "network.html":
+            # Store and hash only the shareable version of the map page.
+            raw = re.sub(rb"""(?i)([?&](?:amp;)?key=)[^&"'<>\s]+""", rb"\1REDACTED", raw)
         (self.raw_dir / filename).write_bytes(raw)
         return {"url": url, "finalUrl": final_url, "file": "raw/"+filename,
                 "fetchedAtUtc": datetime.now(timezone.utc).isoformat(),
@@ -172,7 +175,7 @@ def fetch(out, base):
 
 def compare(baseline, out, manifest):
     files = [baseline / name for name in ("stations.json", "lines.json", "line_lines.json")]
-    checksums = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    checksums = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     saved_stops = list(json.loads(files[0].read_text()).values())
     by_id = {s["stop_id"]: s for s in saved_stops}
     by_name = {}
@@ -277,7 +280,7 @@ def compare(baseline, out, manifest):
                               "Only public network GET requests were made; no source/catalog/matching data was modified."]}
     (out / "comparison.json").write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n")
     for path in files:
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == checksums[str(path)], "Baseline changed during audit"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == checksums[path.name], "Baseline changed during audit"
     return report
 
 

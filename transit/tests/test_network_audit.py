@@ -3,9 +3,11 @@ import hashlib
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
+from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from audit_network import archived_response_matches, NetworkParser, parse_shape, parse_stops, shape_delta
+from audit_network import archived_response_matches, Fetcher, NetworkParser, parse_shape, parse_stops, shape_delta
 
 
 class NetworkAuditTests(unittest.TestCase):
@@ -21,6 +23,18 @@ class NetworkAuditTests(unittest.TestCase):
         normal = {"file": "other", "sha256": hashlib.sha256(b"abc").hexdigest()}
         self.assertTrue(archived_response_matches(normal, b"abc"))
         self.assertFalse(archived_response_matches(normal, b"abcd"))
+
+    def test_new_archive_redacts_map_keys_before_writing_and_hashing(self):
+        page = b'<script src="https://maps.googleapis.com/maps/api/js?key=sample-value&callback=init"></script>'
+        with TemporaryDirectory() as directory, patch("audit_network.urllib.request.urlopen") as request:
+            response = request.return_value.__enter__.return_value
+            response.read.return_value = page
+            response.url = "https://example.org/mreza"
+            record = Fetcher("https://example.org", Path(directory)).get("/mreza", "network.html")
+            saved = (Path(directory) / "network.html").read_bytes()
+            self.assertEqual(saved, page.replace(b"sample-value", b"REDACTED"))
+            self.assertEqual(record["bytes"], len(saved))
+            self.assertTrue(archived_response_matches(record, saved))
 
     def test_extension_detected_under_same_route_id(self):
         parser = NetworkParser()
@@ -47,6 +61,7 @@ class NetworkAuditTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         path = root / "audits/2026-11-06/comparison.json"
         report = json.loads(path.read_text())
+        self.assertEqual(set(report["baselineChecksums"]), {"stations.json", "lines.json", "line_lines.json"})
         routes = {r["displayNumber"]: r for r in report["routeChanges"]}
         for label in ("4A", "4B"):
             self.assertEqual(routes[label]["geometry"]["classification"], "endpoint_extension_candidate")

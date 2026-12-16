@@ -5,11 +5,13 @@ const HOP_BY_HOP = new Set(["host", "connection", "content-length", "transfer-en
 // Only the endpoints the website uses are proxied. Everything else (admin UI, superuser auth, other
 // collections) stays reachable only on the PocketBase host itself, so IP restrictions there still apply.
 const ALLOWED: { method: string; pattern: RegExp }[] = [
+  { method: "GET", pattern: /^api\/findmybus\/networks\/(novi_sad|belgrade)\/(capabilities|fleet|catalog(\/manifest|\/versions\/[a-zA-Z0-9_.-]+)?)$/ },
   { method: "POST", pattern: /^api\/findmybus\/(sync|history\/[^/]+\/restore|conflicts\/[^/]+\/resolve)$/ },
   { method: "GET", pattern: /^api\/findmybus\/history\/[^/]+$/ },
   { method: "GET", pattern: /^api\/findmybus\/public\/(profiles|profiles\/[^/]+|profile)$/ },
   { method: "PATCH", pattern: /^api\/findmybus\/public\/profile$/ },
   { method: "POST", pattern: /^api\/collections\/users\/(records|auth-with-password|auth-refresh|request-verification|request-password-reset|confirm-verification|confirm-password-reset)$/ },
+  { method: "GET", pattern: /^api\/findmybus\/catalog(\/manifest|\/versions\/[^/]+)?$/ },
   { method: "GET", pattern: /^api\/health$/ },
 ];
 

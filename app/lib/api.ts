@@ -41,30 +41,30 @@ export const requestPasswordReset = (email: string) =>
   request<unknown>("/api/collections/users/request-password-reset", { method: "POST", body: json({ email }) });
 
 /** Creates the account and sends the verification email; sync needs a verified address. */
-export async function register(input: { email: string; password: string; displayName: string }) {
+export async function register(input: { email: string; password: string; displayName: string; logDetail: import("./networks").LogDetail }) {
   const user = await request<CloudUser>("/api/collections/users/records", {
     method: "POST",
-    body: json({ email: input.email, password: input.password, passwordConfirm: input.password, display_name: input.displayName }),
+    body: json({ email: input.email, password: input.password, passwordConfirm: input.password, display_name: input.displayName, logDetail: input.logDetail }),
   });
   await requestVerification(input.email).catch(() => undefined);
   return user;
 }
 
 export const sync = (token: string, body: { deviceId: string; platform: "web"; deviceName: string; cursor: number; snapshot?: boolean; mutations: SyncMutation[] }) =>
-  request<SyncResponse>("/api/findmybus/sync", { method: "POST", token, body: json(body) });
+  request<SyncResponse>("/api/findmybus/sync", { method: "POST", token, body: json({ ...body, supportsNetworks: true }) });
 
 export const history = (token: string, journalId: string) =>
   request<{ page: number; items: JournalVersion[] }>(`/api/findmybus/history/${encodeURIComponent(journalId)}?perPage=50`, { token });
 
 export const restoreVersion = (token: string, versionId: string, deviceId: string) =>
-  request<unknown>(`/api/findmybus/history/${encodeURIComponent(versionId)}/restore`, { method: "POST", token, body: json({ deviceId }) });
+  request<unknown>(`/api/findmybus/history/${encodeURIComponent(versionId)}/restore`, { method: "POST", token, body: json({ deviceId, supportsNetworks: true }) });
 
 export const resolveConflict = (token: string, conflictId: string, choice: "local" | "cloud" | "delete", deviceId: string) =>
-  request<{ success: boolean; alreadyResolved?: boolean }>(`/api/findmybus/conflicts/${encodeURIComponent(conflictId)}/resolve`, { method: "POST", token, body: json({ choice, deviceId }) });
+  request<{ success: boolean; alreadyResolved?: boolean }>(`/api/findmybus/conflicts/${encodeURIComponent(conflictId)}/resolve`, { method: "POST", token, body: json({ choice, deviceId, supportsNetworks: true }) });
 
-export const community = () => request<Community>("/api/findmybus/public/profiles");
+export const community = (networkId = "all") => request<Community>("/api/findmybus/public/profiles?networkId=" + encodeURIComponent(networkId));
 
-export const publicProfile = (username: string) => request<PublicProfile>(`/api/findmybus/public/profiles/${encodeURIComponent(username)}`);
+export const publicProfile = (username: string, networkId = "all") => request<PublicProfile>(`/api/findmybus/public/profiles/${encodeURIComponent(username)}?networkId=${encodeURIComponent(networkId)}`);
 
 export const loadPublicSettings = (token: string) => request<PublicSettings>("/api/findmybus/public/profile", { token });
 

@@ -147,7 +147,7 @@ export default function Rides({ logger, journalId, onSelectJournal, garage, onOp
 
     {unclassified.length > 0 && selected && <div className="review-entries">
       <span>{unclassified.length} unclassified</span>
-      <button type="button" className="text-button" onClick={() => setReview({ ...selected, entries: unclassified })}>Review entries</button>
+      <button type="button" className="text-button" onClick={() => setReview({ ...selected, entries: unclassified })}>Classify entries</button>
     </div>}
     {review && <ClassifyDialog journal={review} logger={logger} onClose={() => setReview(null)} />}
     {!entries.length ? <EmptyState icon="bus" title={`No entries in ${selected?.name ?? "this collection"}`} subtitle="Log by line or vehicle number. Entries with the same vehicle share a history." action="Log first ride" onAction={() => selected && onLog(selected.id)} />
@@ -224,7 +224,7 @@ function EntryList({ entries, oldest, onEdit }: {
   </Panel>;
 }
 
-function ClassifyDialog({ journal, logger, onClose }: { journal: Journal; logger: BusLogger; onClose: () => void }) {
+export function ClassifyDialog({ journal, logger, onClose }: { journal: Journal; logger: BusLogger; onClose: () => void }) {
   const [ids, setIds] = useState(() => new Set(journal.entries.map((e) => e.id)));
   const [kind, setKind] = useState<"ride" | "sighting" | null>(null);
   const [busy, setBusy] = useState(false);
@@ -241,10 +241,10 @@ function ClassifyDialog({ journal, logger, onClose }: { journal: Journal; logger
       setBusy(false);
     }
   }
-  return <Modal title="Review unclassified entries" subtitle={`From “${journal.name}” · Only selected entries will change.`} onClose={onClose}
+  return <Modal title="Classify entries" subtitle={`From “${journal.name}” · Only the selected unclassified entries will change.`} onClose={onClose}
     footer={<><button type="button" className="button button-ghost" onClick={onClose}>Cancel</button>
       <button type="button" className="button button-primary" disabled={!kind || !ids.size || busy} onClick={apply}>
-        {kind ? `Confirm ${ids.size} as ${kind === "ride" ? "rides" : "sightings"}` : "Choose a type"}
+        {kind ? `Confirm ${ids.size} as ${ids.size === 1 ? kind : kind + "s"}` : "Choose a type"}
       </button></>}>
     <label>Mark selected entries as
       <select value={kind ?? ""} onChange={(e) => setKind(e.target.value === "ride" ? "ride" : e.target.value === "sighting" ? "sighting" : null)}>

@@ -64,6 +64,7 @@ const assert=require('node:assert/strict')
     const capture = async name => {
       if (process.env.QA_SCREENSHOTS) await page.screenshot({path:process.env.QA_SCREENSHOTS+'/'+name+'.png'})
     }
+    await testUnclassifiedWeek(b,host,audit)
     await testLogDetails(b,host,audit)
     await page.goto(host+'/#/cities/belgrade')
     await page.locator('.hub-line').first().waitFor()
@@ -645,4 +646,69 @@ async function testLogDetails(browser,host,audit) {
     await screenshot('details-failed')
     throw error
   } finally { await context.close() }
+}
+
+// Exercise a logbook that predates ride classification, including both edges of the week.
+async function testUnclassifiedWeek(browser,host,audit) {
+  const context = await browser.newContext({viewport:{width:360,height:780},permissions:[]})
+  const page = await context.newPage()
+  page.setDefaultTimeout(6000)
+  const button = name => page.getByRole('button',{name,exact:true}).filter({visible:true}).first()
+  const capture = async name => {
+    if (process.env.QA_SCREENSHOTS) await page.screenshot({path:process.env.QA_SCREENSHOTS+'/'+name+'.png',fullPage:true})
+  }
+  try {
+    await page.clock.setFixedTime(new Date(2026,11,16,12))
+    await page.goto(host)
+    await page.getByRole('radio',{name:'Detailed',exact:true}).check()
+    await button('Continue').click()
+    await button('Create collection').click()
+    await page.getByPlaceholder('My rides').fill('Sample trips')
+    await button('Create').click()
+    for (const day of [9,10,11,12,15]) {
+      if (day === 9) await button('Log first ride').click()
+      else await page.locator('.fab').click()
+      const form=page.locator('#ride-form')
+      await form.getByRole('radio',{name:'Unclassified'}).check()
+      await form.getByLabel('Line',{exact:true}).fill(day === 12 ? '7' : '4A')
+      await form.getByLabel('Date',{exact:true}).fill('2026-12-'+String(day).padStart(2,'0'))
+      await page.locator('button[form=ride-form]').click()
+      await form.waitFor({state:'hidden'})
+    }
+    await page.reload()
+    await page.locator('.dash-totals').waitFor()
+    assert.deepEqual(await page.locator('.dash-chart b').allTextContents(),['1','1','1','0','0','1','0'])
+    assert.deepEqual(await page.locator('.dash-totals strong').allTextContents(),['4','—'])
+    assert.match(await page.locator('.dash-rank').first().innerText(),/4 entries/)
+    await capture('activity-phone')
+    await audit('Unclassified week',page)
+    await button('Switch to light mode').click()
+    await page.setViewportSize({width:1440,height:900})
+    await capture('activity-desktop')
+    await button('Stats').click()
+    await button('Classify entries').click()
+    const dialog=page.getByRole('dialog')
+    await dialog.getByText('4 of 4 selected').waitFor()
+    await dialog.getByRole('checkbox').first().uncheck()
+    await dialog.getByRole('combobox').selectOption('sighting')
+    await button('Cancel').click()
+    await button('Classify entries').click()
+    await dialog.getByText('4 of 4 selected').waitFor()
+    await dialog.getByRole('checkbox').first().uncheck()
+    await dialog.getByRole('combobox').selectOption('sighting')
+    await capture('activity-classify')
+    await audit('Classify filtered entries',page)
+    await button('Confirm 3 as sightings').click()
+    await dialog.waitFor({state:'hidden'})
+    await page.reload()
+    await page.getByText(/3 sightings.*1 unclassified/).waitFor()
+    await page.getByRole('link',{name:'Logbook',exact:true}).filter({visible:true}).first().click()
+    await button('Classify entries').click()
+    await dialog.getByText('2 of 2 selected').waitFor()
+    await button('Cancel').click()
+    console.log('Passed unclassified weekly activity, all-time line rankings and scoped bulk classification')
+  } catch(error) {
+    await capture('activity-failed')
+    throw error
+  } finally {await context.close()}
 }

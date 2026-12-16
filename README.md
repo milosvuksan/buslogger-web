@@ -82,7 +82,9 @@ Belgrade map and selector data come from Grad Beograd, Sekretarijat za javni pre
 
 In Stats, select a collection and a calendar period or rolling range. Week totals start Monday. Month and year totals run through today. Rankings group vehicles and lines within networks and modes. Sort either by ride count or by cumulative time. The same range applies to ride totals, rankings, stop pairs and the logbook breakdown. Check your busiest month, weekday and boarding hour, or compare median and average ride times. Select a vehicle in Rankings for its full history in the chosen collections.
 
-Only entries marked as rides with valid dates through today contribute. Classify older entries in Logbook. A duration needs both local clock times and a positive span. If the exit is earlier than boarding, confirm **Exit next day** to count the overnight ride on its boarding date. Clock differences do not account for time zone or daylight saving changes. These statistics are private.
+On Overview, **Last 7 days** counts all entries, including sightings and unclassified logs. **Top lines** ranks all entries with a line through today. In **Logbook**, filter the collection, choose **Classify entries**, review the selection and confirm rides or sightings. For a single collection, you can also classify the selected date range in Stats. Existing classifications stay unchanged.
+
+Only rides with valid dates through today contribute to time on board. A duration needs both local clock times and a positive span. If the exit is earlier than boarding, confirm **Exit next day** to count the overnight ride on its boarding date. Clock differences do not account for time zone or daylight saving changes. These statistics are private.
 
 ## Station picker
 

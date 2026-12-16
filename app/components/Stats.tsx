@@ -6,6 +6,8 @@ import { periodEntries, periods, type StatsPeriod } from "../lib/ridePatterns";
 import { modes } from "../lib/networks";
 import { buildRidePeriods } from "../lib/analytics";
 import RideTimeStats from "./RideTimeStats";
+import { ClassifyDialog } from "./Rides";
+import type { Journal } from "../lib/types";
 import type { BusLogger } from "../lib/useBusLogger";
 import { ColumnChart, EmptyState, Eyebrow, KeyValueRow, MetricTile, Panel, Pill, PillRow, RankedRows, ScreenHeader, SectionLabel, SegmentedBar, Tag } from "./ui";
 
@@ -22,6 +24,8 @@ export default function Stats({ logger, scope, setScope, onReview, initialPeriod
   const today = todayIso();
   const selected = journals.find((j) => j.id === scope);
   const collection = selected?.entries ?? logger.allEntries;
+  const journal = selected ?? (journals.length === 1 ? journals[0] : undefined);
+  const [review, setReview] = useState<Journal | null>(null);
   const entries = useMemo(() => periodEntries(collection, range, today), [collection, range, today]);
   const travel = useMemo(() => buildJourneyStats(entries), [entries]);
   const summary = useMemo(() => buildInsightsSummary(entries), [entries]);
@@ -53,14 +57,18 @@ export default function Stats({ logger, scope, setScope, onReview, initialPeriod
         <p className="muted small">Excluded {collection.length - entries.length} entries with future or invalid dates.</p>}
       {!entries.length ? <EmptyState icon="stats" title="No entries for this selection" subtitle="Try another collection or date range." /> : <>
         <RideTimeStats key={range} entries={entries} collection={collection} today={today} travel={travel} />
-        <TravelStats travel={travel} onReview={onReview} />
+        <TravelStats travel={travel} canClassify={!!journal} onReview={() => {
+          if (!journal) return onReview();
+          setReview({...journal, entries: entries.filter(e => (e.entryKind ?? "unknown") === "unknown")});
+        }} />
+        {review && <ClassifyDialog journal={review} logger={logger} onClose={() => setReview(null)} />}
       {entries.some(e => e.networkId === "belgrade") && <>
         <SectionLabel title={"Transport modes · " + periods[range]} />
         <Panel>{breakdown.map(({id,label,totals,logs}) => <KeyValueRow key={id} label={label}
           value={totals.rides + (totals.rides === 1 ? " ride" : " rides") + " · " + totals.duration}
           note={logs + (logs === 1 ? " log · " : " logs · ") + totals.lines.length + (id === "bg_voz" ? " rail corridor" : " line") + (totals.lines.length === 1 ? "" : "s")}/>)}</Panel>
       </>}
-        <details className="stats-breakdown">
+        <details className="stats-breakdown" open={travel.rides === 0}>
           <summary>Logbook breakdown · {summary.totalLogs} {summary.totalLogs === 1 ? "entry" : "entries"}</summary>
           <StatsContent summary={summary} />
         </details>
@@ -107,7 +115,7 @@ export function StatsContent({ summary }: { summary: InsightsSummary }) {
 
 const hourText = (hour: number) => String(hour).padStart(2, "0");
 
-function TravelStats({ travel, onReview }: { travel: ReturnType<typeof buildJourneyStats>; onReview: () => void }) {
+function TravelStats({ travel, onReview, canClassify }: { canClassify: boolean; travel: ReturnType<typeof buildJourneyStats>; onReview: () => void }) {
   const { rides, sightings, unknown, peakHours, knownTimes, knownDays, weekdays, hours, stations } = travel;
   const maxCell = Math.max(1, ...weekdays.flat());
   const [stationView, setStationView] = useState<"rides" | "boarding" | "exit" | "pairs">("rides");
@@ -128,7 +136,7 @@ function TravelStats({ travel, onReview }: { travel: ReturnType<typeof buildJour
     <Panel highlighted className="travel-summary">
       <strong className="mono">{rides} {rides === 1 ? "ride" : "rides"}</strong>
       <span>{sightings} {sightings === 1 ? "sighting" : "sightings"} · {unknown} unclassified</span>
-      {unknown > 0 && <button type="button" onClick={onReview} className="text-button">Review in Logbook</button>}
+      {unknown > 0 && <button type="button" onClick={onReview} className="text-button">{canClassify ? "Classify entries" : "Review in Logbook"}</button>}
       <p className="muted small">Only entries marked as rides count toward boarding times and station visits.</p>
     </Panel>
     {rides > 0 && <>

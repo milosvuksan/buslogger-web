@@ -50,7 +50,7 @@ export default function RideTimeStats({ entries, collection, travel, today }: Pr
   const hourly = travel.hours.map((value,h) => ({ value, label: String(h).padStart(2,"0") }));
   const points = pattern === "Weekday" ? daily : pattern === "Month" ?
     monthly.slice(-12).map(point => ({ ...point, label: shortMonth(point.label) })) : hourly;
-  if (!p.rides) return <Panel>Mark trips as rides in Logbook to see ride patterns and time on board.</Panel>;
+  if (!p.rides) return null;
   return <>
     <Panel className="ride-measures">
       <div><strong>{p.rides}</strong>Rides</div>

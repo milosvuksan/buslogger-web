@@ -2,7 +2,27 @@
 
 export type Point = { label: string; value: number };
 
+export type RideStationSelection = {
+  stationId: string;
+  nameSnapshot: string;
+  stopCodeSnapshot?: string | null;
+  platformSnapshot?: string | null;
+  catalogVersion?: string | null;
+  routeVariantId?: string | null;
+  directionId?: string | null;
+  sequence?: number | null;
+};
+
+export type EntryKind = "ride" | "sighting" | "unknown";
+
 export type JournalEntry = {
+  networkId?: string;
+  mode?: string;
+  operatorId?: string;
+  vehicleId?: string;
+  routeId?: string;
+  serviceNumber?: string;
+  entryKind?: EntryKind;
   id: string;
   garageNumber: string;
   lineNumber: string;
@@ -10,13 +30,19 @@ export type JournalEntry = {
   busModel: string;
   busSize: string;
   dateOfSighting: string;
+  timeOfSighting?: string;
+  exitTime?: string;
+  exitNextDay?: boolean;
+  isOpen?: boolean;
+  boardingStation?: RideStationSelection | null;
+  exitStation?: RideStationSelection | null;
 };
 
-export type Journal = { id: string; name: string; entries: JournalEntry[] };
+export type Journal = { networkId?: string; id: string; name: string; entries: JournalEntry[] };
 
-export type LineOption = { number: string; title: string };
+export type LineOption = { mode?: string; routeId?: string; number: string; title: string };
 
-export type Settings = { defaultJournalId: string | null; lineOptions: LineOption[]; busModels: string[] };
+export type Settings = { networkPreferences?: string; defaultJournalId: string | null; lineOptions: LineOption[]; busModels: string[] };
 
 export type SyncMutation = {
   mutationId: string;
@@ -31,7 +57,7 @@ export type SyncChange = { cursor: number; entityType: string; entityId: string;
 
 export type MutationResult = { duplicate?: boolean; revision?: number; conflict?: unknown; skipped?: string };
 
-export type SyncResponse = { cursor: number; hasMore: boolean; fullResync: boolean; changes: SyncChange[]; results: MutationResult[] };
+export type SyncResponse = { supportsNetworks?: boolean; supportsStationSelections?: boolean; supportsEntryKind?: boolean; supportsExitNextDay?: boolean; supportsOpenLogs?: boolean; cursor: number; hasMore: boolean; fullResync: boolean; changes: SyncChange[]; results: MutationResult[] };
 
 export type SyncConflict = {
   id: string;
@@ -63,7 +89,7 @@ export type PeriodSummary = { logs: number; uniqueBuses: number; uniqueLines: nu
 
 export type LeaderboardRow = { username: string; displayName: string; logs: number; uniqueBuses: number; uniqueLines: number; currentStreak: number };
 
-export type PublicLog = JournalEntry & { username?: string; displayName?: string; created?: string };
+export type PublicLog = Omit<JournalEntry, "serviceNumber" | "boardingStation" | "exitStation" | "entryKind" | "timeOfSighting" | "exitTime" | "exitNextDay" | "isOpen"> & { username?: string; displayName?: string; created?: string };
 
 export type ProfileSummary = {
   username: string;
@@ -97,6 +123,7 @@ export type PublicProfile = {
   uniqueLines: number;
   currentStreak: number;
   repeatRatePercent: number;
+  sizes?: Point[];
   singleBuses: number;
   doubleBuses: number;
   topLines: Point[];
@@ -113,4 +140,4 @@ export type PublicProfile = {
   recentLogs: PublicLog[];
 };
 
-export type PublicSettings = { username: string; displayName: string; bio: string; isPublic: boolean };
+export type PublicSettings = { publicNetworks?: string[]; username: string; displayName: string; bio: string; isPublic: boolean };

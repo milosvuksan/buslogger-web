@@ -375,7 +375,7 @@ input[type="date"] { color-scheme: dark; }
   .bottom-nav a.active { color: var(--primary-light); }
   .bottom-nav a.active > i { background: linear-gradient(90deg, var(--primary), var(--primary-light)); }
   .bottom-nav span { font-size: clamp(10px, 2.9vw, 12px); font-weight: 600; }
-  .fab { flex:none; width:42px; height:42px; display:grid; place-items:center; border:0; border-radius:12px; background:var(--primary); color:#fff; }
+  .fab { flex:none; width:48px; height:48px; display:grid; place-items:center; justify-self:center; padding:0; border:0; border-radius:50%; background:var(--primary); color:#fff; }
   .toast-host { bottom:calc(var(--bottom-nav) + 12px + env(safe-area-inset-bottom)); }
   .overview-grid, .stats-columns, .settings-grid, .community-grid, .detail-grid { grid-template-columns: minmax(0, 1fr); }
   .overview-grid > .stack:last-child > .section-label:first-child { padding-top: 18px; }
@@ -606,12 +606,6 @@ input:not([type="range"]):focus-visible, select:focus-visible, textarea:focus-vi
   .network-bar select { flex:1 0 7.4em; }
   .network-bar .pill-row { flex:1 0 auto; }
   .network-bar .pill { flex:1 1 auto; justify-content:center; }
-  .account-chip { min-height:42px; gap:5px; padding-inline:8px; }
-  .account-chip.guest { container:guest / inline-size; width:calc(39px + 3.6em); justify-content:center; }
-  @container guest (width < calc(21px + 3.5em)) {
-    .account-chip span { display:none; }
-    .account-chip .icon { width:20px; height:20px; }
-  }
   .header-actions { max-width:none; flex-shrink:1; gap:8px; }
   .site-header .brand { flex:none; font-size:min(22px,8vw); }
   .screen-header-row { align-items:flex-start; }
@@ -716,7 +710,7 @@ body { -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums; }
 .header-actions a:not(.account-chip), .shell-tool { display:grid; place-items:center; color:var(--text-muted); width:44px; height:44px; border-radius:10px; }
 .header-actions a:not(.account-chip) span, .compact-community { display:none; }
 .header-actions a.active, .header-actions a:hover, .shell-tool:hover { color:var(--primary-light); background:var(--sky); }
-.site-header .account-chip { min-inline-size:0; width:38px; height:38px; justify-content:center; padding:0; position:relative; background:var(--sky); color:var(--primary-light); border:0; border-radius:50%; font-weight:600; margin-left:5px; }
+.site-header .account-chip { flex:none; min-inline-size:0; width:38px; height:38px; justify-content:center; padding:0; position:relative; background:var(--sky); color:var(--primary-light); border:0; border-radius:50%; font-weight:600; margin-left:5px; }
 .site-header .account-chip .dot { position:absolute; bottom:1px; right:1px; }
 .site-header .account-chip .badge { position:absolute; }
 .top-nav a { display:flex; gap:8px; align-items:center; min-height:44px; border-radius:10px; }
@@ -849,12 +843,11 @@ body { -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums; }
   .site-header .brand { font-size:20px; }
   .compact-community { display:block; }
   .header-actions a:not(.account-chip), .shell-tool { width:42px; }
-  .site-header .account-chip { width:34px; height:34px; }
+  .site-header .account-chip { width:42px; height:42px; }
   .site-header .header-log, .dashboard .header-log { display:none; }
   .app .bottom-nav { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:center; background:var(--surface); }
   .app .bottom-nav a { justify-content:center; min-width:0; overflow-wrap:anywhere; text-align:center; }
   .app .bottom-nav a span { font-size:clamp(10px,2.9vw,12px); }
-  .app .bottom-nav button.fab { display:grid; justify-self:center; border-radius:16px; height:48px; width:48px; }
   .screen-header { margin-bottom:18px; }
   .screen-header h1 { font-size:27px; letter-spacing:-.9px; }
   .dashboard .screen-header-row { align-items:center; gap:8px; }
@@ -912,5 +905,5 @@ body { -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums; }
 }
 @media(max-height:420px) {
   :root { --header:48px; }
-  .app .bottom-nav .fab { height:42px; width:42px; border-radius:13px; }
+  .app .bottom-nav .fab { height:42px; width:42px; }
 }

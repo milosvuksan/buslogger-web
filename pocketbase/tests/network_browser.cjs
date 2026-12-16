@@ -43,12 +43,23 @@ const assert=require('node:assert/strict')
   try{
     const host = 'http://127.0.0.1:3218'
     const checkLayout = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    const checkRoundControls = async () => {
+      for (const selector of ['.site-header .account-chip', '.bottom-nav button.fab']) {
+        const control = page.locator(selector)
+        await control.waitFor({state:'visible'})
+        const {width,height} = await control.boundingBox()
+        assert.equal(width,height,selector + ' must stay square')
+        assert.ok(width >= 42,selector + ' must retain its tap area')
+        assert.equal(await control.evaluate(el => getComputedStyle(el).borderRadius),'50%',selector)
+      }
+    }
     const compact = async (view) => {
       const original = page.viewportSize()
       await page.setViewportSize({width:320,height:512})
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
       await checkLayout()
       if (view==='overview') {
+        await checkRoundControls()
         const action = await page.locator('button.fab').boundingBox()
         const dock = await page.locator('.bottom-nav').boundingBox()
         assert.ok(action && dock && action.y >= dock.y && action.y + action.height <= dock.y + dock.height + 1,
@@ -343,6 +354,14 @@ const assert=require('node:assert/strict')
     await page.getByLabel('Password',{exact:true}).fill(process.env.TEST_PASSWORD)
     await button('Sign in').click()
     await page.getByLabel('Username',{exact:true}).fill('transittest')
+    const savedViewport = page.viewportSize()
+    for (const [width,height] of [[320,568],[390,844],[667,375]]) {
+      await page.setViewportSize({width,height})
+      await checkRoundControls()
+      await checkLayout()
+      await capture('account-'+width)
+    }
+    await page.setViewportSize(savedViewport)
     await page.locator('.log-details input[value=minimum]:checked').waitFor({state:'attached'})
     await page.getByLabel('Public statistics').check()
     await page.getByLabel('Share Belgrade').check()

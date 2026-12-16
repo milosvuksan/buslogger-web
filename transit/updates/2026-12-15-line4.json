@@ -1,0 +1,63 @@
+{
+  "auditId": "2026-12-15-line4",
+  "previousCatalogVersion": "novi-sad-bc55ceae8b04411fc49da3c8",
+  "catalogVersion": "novi-sad-21f70522cb2788f547c53faa",
+  "catalogSha256": "43072f005c94e628afd5e04ad8fd7aeeee2fa82327bf7d0d4ceff504298f7676",
+  "reviewedCodeCount": 35,
+  "line4": {
+    "sharedCodes": {
+      "0210-1А": [
+        "16639",
+        "16640"
+      ]
+    },
+    "matchingCodeCount": 35,
+    "codeDifferences": [],
+    "variants": {
+      "4A": {
+        "routeTitle": "LIMAN 4 - CENTAR - ŽELEZNIČKA STANICA",
+        "matchedOrder": "reverse",
+        "candidates": [
+          {
+            "sequence": 0,
+            "sourceStopId": "jgsp:stop:0742fdd3d4b5:761",
+            "externalId": "16639",
+            "code": "0210-1А",
+            "providerStopId": null,
+            "distanceM": 1.3
+          },
+          {
+            "sequence": 9,
+            "sourceStopId": "jgsp:stop:0742fdd3d4b5:105",
+            "externalId": "6707",
+            "code": "0536B",
+            "providerStopId": "nsmart:station:6707",
+            "distanceM": 6.2
+          }
+        ],
+        "externalDirection": 0,
+        "headsign": "Železnička stanica-Rumenački put",
+        "linkedOccurrences": 17
+      },
+      "4B": {
+        "routeTitle": "ŽELEZNIČKA STANICA - CENTAR - LIMAN 4",
+        "matchedOrder": "forward",
+        "candidates": [
+          {
+            "sequence": 0,
+            "sourceStopId": "jgsp:stop:0742fdd3d4b5:761",
+            "externalId": "16640",
+            "code": "0210-1А",
+            "providerStopId": null,
+            "distanceM": 1.3
+          }
+        ],
+        "externalDirection": 1,
+        "headsign": "Narodnog fronta-Okretnica",
+        "linkedOccurrences": 18
+      }
+    },
+    "stationsSha256": "d54ad7f8262765f6fa2838ee8c96c2d824a0032bf1b38d881a75f1215caafaad",
+    "pathsSha256": "94755c5757a10adcf6480f60f805344f27ad9d7c0caf27ee95c68567945b01dc"
+  }
+}

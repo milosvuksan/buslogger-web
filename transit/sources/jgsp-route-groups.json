@@ -1,0 +1,2047 @@
+{
+  "1*": {
+    "display": "1 KLISA-CENTAR-LIMAN I",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "232",
+        "title": "KLISA (BULEVAR EVROPE) - CENTAR - LIMAN 1",
+        "text": "1A",
+        "color": "#FA0201"
+      },
+      {
+        "id": "233",
+        "title": "LIMAN 1 - CENTAR - KLISA (BULEVAR EVROPE)",
+        "text": "1B",
+        "color": "#FA0201"
+      },
+      {
+        "id": "1",
+        "title": "KLISA (GORNJE LIVADE) - CENTAR - LIMAN 1",
+        "text": "1GLA",
+        "color": "#FA0201"
+      },
+      {
+        "id": "2",
+        "title": "LIMAN 1 - CENTAR - KLISA",
+        "text": "1GLB",
+        "color": "#FA0201"
+      },
+      {
+        "id": "271",
+        "title": "KLISA (JEGRIČKA) - CENTAR - LIMAN I",
+        "text": "1JA",
+        "color": "#FA0201"
+      },
+      {
+        "id": "274",
+        "title": "LIMAN I - CENTAR - KLISA (JEGRIČKA)",
+        "text": "1JB",
+        "color": "#FA0201"
+      }
+    ]
+  },
+  "2.": {
+    "display": "2 CENTAR - NOVO NASELJE",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "3",
+        "title": "CENTAR - NOVO NASELJE",
+        "text": "2A",
+        "color": "#3E5ED5"
+      },
+      {
+        "id": "4",
+        "title": "NOVO NASELJE - CENTAR",
+        "text": "2B",
+        "color": "#3E5ED5"
+      }
+    ]
+  },
+  "3.": {
+    "display": "3 PETROVARADIN-CENTAR-DETELINARA",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "5",
+        "title": "PETROVARADIN - CENTAR - DETELINARA",
+        "text": "3A",
+        "color": "#98BA0F"
+      },
+      {
+        "id": "6",
+        "title": "DETELINARA - CENTAR - PETROVARADIN",
+        "text": "3B",
+        "color": "#98BA0F"
+      }
+    ]
+  },
+  "3A.": {
+    "display": "3A ZEL.STANICA - POBEDA",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R"
+    ],
+    "lines": [
+      {
+        "id": "241",
+        "title": "ŽELEZNIČKA STANICA - POBEDA",
+        "text": "3AA",
+        "color": "#BFD46C"
+      },
+      {
+        "id": "242",
+        "title": "POBEDA - ŽELEZNIČKA STANICA",
+        "text": "3AB",
+        "color": "#BFD46C"
+      }
+    ]
+  },
+  "3B.": {
+    "display": "3B PETROVARADIN (O.S.&quot;J.DUCIC&quot;) - PUCKAROS",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R"
+    ],
+    "lines": [
+      {
+        "id": "261",
+        "title": "PETROVARADIN (OSNOVNA ŠKOLA JOVAN DUČIĆ) - PUCKAROŠ",
+        "text": "3BA",
+        "color": "#21E617"
+      },
+      {
+        "id": "262",
+        "title": "PUCKAROŠ - PETROVARADIN (OSNOVNA ŠKOLA JOVAN DUČIĆ)",
+        "text": "3BB",
+        "color": "#21E617"
+      }
+    ]
+  },
+  "4*": {
+    "display": "4 LIMAN IV - CENTAR - Z.STANICA",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "7",
+        "title": "LIMAN 4 - CENTAR - ŽELEZNIČKA STANICA",
+        "text": "4A",
+        "color": "#8559AB"
+      },
+      {
+        "id": "8",
+        "title": "ŽELEZNIČKA STANICA - CENTAR - LIMAN 4",
+        "text": "4B",
+        "color": "#8559AB"
+      }
+    ]
+  },
+  "5": {
+    "display": "5 TEMERINSKI PUT-CENTAR-AVIJATIČAR.NASELJE",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "9",
+        "title": "TEMERINSKI PUT - CENTAR - AVIJATIČARSKO NASELJE",
+        "text": "5A",
+        "color": "#DA80D3"
+      },
+      {
+        "id": "10",
+        "title": "AVIJATIČARSKO NASELJE - CENTAR - TEMERINSKI PUT",
+        "text": "5B",
+        "color": "#DA80D3"
+      }
+    ]
+  },
+  "6": {
+    "display": "6 PODBARA-CENTAR-ADICE",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "11",
+        "title": "PODBARA - CENTAR - ADICE",
+        "text": "6A",
+        "color": "#984F25"
+      },
+      {
+        "id": "12",
+        "title": "ADICE - CENTAR - PODBARA",
+        "text": "6B",
+        "color": "#984F25"
+      },
+      {
+        "id": "276",
+        "title": "PODBARA (DANUBIUS) - CENTAR - ADICE",
+        "text": "6DA",
+        "color": "#984F25"
+      },
+      {
+        "id": "277",
+        "title": "ADICE - CENTAR - PODBARA (DANUBIUS)",
+        "text": "6DB",
+        "color": "#984F25"
+      },
+      {
+        "id": "275",
+        "title": "ADICE - DO NOVITETA (ĐAČKI)",
+        "text": "6ĐB",
+        "color": "#984F25"
+      }
+    ]
+  },
+  "6A": {
+    "display": "6A ADICE - VETERNIK (O.S.MARIJA TRANDAFIL)",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R"
+    ],
+    "lines": [
+      {
+        "id": "234",
+        "title": "ADICE - VETERNIK (OSNOVNA ŠKOLA MARIJA TRANDAFIL)",
+        "text": "6AA",
+        "color": "#984F25"
+      },
+      {
+        "id": "235",
+        "title": "VETERNIK (OSNOVNA ŠKOLA MARIJA TRANDAFIL) - ADICE",
+        "text": "6AB",
+        "color": "#984F25"
+      }
+    ]
+  },
+  "7A.": {
+    "display": "7A N.NASELJE-Z.STAN-F.PIJA-LIMAN4-N.NASELJE",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "13",
+        "title": "NOVO NASELJE - ŽELEZNIČKA STANICA - FUTOŠKA PIJACA - LIMAN 4 - NOVO NASELJE",
+        "text": "7A",
+        "color": "#57A7B3"
+      },
+      {
+        "id": "14",
+        "title": "NOVO NASELJE - LIMAN 4 - FUTOŠKA PIJACA - ŽELEZNIČKA STANICA - NOVO NASELJE",
+        "text": "7B",
+        "color": "#57A7B3"
+      }
+    ]
+  },
+  "7B.": {
+    "display": "7B N.NASELJE-LIMAN4-F.PIJA-Z.STAN-N.NASELJE",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "13",
+        "title": "NOVO NASELJE - ŽELEZNIČKA STANICA - FUTOŠKA PIJACA - LIMAN 4 - NOVO NASELJE",
+        "text": "7A",
+        "color": "#57A7B3"
+      },
+      {
+        "id": "14",
+        "title": "NOVO NASELJE - LIMAN 4 - FUTOŠKA PIJACA - ŽELEZNIČKA STANICA - NOVO NASELJE",
+        "text": "7B",
+        "color": "#57A7B3"
+      }
+    ]
+  },
+  "8": {
+    "display": "8 NOVO NASELJE-CENTAR-LIMAN I",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "15",
+        "title": "NOVO NASELJE - CENTAR - LIMAN 1",
+        "text": "8A",
+        "color": "#867164"
+      },
+      {
+        "id": "16",
+        "title": "LIMAN 1 - CENTAR - NOVO NASELJE",
+        "text": "8B",
+        "color": "#867164"
+      }
+    ]
+  },
+  "9.": {
+    "display": "9 NOVO NASELJE - LIMAN - PETROVARADIN",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "17",
+        "title": "NOVO NASELJE - LIMAN - PETROVARADIN",
+        "text": "9A",
+        "color": "#FB8300"
+      },
+      {
+        "id": "18",
+        "title": "PETROVARADIN - LIMAN - NOVO NASELJE",
+        "text": "9B",
+        "color": "#FB8300"
+      },
+      {
+        "id": "259",
+        "title": "NOVO NASELJE - LIMAN - PETROVARADIN (ALIBEGOVAC)",
+        "text": "9AA",
+        "color": "#FFA408"
+      },
+      {
+        "id": "260",
+        "title": "PETROVARADIN (ALIBEGOVAC) - LIMAN - NOVO NASELJE",
+        "text": "9AB",
+        "color": "#FFA408"
+      }
+    ]
+  },
+  "10": {
+    "display": "10 CENTAR-INDUST.ZONA JUG",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N"
+    ],
+    "lines": [
+      {
+        "id": "296",
+        "title": "CENTAR - INDUSTRIJSKA ZONA JUG (ALBUS)",
+        "text": "10ALA",
+        "color": "#A0C544"
+      },
+      {
+        "id": "297",
+        "title": "INDUSTRIJSKA ZONA JUG (ALBUS) - CENTAR",
+        "text": "10ALB",
+        "color": "#A0C544"
+      },
+      {
+        "id": "20",
+        "title": "INDUSTRIJSKA ZONA JUG (ALBUS I MAŠINOREMONT) - CENTAR",
+        "text": "10ALMB",
+        "color": "#A0C544"
+      },
+      {
+        "id": "298",
+        "title": "CENTAR - INDUSTRIJSKA ZONA JUG (APTIV)",
+        "text": "10APTA",
+        "color": "\t#A0C544"
+      },
+      {
+        "id": "299",
+        "title": "INDUSTRIJSKA ZONA JUG (APTIV) - CENTAR",
+        "text": "10APTB",
+        "color": "\t#A0C544"
+      },
+      {
+        "id": "19",
+        "title": "CENTAR - INDUSTRIJSKA ZONA JUG (MAŠINOREMONT I ALBUS)",
+        "text": "10MALA",
+        "color": "#A0C544"
+      },
+      {
+        "id": "300",
+        "title": "ŽELEZNIČKA STANICA - ZONA JUG (DO KUHINJE RADOSNOG DETINJSTVA)",
+        "text": "10ZKRA",
+        "color": "\t#A0C544"
+      }
+    ]
+  },
+  "11A.": {
+    "display": "11A Z.STANICA-BOLNICA-LIMAN-Z.STANICA",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "21",
+        "title": "ŽELEZNIČKA STANICA - BOLNICA - LIMAN - ŽELEZNIČKA STANICA",
+        "text": "11A",
+        "color": "#5E8747"
+      },
+      {
+        "id": "22",
+        "title": "ŽELEZNIČKA STANICA - LIMAN - BOLNICA - ŽELEZNIČKA STANICA",
+        "text": "11B",
+        "color": "#5E8747"
+      },
+      {
+        "id": "278",
+        "title": "ŽELEZNIČKA STANICA - MEDICINSKA ŠKOLA",
+        "text": "11ĐA",
+        "color": "#5E8747"
+      },
+      {
+        "id": "279",
+        "title": "MEDICINSKA ŠKOLA - ŽELEZNIČKA STANICA",
+        "text": "11ĐB",
+        "color": "#5E8747"
+      }
+    ]
+  },
+  "11B.": {
+    "display": "11B Z.STANICA-LIMAN-BOLNICA-Z.STANICA",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "21",
+        "title": "ŽELEZNIČKA STANICA - BOLNICA - LIMAN - ŽELEZNIČKA STANICA",
+        "text": "11A",
+        "color": "#5E8747"
+      },
+      {
+        "id": "22",
+        "title": "ŽELEZNIČKA STANICA - LIMAN - BOLNICA - ŽELEZNIČKA STANICA",
+        "text": "11B",
+        "color": "#5E8747"
+      },
+      {
+        "id": "278",
+        "title": "ŽELEZNIČKA STANICA - MEDICINSKA ŠKOLA",
+        "text": "11ĐA",
+        "color": "#5E8747"
+      },
+      {
+        "id": "279",
+        "title": "MEDICINSKA ŠKOLA - ŽELEZNIČKA STANICA",
+        "text": "11ĐB",
+        "color": "#5E8747"
+      }
+    ]
+  },
+  "12.": {
+    "display": "12 CENTAR-TELEP",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "23",
+        "title": "CENTAR - TELEP",
+        "text": "12A",
+        "color": "#46A7CB"
+      },
+      {
+        "id": "24",
+        "title": "TELEP - CENTAR",
+        "text": "12B",
+        "color": "#46A7CB"
+      }
+    ]
+  },
+  "13": {
+    "display": "13 DETELINARA - LIMAN - UNIVERZITET",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "239",
+        "title": "DETELINARA - LIMAN - UNIVERZITET",
+        "text": "13A",
+        "color": "#00A859"
+      },
+      {
+        "id": "240",
+        "title": "UNIVERZITET - LIMAN - DETELINARA",
+        "text": "13B",
+        "color": "#00A859"
+      },
+      {
+        "id": "301",
+        "title": "BULEVAR EVROPE - LIMAN - UNIVERZITET",
+        "text": "13UĐA",
+        "color": "#00A859"
+      }
+    ]
+  },
+  "14": {
+    "display": "14 CENTAR - SAJLOVO - VETERNIK",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "25",
+        "title": "CENTAR - SAJLOVO - VETERNIK",
+        "text": "14A",
+        "color": "#CEA4BF"
+      },
+      {
+        "id": "26",
+        "title": "VETERNIK - SAJLOVO - CENTAR",
+        "text": "14B",
+        "color": "#CEA4BF"
+      },
+      {
+        "id": "346",
+        "title": "CENTAR - SAJLOVO - VETERNIK (DO SAJLOVA)",
+        "text": "14SA",
+        "color": "#CEA4BF"
+      },
+      {
+        "id": "347",
+        "title": "VETERNIK - SAJLOVO - CENTAR (OD SAJLOVA)",
+        "text": "14SB",
+        "color": "#CEA4BF"
+      },
+      {
+        "id": "280",
+        "title": "DETELINARA - SAJLOVO (ĐAČKI)",
+        "text": "14ĐA",
+        "color": "#CEA4BF"
+      },
+      {
+        "id": "281",
+        "title": "SAJLOVO - DETELINARA (ĐAČKI)",
+        "text": "14ĐB",
+        "color": "#CEA4BF"
+      }
+    ]
+  },
+  "15": {
+    "display": "15 CENTAR-INDUSTR.ZONA SEVER",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "304",
+        "title": "ŽELEZNIČKA STANICA - INDUSTRIJSKA ZONA SEVER (APTIV)",
+        "text": "15APTA",
+        "color": "#B48F6C"
+      },
+      {
+        "id": "305",
+        "title": "INDUSTRIJSKA ZONA SEVER (APTIV) - ŽELEZNIČKA STANICA",
+        "text": "15APTB",
+        "color": "#B48F6C"
+      },
+      {
+        "id": "28",
+        "title": "INDUSTRIJSKA ZONA SEVER (KOTEKSPRODUKT I NEOPLANTA) - CENTAR",
+        "text": "15KNB",
+        "color": "#B48F6C"
+      },
+      {
+        "id": "27",
+        "title": "CENTAR - INDUSTRIJSKA ZONA SEVER (NEOPLANTA I KOTEKSPRODUKT)",
+        "text": "15NKA",
+        "color": "#B48F6C"
+      },
+      {
+        "id": "302",
+        "title": "CENTAR - INDUSTRIJSKA ZONA SEVER (NEOPLANTA)",
+        "text": "15NPA",
+        "color": "#B48F6C"
+      },
+      {
+        "id": "303",
+        "title": "INDUSTRIJSKA ZONA SEVER (NEOPLANTA) - CENTAR",
+        "text": "15NPB",
+        "color": "#B48F6C"
+      }
+    ]
+  },
+  "16.": {
+    "display": "16 ZELE.STANICA-PRISTANISNA ZONA",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R"
+    ],
+    "lines": [
+      {
+        "id": "29",
+        "title": "ŽELEZNIČKA STANICA - PRISTANIŠNA ZONA",
+        "text": "16A",
+        "color": "#D6317D"
+      },
+      {
+        "id": "30",
+        "title": "PRISTANIŠNA ZONA - ŽELEZNIČKA STANICA",
+        "text": "16B",
+        "color": "#D6317D"
+      }
+    ]
+  },
+  "17*": {
+    "display": "17 BIG TC - CENTAR",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "315",
+        "title": "BIG - SUPER VERO - CENTAR",
+        "text": "17A",
+        "color": "#B92727"
+      },
+      {
+        "id": "31",
+        "title": "CENTAR - ŽELEZNIČKA STANICA - SUPER VERO - BIG",
+        "text": "17B",
+        "color": "#B92727"
+      }
+    ]
+  },
+  "18A": {
+    "display": "18A N.NASELJE-DETELINARA-CENTAR-LIMAN-N.NASELJE",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "243",
+        "title": "NOVO NASELJE – DETELINARA – CENTAR – LIMAN 4 – NOVO NASELJE",
+        "text": "18A",
+        "color": "#006400"
+      },
+      {
+        "id": "244",
+        "title": "NOVO NASELJE – LIMAN 4 – CENTAR - DETELINARA – NOVO NASELJE",
+        "text": "18B",
+        "color": "#006400"
+      }
+    ]
+  },
+  "18B": {
+    "display": "18B N.NASELJE-LIMAN-CENTAR-DETELINARA-N.NASELJE",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "243",
+        "title": "NOVO NASELJE – DETELINARA – CENTAR – LIMAN 4 – NOVO NASELJE",
+        "text": "18A",
+        "color": "#006400"
+      },
+      {
+        "id": "244",
+        "title": "NOVO NASELJE – LIMAN 4 – CENTAR - DETELINARA – NOVO NASELJE",
+        "text": "18B",
+        "color": "#006400"
+      }
+    ]
+  },
+  "19.": {
+    "display": "19 Z.STANICA - RTV - MISELUK(BOLNICA)",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "267",
+        "title": "ŽELEZNIČKA STANICA - RTV - MIŠELUK (BOLNICA)",
+        "text": "19A",
+        "color": "#B04343"
+      },
+      {
+        "id": "268",
+        "title": "MIŠELUK (BOLNICA) - RTV - ŽELEZNIČKA STANICA",
+        "text": "19B",
+        "color": "#B04343"
+      }
+    ]
+  },
+  "21.": {
+    "display": "21 ŠANGAJ",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "33",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - ŠANGAJ",
+        "text": "21A",
+        "color": "#E45E9D"
+      },
+      {
+        "id": "34",
+        "title": "ŠANGAJ - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "21B",
+        "color": "#E45E9D"
+      },
+      {
+        "id": "283",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - ŠANGAJ (PARKING NIS)",
+        "text": "21NISA",
+        "color": "#E45E9D"
+      },
+      {
+        "id": "282",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - ŠANGAJ (TE-TO)",
+        "text": "21TETA",
+        "color": "#E45E9D"
+      },
+      {
+        "id": "288",
+        "title": "ŠANGAJ (TE-TO) - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "21TETB",
+        "color": "#E45E9D"
+      }
+    ]
+  },
+  "22.": {
+    "display": "22 KAĆ",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N"
+    ],
+    "lines": [
+      {
+        "id": "35",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - KAĆ",
+        "text": "22A",
+        "color": "#C5287D"
+      },
+      {
+        "id": "36",
+        "title": "KAĆ - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "22B",
+        "color": "#C5287D"
+      },
+      {
+        "id": "308",
+        "title": "KAĆ - NOVI SAD (ŽELEZNIČKA STANICA) (DO CENTRA NOVOG SADA)",
+        "text": "22CB",
+        "color": "#C5287D"
+      },
+      {
+        "id": "306",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - KAĆ (KROZ CENTAR KAĆA)",
+        "text": "22KCA",
+        "color": "#C5287D"
+      },
+      {
+        "id": "307",
+        "title": "KAĆ (KROZ CENTAR KAĆA) - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "22KCB",
+        "color": "#C5287D"
+      }
+    ]
+  },
+  "23.": {
+    "display": "23 BUDISAVA",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "37",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - BUDISAVA",
+        "text": "23A",
+        "color": "#984A7C"
+      },
+      {
+        "id": "38",
+        "title": "BUDISAVA - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "23B",
+        "color": "#984A7C"
+      },
+      {
+        "id": "309",
+        "title": "BUDISAVA - NOVI SAD (DO CENTRA)",
+        "text": "23CB",
+        "color": "#984A7C"
+      },
+      {
+        "id": "310",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - BUDISAVA (NOVOM TRASOM KROZ KAĆ) ",
+        "text": "23NTA",
+        "color": "#984A7C"
+      },
+      {
+        "id": "311",
+        "title": "BUDISAVA (NOVOM TRASOM KROZ KAĆ) - NOVI SAD (ŽELEZNIČKA STANICA) ",
+        "text": "23NTB",
+        "color": "#984A7C"
+      }
+    ]
+  },
+  "24.": {
+    "display": "24 KOVILJ",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "39",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - KOVILJ",
+        "text": "24A",
+        "color": "#E17534"
+      },
+      {
+        "id": "40",
+        "title": "KOVILJ - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "24B",
+        "color": "#E17534"
+      },
+      {
+        "id": "312",
+        "title": "ZONA JUG (ALBUS) - ZONA SEVER (KOTEKSPRODUKT I NEOPLANTA) - KOVILJ",
+        "text": "24AKNA",
+        "color": "#E17534"
+      },
+      {
+        "id": "314",
+        "title": "KOVILJ - NOVI SAD (DO CENTRA)",
+        "text": "24CB",
+        "color": "#E17534"
+      },
+      {
+        "id": "318",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - KOVILJ (KROZ ŠANGAJ)",
+        "text": "24KSA",
+        "color": "#E17534"
+      },
+      {
+        "id": "313",
+        "title": "KOVILJ - ZONA SEVER (NEOPLANTA I KOTEKSPRODUKT) - ZONA JUG (ALBUS)",
+        "text": "24NKAB",
+        "color": "#E17534"
+      }
+    ]
+  },
+  "30.": {
+    "display": "30 PEJIĆEVI SALAŠI",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "42",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - PEJIĆEVI SALAŠI",
+        "text": "30A",
+        "color": "#7A6A63"
+      },
+      {
+        "id": "43",
+        "title": "PEJIĆEVI SALAŠI - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "30B",
+        "color": "#7A6A63"
+      }
+    ]
+  },
+  "31": {
+    "display": "31 BAČKI JARAK",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R"
+    ],
+    "lines": [
+      {
+        "id": "319",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - BAČKI JARAK (KOLONIJA TEMERIN)",
+        "text": "31KA",
+        "color": "#825F70"
+      },
+      {
+        "id": "320",
+        "title": "BAČKI JARAK (KOLONIJA) - NOVI SAD (AUTOBUSKA STANICA)",
+        "text": "31KB",
+        "color": "#825F70"
+      },
+      {
+        "id": "44",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - BAČKI JARAK",
+        "text": "31A",
+        "color": "#825F70"
+      },
+      {
+        "id": "45",
+        "title": "BAČKI JARAK - NOVI SAD (AUTOBUSKA STANICA)",
+        "text": "31B",
+        "color": "#825F70"
+      }
+    ]
+  },
+  "32": {
+    "display": "32 TEMERIN",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "46",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - TEMERIN",
+        "text": "32A",
+        "color": "#905343"
+      },
+      {
+        "id": "47",
+        "title": "TEMERIN - NOVI SAD (AUTOBUSKA STANICA)",
+        "text": "32B",
+        "color": "#905343"
+      },
+      {
+        "id": "321",
+        "title": "ZONA JUG (ALBUS) - ZONA SEVER (KOTEKS/NEOPLANTA) - TEMERIN",
+        "text": "32AKNA",
+        "color": "#905343"
+      },
+      {
+        "id": "323",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - TEMERIN (PORED MLEKARE)",
+        "text": "32MLA",
+        "color": "#905343"
+      },
+      {
+        "id": "322",
+        "title": "TEMERIN - ZONA SEVER (KOTEKS/NEOPLANTA)",
+        "text": "32NKB",
+        "color": "#905343"
+      }
+    ]
+  },
+  "33": {
+    "display": "33 GOSPOĐINCI",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "48",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - GOSPOĐINCI",
+        "text": "33A",
+        "color": "#BF6A3E"
+      },
+      {
+        "id": "49",
+        "title": "GOSPOĐINCI - NOVI SAD (AUTOBUSKA STANICA)",
+        "text": "33B",
+        "color": "#BF6A3E"
+      },
+      {
+        "id": "326",
+        "title": "GOSPOĐINCI - NOVI SAD (AUTOBUSKA STANICA) (DO TEMERINA)",
+        "text": "33DTB",
+        "color": "#BF6A3E"
+      },
+      {
+        "id": "324",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - GOSPOĐINCI (KROZ TELEP U TEMERINU)",
+        "text": "33TA",
+        "color": "#BF6A3E"
+      },
+      {
+        "id": "325",
+        "title": "GOSPOĐINCI - NOVI SAD (AUTOBUSKA STANICA) (KROZ TELEP U TEMERINU)",
+        "text": "33TB",
+        "color": "#BF6A3E"
+      }
+    ]
+  },
+  "35.": {
+    "display": "35 ČENEJ",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "50",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA)  - ČENEJ",
+        "text": "35A",
+        "color": "#BA6A69"
+      },
+      {
+        "id": "51",
+        "title": "ČENEJ - NOVI SAD (ŽELEZNIČKA STANICA) ",
+        "text": "35B",
+        "color": "#BA6A69"
+      },
+      {
+        "id": "236",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - ČENEJ - LIS",
+        "text": "35ČLA",
+        "color": "#BA6A69"
+      },
+      {
+        "id": "238",
+        "title": "ČENEJ - LIS - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "35ČLB",
+        "color": "#BA6A69"
+      }
+    ]
+  },
+  "41": {
+    "display": "41 RUMENKA",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "52",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - RUMENKA",
+        "text": "41A",
+        "color": "#41796E"
+      },
+      {
+        "id": "53",
+        "title": "RUMENKA - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "41B",
+        "color": "#41796E"
+      }
+    ]
+  },
+  "42": {
+    "display": "42 KISAČ",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "54",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - KISAČ",
+        "text": "42A",
+        "color": "#4F9284"
+      },
+      {
+        "id": "55",
+        "title": "KISAČ - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "42B",
+        "color": "#4F9284"
+      },
+      {
+        "id": "328",
+        "title": "ZONA SEVER (KOTEKS/NEOPLANTA) - ZONA JUG - KISAČ",
+        "text": "42KNA",
+        "color": "#4F9284"
+      },
+      {
+        "id": "327",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - KISAČ (KROZ RUMENKU)",
+        "text": "42KRA",
+        "color": "#4F9284"
+      },
+      {
+        "id": "329",
+        "title": "KISAČ - ZONA JUG - ZONA SEVER (NEOPLANTA/KOTEKS)",
+        "text": "42NKB",
+        "color": "#4F9284"
+      }
+    ]
+  },
+  "43": {
+    "display": "43 STEPANOVIĆEVO",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "56",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - STEPANOVIĆEVO",
+        "text": "43A",
+        "color": "#1AA2C1"
+      },
+      {
+        "id": "57",
+        "title": "STEPANOVIĆEVO - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "43B",
+        "color": "#1AA2C1"
+      },
+      {
+        "id": "332",
+        "title": "STEPANOVIĆEVO - NOVI SAD (ŽELEZNIČKA STANICA) (KROZ RUMENKU)",
+        "text": "43KRB",
+        "color": "#1AA2C1"
+      },
+      {
+        "id": "331",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - STEPANOVIĆEVO (KROZ RUMENKU I TANKOSIĆEVO)",
+        "text": "43RTKA",
+        "color": "#1AA2C1"
+      },
+      {
+        "id": "330",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - STEPANOVIĆEVO (KROZ TANKOSIĆEVO)",
+        "text": "43TKA",
+        "color": "#1AA2C1"
+      },
+      {
+        "id": "333",
+        "title": "STEPANOVIĆEVO - NOVI SAD (ŽELEZNIČKA STANICA) (KROZ TANKOSIĆEVO)",
+        "text": "43TKB",
+        "color": "#1AA2C1"
+      }
+    ]
+  },
+  "52": {
+    "display": "52 VETERNIK",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "58",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - VETERNIK",
+        "text": "52A",
+        "color": "#0087C1"
+      },
+      {
+        "id": "59",
+        "title": "VETERNIK - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "52B",
+        "color": "#0087C1"
+      }
+    ]
+  },
+  "53": {
+    "display": "53 FUTOG STARI",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "60",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - FUTOG STARI",
+        "text": "53A",
+        "color": "#56956D"
+      },
+      {
+        "id": "61",
+        "title": "FUTOG STARI - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "53B",
+        "color": "#56956D"
+      },
+      {
+        "id": "334",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - FUTOG STARI (CENTRALNO GROBLJE)",
+        "text": "53CGA",
+        "color": "#56956D"
+      },
+      {
+        "id": "335",
+        "title": "FUTOG STARI - NOVI SAD (ŽELEZNIČKA STANICA) (CENTRALNO GROBLJE)",
+        "text": "53CGB",
+        "color": "#56956D"
+      }
+    ]
+  },
+  "54": {
+    "display": "54 FUTOG GRMEČKA",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N"
+    ],
+    "lines": [
+      {
+        "id": "62",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - FUTOG (GRMEČKA)",
+        "text": "54A",
+        "color": "#509DA7"
+      },
+      {
+        "id": "63",
+        "title": "FUTOG (GRMEČKA) - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "54B",
+        "color": "#509DA7"
+      },
+      {
+        "id": "340",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - FUTOG (GRMEČKA) (AROMA - NE SAOBRAĆA GRMEČKOM)",
+        "text": "54AA",
+        "color": "#509DA7"
+      },
+      {
+        "id": "341",
+        "title": "FUTOG (GRMEČKA) - NOVI SAD (ŽELEZNIČKA STANICA) (AROMA - NE SAOBRAĆA GRMEČKOM)",
+        "text": "54AB",
+        "color": "#509DA7"
+      },
+      {
+        "id": "339",
+        "title": "FUTOG (GRMEČKA) - NOVI SAD (ŽELEZNIČKA STANICA) (OD AROME ŽELEZNIČKOM I GRMEČKOM DO NOVOG SADA)",
+        "text": "54AŽGB",
+        "color": "#509DA7"
+      },
+      {
+        "id": "342",
+        "title": "FUTOG (GRMEČKA) - NOVI SAD (ŽELEZNIČKA STANICA) (OD KANALA NOVIM FUTOGOM)",
+        "text": "54KFB",
+        "color": "#509DA7"
+      },
+      {
+        "id": "338",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - FUTOG (GRMEČKA) (I ŽELEZNIČKOM DO AROME)",
+        "text": "54ŽAA",
+        "color": "#509DA7"
+      }
+    ]
+  },
+  "55": {
+    "display": "55 FUTOG BRAĆE BOŠNJAK",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "65",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - FUTOG (BRAĆE BOŠNJAK)",
+        "text": "55A",
+        "color": "#569ABB"
+      },
+      {
+        "id": "66",
+        "title": "FUTOG (BRAĆE BOŠNJAK) - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "55B",
+        "color": "#569ABB"
+      },
+      {
+        "id": "336",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - FUTOG (BRAĆE BOŠNJAK) (CENTRALNO GROBLJE)",
+        "text": "55CGA",
+        "color": "#569ABB"
+      },
+      {
+        "id": "337",
+        "title": "FUTOG (BRAĆE BOŠNJAK) - NOVI SAD (ŽELEZNIČKA STANICA) (CENTRALNO GROBLJE)",
+        "text": "55CGB",
+        "color": "#569ABB"
+      },
+      {
+        "id": "343",
+        "title": "ZONA SEVER (VISKOFAN/NEOPLANTA) - ZONA JUG - FUTOG (BRAĆE BOŠNJAK)",
+        "text": "55KNA",
+        "color": "#569ABB"
+      },
+      {
+        "id": "344",
+        "title": "FUTOG (BRAĆE BOŠNJAK) - ZONA JUG - ZONA SEVER ( VISKOFAN/NEOPLANTA)",
+        "text": "55NKB",
+        "color": "#569ABB"
+      }
+    ]
+  },
+  "56": {
+    "display": "56 BEGEČ",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "67",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - BEGEČ",
+        "text": "56A",
+        "color": "#6B86BD"
+      },
+      {
+        "id": "68",
+        "title": "BEGEČ - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "56B",
+        "color": "#6B86BD"
+      }
+    ]
+  },
+  "60.": {
+    "display": "60 S.KARLOVCI-BELILO II",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R"
+    ],
+    "lines": [
+      {
+        "id": "71",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - SREMSKI KARLOVCI (BELILO 2)",
+        "text": "60A",
+        "color": "#7076B4"
+      },
+      {
+        "id": "72",
+        "title": "SREMSKI KARLOVCI (BELILO 2) - NOVI SAD (AUTOBUSKA STANICA)",
+        "text": "60B",
+        "color": "#7076B4"
+      }
+    ]
+  },
+  "61.": {
+    "display": "61 SR.KARLOVCI VINOGRADARSKA",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "74",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - SREMSKI KARLOVCI (VINOGRADSKA)",
+        "text": "61A",
+        "color": "#7266AC"
+      },
+      {
+        "id": "75",
+        "title": "SREMSKI KARLOVCI (VINOGRADSKA) - NOVI SAD (AUTOBUSKA STANICA)",
+        "text": "61B",
+        "color": "#7266AC"
+      }
+    ]
+  },
+  "62.": {
+    "display": "62 SR.KARLOVCI DUDARA",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "77",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - SREMSKI KARLOVCI (DUDARA)",
+        "text": "62A",
+        "color": "#4A597A"
+      },
+      {
+        "id": "78",
+        "title": "SREMSKI KARLOVCI (DUDARA) - NOVI SAD (AUTOBUSKA STANICA)",
+        "text": "62B",
+        "color": "#4A597A"
+      }
+    ]
+  },
+  "63": {
+    "display": "63 ČORTANOVCI",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "257",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - ČORTANOVCI",
+        "text": "63A",
+        "color": "#7B68EE"
+      },
+      {
+        "id": "258",
+        "title": "ČORTANOVCI - NOVI SAD (AUTOBUSKA STANICA)",
+        "text": "63B",
+        "color": "#7B68EE"
+      }
+    ]
+  },
+  "64.": {
+    "display": "64 BUKOVAC",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "79",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - BUKOVAC",
+        "text": "64A",
+        "color": "#1589FF"
+      },
+      {
+        "id": "80",
+        "title": "BUKOVAC - NOVI SAD (ŽELEZNIČKA STANICA) ",
+        "text": "64B",
+        "color": "#1589FF"
+      }
+    ]
+  },
+  "68": {
+    "display": "68 SR.KAMENICA-VOJINOVO",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N"
+    ],
+    "lines": [
+      {
+        "id": "81",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - SREMSKA  KAMENICA (VOJINOVO)",
+        "text": "68A",
+        "color": "#4C6867"
+      },
+      {
+        "id": "82",
+        "title": "SREMSKA KAMENICA (VOJINOVO) - NOVI SAD (ŽELEZNIČKA STANICA) ",
+        "text": "68B",
+        "color": "#4C6867"
+      },
+      {
+        "id": "284",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - SREMSKA KAMENICA (VOJINOVO - KROZ INSTITUT)",
+        "text": "68ISA",
+        "color": "#4C6867"
+      },
+      {
+        "id": "285",
+        "title": "SREMSKA KAMENICA (VOJINOVO - KROZ INSTITUT) - NOVI SAD (ŽELEZNIČKA STANICA) ",
+        "text": "68ISB",
+        "color": "#4C6867"
+      },
+      {
+        "id": "287",
+        "title": "SREMSKA KAMENICA (VOJINOVO - KROZ PARAGOVO) - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "68KPB",
+        "color": "#4C6867"
+      }
+    ]
+  },
+  "69": {
+    "display": "69 SR.KAMENICA-ČARDAK",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N"
+    ],
+    "lines": [
+      {
+        "id": "83",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - SREMSKA KAMENICA (ČARDAK)",
+        "text": "69A",
+        "color": "#427A6F"
+      },
+      {
+        "id": "84",
+        "title": "SREMSKA KAMENICA (ČARDAK) - NOVI SAD (ŽELEZNIČKA STANICA) ",
+        "text": "69B",
+        "color": "#427A6F"
+      },
+      {
+        "id": "289",
+        "title": "SREMSKA KAMENICA (ČARDAK) (ĐAČKI - PREKO MOSTA SLOBODE) - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "69ĐB",
+        "color": "#427A6F"
+      }
+    ]
+  },
+  "71": {
+    "display": "71 SR.KAMENICA-BOCKE",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "85",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - SREMSKA KAMENICA (BOCKE)",
+        "text": "71A",
+        "color": "#829287"
+      },
+      {
+        "id": "86",
+        "title": "SREMSKA KAMENICA (BOCKE) - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "71B",
+        "color": "#829287"
+      },
+      {
+        "id": "293",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - SREMSKA KAMENICA (BOCKE - KROZ ČARDAK)",
+        "text": "71ČA",
+        "color": "#829287"
+      },
+      {
+        "id": "294",
+        "title": "SREMSKA KAMENICA (BOCKE - KROZ ČARDAK) - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "71ČB",
+        "color": "#829287"
+      },
+      {
+        "id": "295",
+        "title": "SREMSKA KAMENICA (BOCKE - KROZ ČARDAK I TRANDŽAMENT) - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "71ČTB",
+        "color": "#829287"
+      },
+      {
+        "id": "291",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - SREMSKA KAMENICA (BOCKE - KROZ INSTITUT)",
+        "text": "71ISA",
+        "color": "#829287"
+      },
+      {
+        "id": "292",
+        "title": "SREMSKA KAMENICA (BOCKE - KROZ INSTITUT) - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "71ISB",
+        "color": "#829287"
+      },
+      {
+        "id": "290",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - SREMSKA KAMENICA (BOCKE - VARADINSKIM MOSTOM KROZ ČARDAK)",
+        "text": "71VMČA",
+        "color": "#829287"
+      }
+    ]
+  },
+  "72": {
+    "display": "72 PARAGOVO",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N"
+    ],
+    "lines": [
+      {
+        "id": "87",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - SREMSKA KAMENICA (PARAGOVO)",
+        "text": "72A",
+        "color": "#75624C"
+      },
+      {
+        "id": "88",
+        "title": "SREMSKA KAMENICA (PARAGOVO) - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "72B",
+        "color": "#75624C"
+      }
+    ]
+  },
+  "73": {
+    "display": "73 MOŠINA VILA",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N"
+    ],
+    "lines": [
+      {
+        "id": "89",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - SREMSKA KAMENICA (MOŠINA VILA)",
+        "text": "73A",
+        "color": "#91523F"
+      },
+      {
+        "id": "90",
+        "title": "SREMSKA KAMENICA (MOŠINA VILA) - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "73B",
+        "color": "#91523F"
+      }
+    ]
+  },
+  "74": {
+    "display": "74 POPOVICA",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "92",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - SREMSKA KAMENICA (POPOVICA)",
+        "text": "74A",
+        "color": "#B7663D"
+      },
+      {
+        "id": "93",
+        "title": "SREMSKA KAMENICA (POPOVICA) - NOVI SAD (ŽELEZNIČKA STANICA)",
+        "text": "74B",
+        "color": "#B7663D"
+      }
+    ]
+  },
+  "76": {
+    "display": "76 S.LEDINCI",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "95",
+        "title": "NOVI SAD (ŽELEZNIČKA STANICA) - LEDINCI",
+        "text": "76A",
+        "color": "#B98054"
+      },
+      {
+        "id": "96",
+        "title": "LEDINCI - NOVI SAD (ŽELEZNIČKA STANICA) ",
+        "text": "76B",
+        "color": "#B98054"
+      }
+    ]
+  },
+  "77": {
+    "display": "77 STARI RAKOVAC",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N"
+    ],
+    "lines": [
+      {
+        "id": "98",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - STARI RAKOVAC",
+        "text": "77A",
+        "color": "#945371"
+      },
+      {
+        "id": "99",
+        "title": "STARI RAKOVAC - NOVI SAD (AUTOBUSKA STANICA)",
+        "text": "77B",
+        "color": "#945371"
+      }
+    ]
+  },
+  "78.": {
+    "display": "78 BEOČIN SELO",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N"
+    ],
+    "lines": [
+      {
+        "id": "100",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - BEOČIN SELO",
+        "text": "78A",
+        "color": "#C074AF"
+      },
+      {
+        "id": "101",
+        "title": "BEOČIN SELO - NOVI SAD (AUTOBUSKA STANICA)",
+        "text": "78B",
+        "color": "#C074AF"
+      }
+    ]
+  },
+  "79.": {
+    "display": "79 ČEREVIĆ",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "102",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - ČEREVIĆ",
+        "text": "79A",
+        "color": "#5E4B5E"
+      },
+      {
+        "id": "103",
+        "title": "ČEREVIĆ - NOVI SAD (AUTOBUSKA STANICA)",
+        "text": "79B",
+        "color": "#5E4B5E"
+      }
+    ]
+  },
+  "80.": {
+    "display": "80 B.A.S.",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N"
+    ],
+    "lines": [
+      {
+        "id": "106",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - BEOČIN (AUTOBUSKA STANICA)",
+        "text": "80A",
+        "color": "#92516F"
+      },
+      {
+        "id": "107",
+        "title": "BEOČIN (AUTOBUSKA STANICA) - NOVI SAD (AUTOBUSKA STANICA)",
+        "text": "80B",
+        "color": "#92516F"
+      }
+    ]
+  },
+  "81.": {
+    "display": "81 BANOŠTOR",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R"
+    ],
+    "lines": [
+      {
+        "id": "109",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - BANOŠTOR",
+        "text": "81A",
+        "color": "#83906E"
+      },
+      {
+        "id": "110",
+        "title": "BANOŠTOR - NOVI SAD (AUTOBUSKA STANICA)",
+        "text": "81B",
+        "color": "#83906E"
+      }
+    ]
+  },
+  "84.": {
+    "display": "84 LUG",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N"
+    ],
+    "lines": [
+      {
+        "id": "111",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - LUG",
+        "text": "84A",
+        "color": "#7F7C6B"
+      },
+      {
+        "id": "112",
+        "title": "LUG - NOVI SAD (AUTOBUSKA STANICA)",
+        "text": "84B",
+        "color": "#7F7C6B"
+      }
+    ]
+  },
+  "86.": {
+    "display": "86 VRDNIK",
+    "rv": [
+      "rvp"
+    ],
+    "days": [
+      "R",
+      "S",
+      "N",
+      "P"
+    ],
+    "lines": [
+      {
+        "id": "263",
+        "title": "NOVI SAD (AUTOBUSKA STANICA) - VRDNIK",
+        "text": "86A",
+        "color": "#FBB917"
+      },
+      {
+        "id": "264",
+        "title": "VRDNIK - NOVI SAD (AUTOBUSKA STANICA)",
+        "text": "86B",
+        "color": "#FBB917"
+      }
+    ]
+  },
+  "5N.": {
+    "display": "5N Z.STANICA - NAJLON - TEM.PUT",
+    "rv": [
+      "rvg"
+    ],
+    "days": [
+      "N"
+    ],
+    "lines": [
+      {
+        "id": "69",
+        "title": "ŽELEZNIČKA STANICA - NAJLON - TEMERINSKI PUT",
+        "text": "5NA",
+        "color": "#DA80D3"
+      },
+      {
+        "id": "70",
+        "title": "TEMERINSKI PUT - NAJLON - ŽELEZNIČKA STANICA",
+        "text": "5NB",
+        "color": "#DA80D3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "860Š": {
+    "routeId": "60343",
+    "sources": [
+      "https://www.bgprevoz.rs/linije/red-voznje/smer-a/60343",
+      "https://www.bgprevoz.rs/linije/red-voznje/smer-b/60343"
+    ],
+    "stopCodes": [
+      "309 2823 9352 9545 7010 7732 7798 7835 7711 7769 7788 7734 7905 7806 7971 7986 7929 9757 8674 8105 8687 9426 8959 8940 9469 8957 8612 8614 8616 8967 8615 8613 8611 9008 8965 8724 8741 8777 8841 8861 8890 8912 9058 8774 9056 8686 8760 8758 8762",
+      "8763 8729 8761 8685 9055 8773 9057 8913 8903 8868 8855 8797 8751 8723 8966 9007 8612 8614 8616 8967 8615 8613 8611 8958 9467 8963 8684 9427 8688 9364 8675 9758 7930 7995 7972 7807 7906 7735 7789 7770 7712 7836 7799 7733 7672 9546 9353 2824 1689"
+    ]
+  },
+  "Vrabac": {
+    "sources": [
+      "https://www.gsp.rs/dnevne_linije.aspx",
+      "https://www.busevi.com/red-voznje/linija-vrabac-obilicev-venac-kneza-mihaila-kosancicev-venac-obilicev-venac/"
+    ],
+    "stops": "vrabac-obilicev vrabac-kcb vrabac-delijska vrabac-kalemegdan vrabac-konak vrabac-kosancicev vrabac-toplicin vrabac-obilicev"
+  },
+  "BG Voz": {
+    "sources": [
+      "https://srbijavoz.rs/novi-red-voznje-srbijavoza-stupa-na-snagu/",
+      "https://www.bgprevoz.rs/linije/red-voznje/712/red-voznje-pdf",
+      "https://www.bgprevoz.rs/linije/red-voznje/717/red-voznje-pdf"
+    ],
+    "corridors": {
+      "batajnica-ovca": "batajnica kamendin zemunsko-polje altina zemun tosin-bunar centar park vuk pancevacki-most krnjaca-most krnjaca sebes ovca",
+      "resnik-ovca": "resnik kijevo knezevac rakovica centar park vuk pancevacki-most krnjaca-most krnjaca sebes ovca",
+      "lazarevac-ovca": "lazarevac vreoci stepojevac leskovac borak barajevo-centar barajevo bela-reka resnik kijevo knezevac rakovica centar park vuk pancevacki-most krnjaca-most krnjaca sebes ovca",
+      "lazarevac-zemun": "lazarevac vreoci stepojevac leskovac borak barajevo-centar barajevo bela-reka resnik kijevo knezevac rakovica centar tosin-bunar zemun"
+    }
+  },
+  "notices": [
+    {"number":"26L","notice":"Suspended from 2026-10-09, check before travelling","source":"https://www.bgprevoz.rs/linije/vanredne-izmene/1152"},
+    {"number":"860Š","notice":"Shortened during Sremčica works through 2026-12-31","source":"https://www.bgprevoz.rs/linije/aktuelne-izmene/1151"},
+    {"number":"BG Voz","notice":"Novi Beograd closed. Corridor stops vary by train.","source":"https://srbijavoz.rs/novi-red-voznje-srbijavoza-stupa-na-snagu/"}
+  ]
+}

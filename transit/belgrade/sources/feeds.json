@@ -1,0 +1,14 @@
+{
+  "urban": {
+    "url": "https://data.gov.rs/s/resources/gradski-javni-prevoz-u-beogradu-gtfs/20261105-115729/bgprev-belgrade-rs-3-.zip",
+    "sha256": "31428c3626dd43486f0b11fbf0a890a5c5a8104e390c90ef28f4298b2b10c88f",
+    "retrieved": "2026-12-13",
+    "version": "34"
+  },
+  "suburban": {
+    "url": "https://data.gov.rs/s/resources/prigradski-javni-prevoz-u-u-beogradu-gtfs/20261105-115922/bgprevsuburb-belgrade-rs-1-.zip",
+    "sha256": "c29338cf26a5eae9a15590c7108c149911e08c9efa0a730765d271da6347d78d",
+    "retrieved": "2026-12-13",
+    "version": "9"
+  }
+}

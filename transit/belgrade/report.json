@@ -1,0 +1,41 @@
+{
+  "version": "belgrade-1c5b3cfe2ab9cf88409b213c",
+  "stops": 5566,
+  "modes": {
+    "bus": 511,
+    "tram": 10,
+    "trolleybus": 6,
+    "minibus": 4,
+    "bg_voz": 4,
+    "electric_bus": 3
+  },
+  "routes": 538,
+  "variants": 912,
+  "withoutGeometry": [
+    "belgrade:variant:60343:0:a711232cd107",
+    "belgrade:variant:60343:1:bfffad8174b0",
+    "belgrade:variant:rail-batajnica-ovca:0:7ca519b7c081",
+    "belgrade:variant:rail-batajnica-ovca:1:c35a1071fa08",
+    "belgrade:variant:rail-lazarevac-ovca:0:d0890f5bee87",
+    "belgrade:variant:rail-lazarevac-ovca:1:3decc4e27ce1",
+    "belgrade:variant:rail-lazarevac-zemun:0:6e14c6c85b9e",
+    "belgrade:variant:rail-lazarevac-zemun:1:7a356c551a22",
+    "belgrade:variant:rail-resnik-ovca:0:8ca7ae35a60a",
+    "belgrade:variant:rail-resnik-ovca:1:be261d4ab787",
+    "belgrade:variant:vrabac:0:802fd9046b23"
+  ],
+  "files": {
+    "stations.json": {
+      "bytes": 2522877,
+      "sha256": "691cc08b63fa62b117d2a5c217eee405f07f812aea57790ce8db920ae4bdab9d"
+    },
+    "catalog.js": {
+      "bytes": 5056011,
+      "sha256": "c580337206b3951d19789f45ae80dcc2870cc01bbff573aaf7fedd07b143150d"
+    },
+    "lines.json": {
+      "bytes": 62303,
+      "sha256": "54ff4a30b3910fa5083b17aed6a3218396cbd1a62858fc210a5c48313b1ac7ea"
+    }
+  }
+}

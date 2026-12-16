@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novi Sad · GPS station lookup IDs</title>
+<style>__LEAFLET_CSS__</style>
+<style>
+:root{color-scheme:light dark;--paper:#f5f3ed;--surface:#fffef9;--ink:#1c302e;--muted:#54665f;--line:#ccd4cb;--none:#b92f35;--ambiguous:#aa6100;--road:#6b8076;--candidate:#256eaa;--selection:#193f99}
+@media(prefers-color-scheme:dark){:root{--paper:#18221f;--surface:#202e28;--ink:#edf1e8;--muted:#bccbbb;--line:#4a5c51;--none:#ff7277;--ambiguous:#ffc478;--road:#9db7a7;--candidate:#81beed;--selection:#c2d0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}header{padding:20px 24px 16px;border-bottom:1px solid var(--line)}h1{margin:0;font-size:24px;font-weight:600;letter-spacing:-.6px}p{margin:5px 0 0}header p{color:var(--muted);max-width:1000px}.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}.dot.none{background:var(--none)}.dot.ambiguous{background:var(--ambiguous)}.dot.road{background:var(--road)}main{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:620px;height:calc(100dvh - 172px)}#map{background:var(--paper);min-height:500px}.sidebar{background:var(--surface);padding:18px;overflow-y:auto;border-left:1px solid var(--line)}.controls{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:500}input,select,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}button{cursor:pointer}button:hover{background:var(--paper)}.view-actions{display:flex;flex-wrap:wrap;gap:8px}#count{font-variant-numeric:tabular-nums;color:var(--muted);margin:12px 0}.stop-list{list-style:none;padding:0;margin:0;display:grid;gap:5px}.stop-list button{text-align:left;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0}.stop-list button[aria-pressed=true]{color:var(--selection);font-weight:600}.stop-list small{display:block;color:var(--muted);font-size:12px}.details{border-top:1px solid var(--line);margin:16px 0;padding-top:14px}h2{font-size:18px;margin:0 0 8px}h3{font-size:14px;margin:16px 0 4px}dl{margin:10px 0}dt{color:var(--muted);font-size:12px}dd{margin:0 0 8px;overflow-wrap:anywhere}.candidate{padding:7px 0;border-bottom:1px solid var(--line)}.note{font-size:12px;color:var(--muted);margin-top:12px}a{color:inherit}.leaflet-container{font:inherit}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--ink)}.leaflet-control-layers{background:var(--surface);color:var(--ink)}.leaflet-popup-content{margin:13px;line-height:1.5}.leaflet-tooltip{background:var(--surface);color:var(--ink);border:1px solid var(--line)}.leaflet-control-attribution{max-width:calc(100vw - 40px)}.stop-label{font-weight:500}.leaflet-control-zoom a{background:var(--surface);color:var(--ink)}#basemap-state{font-size:12px;color:var(--muted);padding-top:10px}
+@media(max-width:800px){header{padding:16px}h1{font-size:21px}main{height:auto;display:flex;flex-direction:column}#map{height:65dvh;min-height:420px}.sidebar{border-left:0;border-top:1px solid var(--line);overflow:visible}.stop-list{max-height:420px;overflow-y:auto}.legend{gap:10px;font-size:13px}}
+.leaflet-control-layers-toggle{background-image:none!important;width:62px!important;height:32px!important;display:flex!important;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}.leaflet-control-layers-toggle::after{content:'Layers';font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>Novi Sad · GPS station lookup IDs</h1>
+<p>__STOP_COUNT__ stops with unresolved platform identity have NSmart IDs for nearby-bus requests, including the recent additions. Click a stop to see every lookup ID and its GPS distance.</p>
+<div class="legend" aria-label="Map legend"><span><i class="dot ambiguous"></i>__RADIUS_COUNT__ · IDs within 200 m</span><span><i class="dot none"></i>__FALLBACK_COUNT__ · nearest fallback beyond 200 m</span><span><i class="dot road"></i>Curated route geometry · offline reference</span></div>
+</header>
+<main>
+<div id="map" role="region" aria-label="GPS lookup map of all __STOP_COUNT__ coarse station records"></div>
+<aside class="sidebar" aria-label="Station review">
+<div class="controls">
+<label>Find a stop or line<input id="search" type="search" placeholder="Name, scraper ID, or line" autocomplete="off"></label>
+<label>Show<select id="category"><option value="all">All lookup matches</option><option value="gps_radius">IDs within 200 metres</option><option value="gps_nearest_fallback">Nearest fallbacks beyond 200 metres</option></select></label>
+<div class="view-actions"><button id="fit" type="button">Fit results</button><button id="city" type="button">Novi Sad</button></div>
+</div>
+<p id="count" aria-live="polite"></p>
+<div id="details" class="details" hidden aria-live="polite"></div>
+<ul id="stop-list" class="stop-list" aria-label="GPS lookup matches"></ul>
+<p class="note">Lookup IDs are request targets based only on GPS distance. Multiple IDs are kept. A fallback may be farther away because the old NSmart snapshot lacks a nearby stop. Pins retain the saved scraper coordinates and names; lookup IDs do not change station or route identity.</p>
+<p class="note" id="version"></p>
+<div id="basemap-state" role="status">Street tiles require internet. Saved bus-route geometry remains available offline.</div>
+<p class="note">Map library: Leaflet 1.9.4 · BSD-2-Clause. Street tiles and data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. Offline route geometry: supplied JGSPGTFS snapshot.</p>
+</aside>
+</main>
+<script>__LEAFLET_JS__</script>
+<script id="leaflet-license" type="text/plain">__LEAFLET_LICENSE__</script>
+<script id="map-data" type="application/json">__MAP_DATA__</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById('map-data').textContent);
+const style = getComputedStyle(document.documentElement);
+const colors = Object.fromEntries(['none','ambiguous','road','candidate','selection'].map(k=>[k,style.getPropertyValue('--'+k).trim()]));
+const map = L.map('map',{preferCanvas:true,zoomControl:true}).setView([45.26,19.835],12);
+const streetTiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+streetTiles.on('tileerror',()=>{document.getElementById('basemap-state').textContent='Street tiles unavailable. Embedded saved bus-route geometry is shown as the offline reference.'});
+const roads = L.layerGroup().addTo(map), markers = L.layerGroup().addTo(map), candidates = L.layerGroup().addTo(map);
+for(const shape of DATA.shapes){L.polyline(shape.coordinates.map(p=>[p[1],p[0]]),{color:colors.road,weight:1.3,opacity:.35,interactive:false}).addTo(roads)}
+L.control.layers({'OpenStreetMap streets':streetTiles},{'Saved route geometry':roads},{collapsed:true}).addTo(map);
+L.control.scale({imperial:false}).addTo(map);
+document.getElementById('version').textContent='Saved catalog: '+DATA.version;
+const list = document.getElementById('stop-list'), details = document.getElementById('details');
+let selectedId = null, filtered = DATA.points, markerById = new Map();
+const labels = {no_candidate:'No candidate in the saved sources',platform_ambiguous:'Several platforms are too similar',candidate_off_shape:'Candidate too far from this route shape',missing_geometry:'Route shape missing',no_candidate_coordinates:'Candidate location missing'};
+function norm(value){return String(value).toLocaleLowerCase('sr-Latn').replaceAll('đ','dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function node(tag,text,className){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e}
+function selectPoint(point,pan=true){
+ selectedId=point.id;candidates.clearLayers();details.replaceChildren();details.hidden=false;
+ details.append(node('h2',point.name));
+ const dl=document.createElement('dl');
+ for(const [label,value] of [['Scraper stop ID',point.sourceStopId],['NSmart request IDs',point.nsmartIds.join(', ')],['Lookup method',point.category==='gps_radius'?'All IDs within 200 metres':'Nearest fallback · outside 200 metres'],['Coordinates',point.coordinates[1].toFixed(6)+', '+point.coordinates[0].toFixed(6)],['Lines in saved catalog',point.routes.join(', ')]]){dl.append(node('dt',label),node('dd',String(value)))}
+ details.append(dl);
+ details.append(node('h3','GPS lookup targets · nearest first'));
+ for(const candidate of point.candidates){details.append(node('div',candidate.id+' · '+candidate.distanceM.toFixed(1)+' m · '+candidate.name,'candidate'));if(candidate.coordinates){L.circleMarker([candidate.coordinates[1],candidate.coordinates[0]],{radius:8,color:colors.candidate,fillColor:colors.candidate,fillOpacity:.2,weight:2}).bindTooltip('Request ID '+candidate.id+' · '+candidate.distanceM.toFixed(1)+' m · '+candidate.name).addTo(candidates)}}
+ details.append(node('h3','Route identity review · independent of lookup IDs'));
+ for(const occurrence of point.occurrences){details.append(node('p',occurrence.route+' · sequence '+occurrence.sequence+' · '+(labels[occurrence.reason]||occurrence.reason),'note'))}
+ for(const button of list.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.id===point.id));
+ const marker=markerById.get(point.id);if(marker){marker.openPopup();if(pan)map.setView(marker.getLatLng(),Math.max(map.getZoom(),15))}
+}
+function applyFilter(){
+ const query=norm(document.getElementById('search').value.trim()),category=document.getElementById('category').value;
+ filtered=DATA.points.filter(p=>(category==='all'||p.category===category)&&(!query||norm(p.name+' '+p.sourceStopId+' '+p.routes.join(' ')).includes(query)));
+ markers.clearLayers();markerById.clear();candidates.clearLayers();list.replaceChildren();details.hidden=true;selectedId=null;
+ for(const point of filtered){const color=point.category==='gps_nearest_fallback'?colors.none:colors.ambiguous;
+  const marker=L.circleMarker([point.coordinates[1],point.coordinates[0]],{radius:6,color,weight:1.3,fillColor:color,fillOpacity:.8}).addTo(markers);
+  const popup=node('div');popup.append(node('strong',point.name),node('div','NSmart request IDs: '+point.nsmartIds.join(', ')),node('div',point.category==='gps_radius'?'Within 200 m':'Nearest fallback beyond 200 m'),node('div',point.routes.join(', ')));
+  marker.bindPopup(popup);marker.on('click',()=>selectPoint(point,false));markerById.set(point.id,marker);
+  const item=node('li'),button=node('button');button.type='button';button.dataset.id=point.id;button.setAttribute('aria-pressed','false');button.append(node('span',point.name),node('small','#'+point.sourceStopId+' · '+point.nsmartIds.length+' request ID'+(point.nsmartIds.length===1?'':'s')+' · '+(point.category==='gps_radius'?'Within 200 m':'Nearest fallback')));button.addEventListener('click',()=>selectPoint(point));item.append(button);list.append(item);
+ }
+ document.getElementById('count').textContent=filtered.length+' of '+DATA.points.length+' stops · GPS lookup IDs assigned';
+}
+function fit(){if(filtered.length)map.fitBounds(L.latLngBounds(filtered.map(p=>[p.coordinates[1],p.coordinates[0]])),{padding:[35,35],maxZoom:15})}
+document.getElementById('search').addEventListener('input',applyFilter);
+document.getElementById('category').addEventListener('change',applyFilter);
+document.getElementById('fit').addEventListener('click',fit);
+document.getElementById('city').addEventListener('click',()=>map.setView([45.265,19.825],12));
+applyFilter();fit();
+window.reviewMap={map,data:DATA,get filtered(){return filtered},selectPoint,markers,candidates};
+</script>
+</body>
+</html>

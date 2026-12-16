@@ -1,0 +1,68 @@
+{
+  "stationCandidates": {},
+  "occurrences": {},
+  "sourceStopNamespace": "0742fdd3d4b5",
+  "sourceUpdates": [
+    {
+      "auditId": "2026-11-06",
+      "evidenceSha256": "238e11b23e98a82a9076063e08337ba9082d5a59950a908e53637cadcdaad14f",
+      "comparisonSha256": "b71794d669db0baaca848b7e722ee5c0d58a59b6c4aa831f5ef49d6d7a73df94",
+      "routeIds": [
+        "7",
+        "8",
+        "58",
+        "59"
+      ],
+      "newStopIds": [
+        761,
+        762,
+        763,
+        764,
+        765,
+        766,
+        767
+      ]
+    }
+  ],
+  "reviewedStopCodes": {
+    "reason": "Line 4 review on 2026-12-15. NSmart slug suffixes corroborated by matching station IDs and codes in the bus++ comparison. See transit/README.md.",
+    "nsmartSourceSha256": "5fc81537294df85b914fda9106bff31106d404e6f3e16dfb341997ba91a43ed7",
+    "codes": {
+      "6524": "0337B",
+      "6532": "0405A",
+      "6533": "0404A",
+      "6541": "0216B",
+      "6542": "0215B",
+      "6543": "0214B",
+      "6547": "0210A",
+      "6549": "0206A",
+      "6550": "0205A",
+      "6586": "0508A",
+      "6649": "0419B",
+      "6650": "0407A",
+      "6651": "0414B",
+      "6653": "0401A",
+      "6660": "0601A",
+      "6667": "0620B",
+      "6678": "0217B",
+      "6684": "0420B",
+      "6685": "0402A",
+      "6689": "0415B",
+      "6690": "0416B",
+      "6691": "0417B",
+      "6695": "0418B",
+      "6697": "0406A",
+      "6707": "0536B",
+      "6708": "0537B",
+      "6709": "0538B",
+      "6710": "0705A",
+      "6711": "0706A",
+      "6712": "0509A",
+      "6713": "0510A",
+      "6725": "0207A",
+      "6728": "0724B",
+      "6937": "0408OK",
+      "12571": "0403A"
+    }
+  }
+}

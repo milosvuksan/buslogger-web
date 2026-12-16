@@ -1,0 +1,170 @@
+{
+  "auditId": "2026-11-06",
+  "previousCatalogVersion": "novi-sad-beca069c1034d15c66f4889e",
+  "sourceStopNamespace": "0742fdd3d4b5",
+  "existingStopsPreserved": 760,
+  "newStops": [
+    {
+      "stopId": 761,
+      "name": "ŽELEZNIČKA STANICA (RUMENAČKI PUT)",
+      "coordinates": [
+        19.804492,
+        45.273896
+      ],
+      "routeLabels": [
+        "4A",
+        "4B"
+      ]
+    },
+    {
+      "stopId": 762,
+      "name": "Драгослава Срејовића - Марка Сервијског",
+      "coordinates": [
+        19.77156737647438,
+        45.25164950981721
+      ],
+      "routeLabels": [
+        "52A"
+      ]
+    },
+    {
+      "stopId": 763,
+      "name": "Драгослава Срејовића - Стевана Пеци Поповића",
+      "coordinates": [
+        19.76695802443947,
+        45.252738309130955
+      ],
+      "routeLabels": [
+        "52A"
+      ]
+    },
+    {
+      "stopId": 764,
+      "name": "Драгослава Срејовића - Три багрема",
+      "coordinates": [
+        19.766866752781823,
+        45.25262241799572
+      ],
+      "routeLabels": [
+        "52B"
+      ]
+    },
+    {
+      "stopId": 765,
+      "name": "Драгослава Срејовића 22",
+      "coordinates": [
+        19.77877615511144,
+        45.25002621287024
+      ],
+      "routeLabels": [
+        "52A"
+      ]
+    },
+    {
+      "stopId": 766,
+      "name": "Драгослава Срејовића 37-39",
+      "coordinates": [
+        19.779120177312148,
+        45.24983619565658
+      ],
+      "routeLabels": [
+        "52B"
+      ]
+    },
+    {
+      "stopId": 767,
+      "name": "Драгослава Срејовића 75",
+      "coordinates": [
+        19.77337295324791,
+        45.251171651987136
+      ],
+      "routeLabels": [
+        "52B"
+      ]
+    }
+  ],
+  "changedRoutes": [
+    {
+      "routeId": "7",
+      "displayNumber": "4A",
+      "previousOccurrences": 13,
+      "currentOccurrences": 19
+    },
+    {
+      "routeId": "8",
+      "displayNumber": "4B",
+      "previousOccurrences": 13,
+      "currentOccurrences": 19
+    },
+    {
+      "routeId": "58",
+      "displayNumber": "52A",
+      "previousOccurrences": 20,
+      "currentOccurrences": 15
+    },
+    {
+      "routeId": "59",
+      "displayNumber": "52B",
+      "previousOccurrences": 23,
+      "currentOccurrences": 20
+    }
+  ],
+  "preservedRoutes": 190,
+  "unavailableSourceResponsesPreserved": [
+    {
+      "error": "HTTP Error 500: Internal Server Error",
+      "kind": "stops",
+      "routeId": "275",
+      "url": "http://www.gspns.co.rs/mreza-get-stajalista-tacke?linija=275"
+    },
+    {
+      "error": "HTTP Error 500: Internal Server Error",
+      "kind": "shape",
+      "routeId": "301",
+      "url": "http://www.gspns.co.rs/mreza-get-linija-tacke?linija=301"
+    },
+    {
+      "error": "HTTP Error 500: Internal Server Error",
+      "kind": "shape",
+      "routeId": "341",
+      "url": "http://www.gspns.co.rs/mreza-get-linija-tacke?linija=341"
+    },
+    {
+      "error": "HTTP Error 500: Internal Server Error",
+      "kind": "stops",
+      "routeId": "344",
+      "url": "http://www.gspns.co.rs/mreza-get-stajalista-tacke?linija=344"
+    },
+    {
+      "error": "HTTP Error 500: Internal Server Error",
+      "kind": "shape",
+      "routeId": "344",
+      "url": "http://www.gspns.co.rs/mreza-get-linija-tacke?linija=344"
+    }
+  ],
+  "beforeChecksums": {
+    "sources/jgsp-stations.json": "0742fdd3d4b5d7224eff700fc1aacdead7d300341e3d01b09e960d9af4267f7e",
+    "sources/jgsp-route-paths.json": "86eabec405ebcde1481845d43a0860dec00753cf60dcfb9be3fdf3f018f9a1a4",
+    "overrides.json": "d336c73bfc49dd45e4505eb4424bd67968abfe1ed8096c20cd84030273e129d5"
+  },
+  "afterChecksums": {
+    "sources/jgsp-stations.json": "b7924f4b772ca9b3cabecf37977205e24f5444af6891cdf2e861cbf9d3e43d78",
+    "sources/jgsp-route-paths.json": "f3a9ceeb0531a551b207117c5a3e4d4dbbcd5e1dc920cfe5f4b6b372659092e0",
+    "overrides.json": "2d359604f5fedc44c3228439adc2371d5d40dce5a967763e8c415f6dc066dc58"
+  },
+  "catalogVersion": "novi-sad-bc55ceae8b04411fc49da3c8",
+  "counts": {
+    "stations": 1331,
+    "nsmartStations": 973,
+    "sourceStops": 767,
+    "fallbackStations": 358,
+    "routes": 196,
+    "routeVariants": 196,
+    "routeGroups": 62,
+    "occurrences": 4077,
+    "unresolvedOccurrences": 1623,
+    "inferredOccurrences": 2454,
+    "reviewedOccurrences": 0
+  },
+  "previousReleaseArchive": "releases/novi-sad-beca069c1034d15c66f4889e.zip"
+}

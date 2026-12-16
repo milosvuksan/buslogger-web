@@ -248,6 +248,7 @@ export function buildJourneyStats(entries: JournalEntry[]) {
   const sightings = entries.filter((e) => e.entryKind === "sighting").length;
   const hours = Array<number>(24).fill(0);
   const weekdays = WEEKDAYS.map(() => Array<number>(24).fill(0));
+  const pairs = new Map<string, { id: string; name: string; rides: number }>();
   const stations = new Map<string, { id: string; name: string; boarding: number; exit: number; rides: number }>();
   let knownTimes = 0, knownDays = 0, boardings = 0, exits = 0, both = 0;
   for (const ride of rides) {
@@ -262,7 +263,15 @@ export function buildJourneyStats(entries: JournalEntry[]) {
         knownDays++;
       }
     }
-    if (ride.boardingStation && ride.exitStation) both++;
+    if (ride.boardingStation && ride.exitStation) {
+      both++;
+      const from = ride.boardingStation, to = ride.exitStation;
+      const id = JSON.stringify([ride.networkId || "novi_sad", from.stationId, to.stationId]);
+      const name = (ride.networkId === BG ? "BG · " : "") + from.nameSnapshot + " → " + to.nameSnapshot;
+      const pair = pairs.get(id) ?? { id, name, rides: 0 };
+      pair.rides++;
+      pairs.set(id, pair);
+    }
     for (const key of ["boardingStation", "exitStation"] as const) {
       const station = ride[key];
       if (!station) continue;
@@ -280,6 +289,7 @@ export function buildJourneyStats(entries: JournalEntry[]) {
     rides: rides.length, sightings, unknown: entries.length - rides.length - sightings,
     hours, weekdays, knownTimes, knownDays, boardings, exits, both, peak,
     peakHours: hours.flatMap((count, hour) => peak && count === peak ? [hour] : []),
+    pairs: [...pairs.values()].sort((a, b) => b.rides - a.rides || a.name.localeCompare(b.name)),
     stations: [...stations.values()].sort((a, b) => b.rides - a.rides || a.name.localeCompare(b.name) || a.id.localeCompare(b.id)),
   };
 }
@@ -346,7 +356,7 @@ export function buildRidePeriods(entries: JournalEntry[], today = todayIso()) {
   ].map(p => ({
     ...p, dates: new Set<string>(), totals: { rides: 0, timed: 0, seconds: 0 },
     buses: new Map<string, RideTotals>(), lines: new Map<string, RideTotals>(),
-    unconfirmed: 0, longest: 0, longestCount: 0, longestDetail: "",
+    spans: [] as number[], unconfirmed: 0, longest: 0, longestCount: 0, longestDetail: "",
   }));
   let excludedDates = 0;
   for (const entry of entries) {
@@ -363,6 +373,7 @@ export function buildRidePeriods(entries: JournalEntry[], today = todayIso()) {
       addGroup(p.buses, bus, span);
       addGroup(p.lines, line, span);
       if (!entry.exitNextDay && start !== null && end !== null && end < start) p.unconfirmed++;
+      if (span !== null) p.spans.push(span);
       if (span === null || span < p.longest) continue;
       if (span === p.longest) { p.longestCount++; continue; }
       p.longest = span;
@@ -374,11 +385,13 @@ export function buildRidePeriods(entries: JournalEntry[], today = todayIso()) {
   return { excludedDates, periods: periods.map(p => {
     const buses = rankRides(p.buses), lines = rankRides(p.lines), byBusTime = byTime(buses);
     const { seconds, timed, rides } = p.totals;
+    const spans = p.spans.sort((a, b) => a - b);
+    const median = timed ? durationText(Math.round((spans[Math.floor((timed - 1) / 2)] + spans[Math.floor(timed / 2)]) / 2)) : "—";
     return {
       label: p.label, start: p.start || [...p.dates].sort()[0] || "", end: today, rides, timed, seconds,
       coverage: timed + " of " + rides + " timed", activeDays: p.dates.size, unconfirmed: p.unconfirmed,
       duration: timed ? durationText(seconds) : "—",
-      average: timed ? durationText(Math.round(seconds / timed)) : "—",
+      median, average: timed ? durationText(Math.round(seconds / timed)) : "—",
       longest: p.longest ? durationText(p.longest) : "—",
       longestDetail: p.longestCount > 1 ? p.longestCount + " rides tied" : p.longestDetail,
       buses, lines, byBusTime, byLineTime: byTime(lines),

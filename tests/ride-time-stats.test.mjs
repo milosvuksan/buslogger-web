@@ -56,3 +56,34 @@ test("unknown durations stay unknown, vehicles with tied counts are reported tog
   assert.deepEqual([p.duration,p.longest,p.average,p.mostTime], ["—","—","—","—"]);
   assert.equal(buildRidePeriods([],d).periods[0].rides, 0);
 });
+
+import { buildJourneyStats } from "../app/lib/analytics.ts";
+import { periodEntries, ridePatterns } from "../app/lib/ridePatterns.ts";
+
+test("ride patterns use one range and the median excludes incomplete trips and sightings", () => {
+  const entries = [
+    ride("2024-12-25"), ride("2024-12-26"),
+    { ...ride("2024-12-31","23:55","00:10"), exitNextDay:true },
+    ride("2025-01-01","09:00",""), { ...ride("2025-01-01"), entryKind:"sighting" },
+    ride("2025-01-02"), ride("2024-12-32")
+  ];
+  const today = "2025-01-01";
+  const last7 = periodEntries(entries,"last7",today);
+  assert.equal(last7.length,4);
+  const { totals, monthly, weekdays } = ridePatterns(last7, today);
+  assert.equal(totals.median,"12m 30s");
+  assert.equal(totals.rides,3);
+  assert.equal(weekdays[2].value,1);
+  assert.deepEqual(monthly.map(p => p.value),[2,1]);
+  assert.equal(periodEntries(entries,"week",today).length,3);
+  assert.equal(periodEntries(entries,"month",today).length,2);
+});
+
+test("frequent pairs distinguish direction and city and ignore incomplete entries", () => {
+  const a = { stationId:"A", nameSnapshot:"Start" }, b = { stationId:"B", nameSnapshot:"End" };
+  const trip = { ...ride("2024-10-01"), boardingStation:a, exitStation:b };
+  const { pairs } = buildJourneyStats([trip,trip,{ ...trip, boardingStation:b,exitStation:a },
+    { ...trip, networkId:"belgrade" },{ ...trip, entryKind:"sighting" },{ ...trip,exitStation:null }]);
+  assert.deepEqual(pairs.map(p => p.rides),[2,1,1]);
+  assert.equal(pairs[0].name,"Start → End");
+});

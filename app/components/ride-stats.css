@@ -1,11 +1,5 @@
-.ride-period { display:grid; justify-items:start; gap:6px; min-width:0; color:var(--text); cursor:pointer }
-.ride-period strong { font-size:clamp(17px,2vw,24px); overflow-wrap:anywhere }
-.ride-period small { color:var(--text-muted) }
-.ride-period:hover { border-color:var(--primary-light) }
-.ride-period[aria-pressed=true] { background:#142039; border-color:var(--primary-light); box-shadow:inset 0 -3px var(--primary) }
-.ride-period[aria-pressed=true] .eyebrow { color:var(--eyebrow) }
 .ride-records { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-bottom:22px }
-.ride-records > div { min-width:0 }
+.ride-records > * { min-width:0 }
 .ride-facts .panel-title-row { justify-content:space-between; flex-wrap:wrap; gap:6px }
 .ride-facts p { margin-top:10px }
 .ride-facts .kv-row { flex-wrap:wrap }
@@ -20,17 +14,29 @@
 .ride-rank progress::-webkit-progress-bar { background:var(--border) }
 .ride-rank progress::-webkit-progress-value { background:var(--accent) }
 .ride-times .text-button { margin-right:12px }
-@media(max-width:850px) { .ride-records { grid-template-columns:minmax(0,1fr); gap:0 } }
-.ride-facts .kv-row strong, .ride-period strong { overflow-wrap:anywhere; min-width:0 }
-@media(max-width:760px) {
- .app[data-tab="stats"] .fab { display:none }
- .app[data-tab="stats"] .header-log { display:inline-flex; width:42px; height:42px; padding:0; justify-content:center }
- .app[data-tab="stats"] .header-log span { display:none }
- .app[data-tab="stats"] .header-log svg { width:20px; height:20px }
+
+.ride-times { display:grid; gap:16px; grid-template-columns:minmax(0,1fr) }
+.ride-times .ride-records { margin:0 }
+.ride-times h2 { font-size:1.12rem; margin:0 0 16px }
+.ride-times .kv-row strong, .ride-rank .text-button { overflow-wrap:anywhere; min-width:0 }
+.ride-rank .text-button { text-align:left; min-height:44px; text-decoration:underline; text-underline-offset:3px }
+.ride-measures { display:grid; grid-template-columns:repeat(4,1fr); gap:20px 12px; color:var(--text-muted); font-size:.89rem }
+.ride-measures > div { display:grid; align-content:start; gap:4px; min-width:0 }
+.ride-measures strong { font-size:clamp(20px,2vw,28px); color:var(--text); font-weight:700; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+.stats-periods, .calendar-choices { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.stats-periods { justify-content:space-between }
+.stats-periods select { color:var(--text); background:var(--surface); border:1px solid var(--border); padding:10px; border-radius:10px; min-height:44px; max-width:100% }
+.pattern-scroll { overflow-x:auto; margin:12px 0 }
+.hour-chart { min-width:660px }
+.month-chart { min-width:420px }
+.stats-breakdown summary { color:var(--primary-light); padding:12px 0; font-weight:600; cursor:pointer }
+@media(max-width:850px) {
+ .ride-records { grid-template-columns:minmax(0,1fr) }
+ .calendar-choices { display:none }
+ .stats-periods select { width:100% }
 }
-@media(max-width:480px) {
- .ride-period { padding:12px }
+@media(max-width:580px) {
+ .ride-measures { grid-template-columns:repeat(2, minmax(0,1fr)) }
  .ride-rank-controls .pill { padding:8px 10px; font-size:13px }
- .ride-rank { gap:4px 8px }
- .ride-rank .mono { font-size:13px }
+ .ride-rank { gap:4px 8px; font-size:13px }
 }

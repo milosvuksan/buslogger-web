@@ -1,4 +1,4 @@
-// Run from web/ after pnpm build. Like pocketbase/tests/network_browser.cjs,
+// Run from the repository root after pnpm build. Like pocketbase/tests/network_browser.cjs,
 // this uses Playwright on Node's module path and an optional CHROME_BIN.
 import assert from "node:assert/strict";
 import { once } from "node:events";
@@ -21,7 +21,7 @@ async function checkRide(browser, origin, viewport) {
     await form.waitFor({ state: "hidden" });
   };
   const stats = page.getByRole("region", { name: "Private ride statistics" });
-  const allTime = stats.getByRole("button", { name: /All time/i });
+  const allTime = stats.getByTestId("time-total");
   try {
     await page.goto(origin);
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
@@ -54,7 +54,7 @@ async function checkRide(browser, origin, viewport) {
     await page.reload();
     await nav("Stats");
     await stats.getByText(/#1092 · 2023-12-31/).waitFor();
-    assert.match(await allTime.innerText(), /15m\s+1 of 1 timed/);
+    assert.match(await allTime.innerText(), /15m\s+Time on board\s+1 of 1 timed/);
     assert.deepEqual(await page.pageErrors(), []);
     console.log(`Passed offline overnight ride at ${viewport.width}×${viewport.height}`);
   } finally {

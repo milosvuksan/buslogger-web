@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { buildInsightsSummary, buildJourneyStats, inDateRange, type LogbookRange, RANGES, WEEKDAYS, InsightsSummary, longMonth, percent, shortMonth } from "../lib/analytics";
+import { buildInsightsSummary, buildJourneyStats, todayIso, WEEKDAYS, InsightsSummary, longMonth, percent, shortMonth } from "../lib/analytics";
+import { periodEntries, periods, type StatsPeriod } from "../lib/ridePatterns";
 import { modes } from "../lib/networks";
 import { buildRidePeriods } from "../lib/analytics";
 import RideTimeStats from "./RideTimeStats";
@@ -9,52 +10,62 @@ import type { BusLogger } from "../lib/useBusLogger";
 import { ColumnChart, EmptyState, Eyebrow, KeyValueRow, MetricTile, Panel, Pill, PillRow, RankedRows, ScreenHeader, SectionLabel, SegmentedBar, Tag } from "./ui";
 
 /** StatisticsScreen.kt: the same breakdown of your rides, scoped to all or one collection. */
-export default function Stats({ logger, scope, setScope, onReview }: {
+export default function Stats({ logger, scope, setScope, onReview, initialPeriod }: {
+  initialPeriod?: StatsPeriod;
   logger: BusLogger;
   scope: string | null;
   setScope: (id: string | null) => void;
   onReview: () => void;
 }) {
   const journals = logger.journals;
-  const [range, setRange] = useState<LogbookRange>("ALL");
+  const [range, setRange] = useState<StatsPeriod>(initialPeriod ?? "all");
+  const today = todayIso();
   const selected = journals.find((j) => j.id === scope);
   const collection = selected?.entries ?? logger.allEntries;
-  const entries = useMemo(() => collection.filter((entry) => inDateRange(entry, range)), [collection, range]);
+  const entries = useMemo(() => periodEntries(collection, range, today), [collection, range, today]);
   const travel = useMemo(() => buildJourneyStats(entries), [entries]);
   const summary = useMemo(() => buildInsightsSummary(entries), [entries]);
 
   const breakdown = useMemo(() => modes.flatMap(([id,label]) => {
-    const logs = collection.filter(e => (e.mode || "bus") === id);
+    const logs = entries.filter(e => (e.mode || "bus") === id);
     if (!logs.length) return [];
     const totals = buildRidePeriods(logs).periods[3];
     return [{id,label,totals,logs:logs.length}];
-  }),[collection]);
+  }),[entries]);
   return <>
     <ScreenHeader title="Stats" />
     {journals.length > 1 && <PillRow>
       <Pill label="All" selected={!selected} onClick={() => setScope(null)} count={logger.allEntries.length} />
       {journals.map((j) => <Pill key={j.id} label={j.name} selected={scope === j.id} onClick={() => setScope(j.id)} count={j.entries.length} />)}
     </PillRow>}
-    {!!journals.length && <>
-      {collection.some(e => e.networkId === "belgrade") && <>
-        <SectionLabel title="Transport modes · All time" />
+    {!journals.length ? <EmptyState icon="stats" title="No data yet" subtitle="Log a few rides and this page turns them into stats about the vehicles and lines you pick." /> :
+    <section className="ride-times" aria-label="Private ride statistics">
+      <div className="stats-periods">
+        <div className="calendar-choices">
+          {(["week","last7","month","year","all"] as const).map(key =>
+            <Pill key={key} label={periods[key]} selected={range === key} onClick={() => setRange(key)} />)}
+        </div>
+        <select aria-label="Stats period" value={range} onChange={e => setRange(e.target.value as StatsPeriod)}>
+          {(Object.keys(periods) as StatsPeriod[]).map(key => <option key={key} value={key}>{periods[key]}</option>)}
+        </select>
+      </div>
+      {range === "all" && collection.length > entries.length &&
+        <p className="muted small">Excluded {collection.length - entries.length} entries with future or invalid dates.</p>}
+      {!entries.length ? <EmptyState icon="stats" title="No entries for this selection" subtitle="Try another collection or date range." /> : <>
+        <RideTimeStats key={range} entries={entries} collection={collection} today={today} travel={travel} />
+        <TravelStats travel={travel} onReview={onReview} />
+      {entries.some(e => e.networkId === "belgrade") && <>
+        <SectionLabel title={"Transport modes · " + periods[range]} />
         <Panel>{breakdown.map(({id,label,totals,logs}) => <KeyValueRow key={id} label={label}
           value={totals.rides + (totals.rides === 1 ? " ride" : " rides") + " · " + totals.duration}
           note={logs + (logs === 1 ? " log · " : " logs · ") + totals.lines.length + (id === "bg_voz" ? " rail corridor" : " line") + (totals.lines.length === 1 ? "" : "s")}/>)}</Panel>
       </>}
-      <RideTimeStats entries={collection} />
-      <div className="section-label-row">
-        <SectionLabel title="Logbook breakdown" />
-      <label className="option-chip"><Eyebrow tone="muted">Range</Eyebrow>
-        <select value={range} onChange={(e) => setRange(e.target.value as LogbookRange)}>
-          {(Object.keys(RANGES) as LogbookRange[]).map((key) => <option key={key} value={key}>{RANGES[key].label}</option>)}
-        </select>
-      </label>
-      </div>
-    </>}
-    {!journals.length ? <EmptyState icon="stats" title="No data yet" subtitle="Log a few rides and this page turns them into stats about the vehicles and lines you pick." />
-      : !entries.length ? <EmptyState icon="stats" title="No entries for this selection" subtitle="Try another collection or date range." />
-      : <><TravelStats travel={travel} onReview={onReview} /><SectionLabel title="All logbook entries" /><StatsContent summary={summary} /></>}
+        <details className="stats-breakdown">
+          <summary>Logbook breakdown · {summary.totalLogs} {summary.totalLogs === 1 ? "entry" : "entries"}</summary>
+          <StatsContent summary={summary} />
+        </details>
+      </>}
+    </section>}
   </>;
 }
 
@@ -99,16 +110,17 @@ const hourText = (hour: number) => String(hour).padStart(2, "0");
 function TravelStats({ travel, onReview }: { travel: ReturnType<typeof buildJourneyStats>; onReview: () => void }) {
   const { rides, sightings, unknown, peakHours, knownTimes, knownDays, weekdays, hours, stations } = travel;
   const maxCell = Math.max(1, ...weekdays.flat());
-  const [stationView, setStationView] = useState<"rides" | "boarding" | "exit">("rides");
-  const ranked = [...stations].filter((s) => s[stationView] > 0).sort((a, b) => b[stationView] - a[stationView]);
+  const [stationView, setStationView] = useState<"rides" | "boarding" | "exit" | "pairs">("rides");
+  const field = stationView === "pairs" ? "rides" : stationView;
+  const ranked = [...stations].filter((s) => s[field] > 0).sort((a, b) => b[field] - a[field]);
   const stationNames = new Set(stations.map((s) => s.name));
-  const top = ranked.filter((s, i) => i < 5 || s[stationView] === ranked[4]?.[stationView]);
-  const rankRows = (rows: typeof ranked) => rows.map((station) => <div className="station-stat" key={station.id}>
+  const top = ranked.filter((s, i) => i < 5 || s[field] === ranked[4]?.[field]);
+  const rankRows = (rows: typeof ranked) => rows.map((station) => <div className="station-stat" key={station.name + station.id}>
     <div><strong>{station.name}</strong>
       {stationNames.size !== stations.length && <small className="mono muted">{station.id}</small>}
       <small className="muted">{station.boarding} boarding · {station.exit} exit</small>
     </div>
-    <strong className="mono">{station[stationView]}×</strong>
+    <strong className="mono">{station[field]}×</strong>
   </div>);
 
   return <>
@@ -120,7 +132,7 @@ function TravelStats({ travel, onReview }: { travel: ReturnType<typeof buildJour
       <p className="muted small">Only entries marked as rides count toward boarding times and station visits.</p>
     </Panel>
     {rides > 0 && <>
-      <SectionLabel title="Boarding times" />
+      <details className="stats-breakdown"><summary>Hourly counts by weekday</summary>
       <Panel>
         <div className="panel-title-row"><strong>{peakHours.length ? "Peak " + peakHours.map((h) => hourText(h) + ":00").join(", ") : "No recorded times"}</strong>
           <Tag>{knownTimes} of {rides} timed</Tag></div>
@@ -143,7 +155,8 @@ function TravelStats({ travel, onReview }: { travel: ReturnType<typeof buildJour
         </div>}
         <p className="muted small">Each column covers one local hour. Brighter cells show more rides.</p>
       </Panel>
-      <SectionLabel title="Most visited stations" />
+      </details>
+      <SectionLabel title="Frequent stops" />
       <Panel>
         <p className="small">{travel.boardings} of {rides} boarding stops · {travel.exits} of {rides} exit stops · {travel.both} complete pairs</p>
         <p className="muted small">{stations.length} distinct stops. A ride counts once per stop, even when both ends match.</p>
@@ -152,10 +165,16 @@ function TravelStats({ travel, onReview }: { travel: ReturnType<typeof buildJour
             <Pill label="Rides" selected={stationView === "rides"} onClick={() => setStationView("rides")} />
             <Pill label="Boarding" selected={stationView === "boarding"} onClick={() => setStationView("boarding")} />
             <Pill label="Exit" selected={stationView === "exit"} onClick={() => setStationView("exit")} />
+            <Pill label="Pairs" selected={stationView === "pairs"} onClick={() => setStationView("pairs")} />
           </PillRow>
+          {stationView === "pairs" ? <>
+            {!travel.pairs.length && <p className="small muted">Record both stops on a ride to see frequent journeys.</p>}
+            {travel.pairs.map(pair => <div className="station-stat" key={pair.id}><strong>{pair.name}</strong><span>{pair.rides}×</span></div>)}
+          </> : <>
           {!ranked.length && <p className="small muted">No stations recorded for this endpoint.</p>}
           {rankRows(top)}
           {ranked.length > top.length && <details><summary>Show {ranked.length - top.length} more stations</summary>{rankRows(ranked.slice(top.length))}</details>}
+          </>}
         </>}
       </Panel>
     </>}

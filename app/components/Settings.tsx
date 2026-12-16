@@ -87,7 +87,7 @@ export default function Settings({ logger, onOpenProfile }: { logger: BusLogger;
     </div>
     <footer className="about">
       <a className="project-mark" href="https://losmi.rs" target="_blank" rel="noreferrer"><span>a</span><strong><b>Lošmi</b> Project</strong><i /></a>
-      <p className="muted small">BusLogger web · <a href="https://losmi.rs/projects/app/fmb" target="_blank" rel="noreferrer">Get the app</a> · <a href="https://github.com/milosvuksan/FindMyBusApp" target="_blank" rel="noreferrer">GitHub</a></p>
+      <p className="muted small">BusLogger web · <a href="https://losmi.rs/projects/app/fmb" target="_blank" rel="noreferrer">Get the app</a> · <a href="https://github.com/milosvuksan/buslogger-web" target="_blank" rel="noreferrer">GitHub</a></p>
       <p className="muted small">© 2026 Miloš Vuksan · Independent of JGSP Novi Sad, NSMART, GSP Beograd and Srbijavoz.</p>
       <p className="muted small">Belgrade routes and stops adapted for offline maps and search from the City of Belgrade Secretariat for Public Transport
         {" "}<a href="https://data.gov.rs/sr/datasets/gradski-javni-prevoz-u-beogradu-gtfs/">urban</a> and <a href="https://data.gov.rs/sr/datasets/prigradski-javni-prevoz-u-u-beogradu-gtfs/">suburban</a> GTFS, downloaded 13 December 2026. Rail geography © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>

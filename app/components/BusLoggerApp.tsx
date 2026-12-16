@@ -20,7 +20,7 @@ import { modes, visibleJournals } from "../lib/networks";
 import { Icon, ToastHost, PillRow, Pill } from "./ui";
 
 type Route =
-  | { tab: "cities"; city:string; target?:GuideTarget; resume?:GuideReturn } | { tab: "overview" } | { tab: "rides"; garage: string | null } | { tab: "routes"; city?:string; line?:string; mode?:string; variant?:string } | { tab: "stats" } | { tab: "community" }
+  | { tab: "cities"; city:string; target?:GuideTarget; resume?:GuideReturn } | { tab: "overview" } | { tab: "rides"; garage: string | null } | { tab: "routes"; city?:string; line?:string; mode?:string; variant?:string } | { tab: "stats"; weekly?: boolean } | { tab: "community" }
   | { tab: "profile"; username: string } | { tab: "settings" };
 
 function parseRoute(hash: string): Route {
@@ -32,7 +32,7 @@ function parseRoute(hash: string): Route {
     case "cities": return { tab:"cities", city:parts[1] === BG ? BG : NS, target:guideTarget(parts.slice(2)) };
     case "routes": return { tab:"routes", city:[NS,BG].includes(parts[1]) ? parts[1] : undefined,
       line:parts[2], mode:parts[3], variant:parts[4] };
-    case "stats": return { tab: "stats" };
+    case "stats": return { tab: "stats", weekly: parts[1] === "last7" };
     case "community": return { tab: "community" };
     case "u": return parts[1] ? { tab: "profile", username: parts[1] } : { tab: "community" };
     case "settings": return { tab: "settings" };
@@ -42,12 +42,27 @@ function parseRoute(hash: string): Route {
 
 const NAV = [
   { tab: "overview", label: "Overview", icon: "overview" },
-  { tab: "rides", label: "Logbook", icon: "bus" },
+  { tab: "rides", label: "Logbook", icon: "book" },
   { tab: "routes", label: "Routes", icon: "routes" },
   { tab: "stats", label: "Stats", icon: "stats" },
   { tab: "community", label: "Community", icon: "community" },
   { tab: "settings", label: "Settings", icon: "settings" },
 ] as const;
+
+function ThemeButton({ ready }: { ready: boolean }) {
+  const [light, setLight] = useState(() => {
+    try { return localStorage.getItem("buslogger:theme") === "light"; } catch { return false; }
+  });
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = light ? "light" : "dark";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#f5f7fb" : "#0d1117");
+  }, [light]);
+  const label = ready && light ? "Switch to dark mode" : "Switch to light mode";
+  return <button type="button" aria-label={label} title={label} className="shell-tool" onClick={() => {
+    try { localStorage.setItem("buslogger:theme", light ? "dark" : "light"); } catch { /* Current session only. */ }
+    setLight(!light);
+  }}><Icon name={ready && light ? "moon" : "sun"} size={21}/></button>;
+}
 
 export default function BusLoggerApp() {
   const logger = useBusLogger();
@@ -89,6 +104,7 @@ function Logbook({ logger: source }: { logger: BusLogger }) {
   }, [selectedJournal, selectionKey]);
   const [statsScope, setStatsScope] = useState<string | null>(null);
   const [logInto, setLogInto] = useState<{ journalId: string; garage?: string } | null>(null);
+  const [sightingFilter, setSightingFilter] = useState(false);
   const [prefill, setPrefill] = useState<RidePrefill>();
   const [creating, setCreating] = useState<"plain" | "then-log" | null>(null);
 
@@ -159,10 +175,11 @@ function Logbook({ logger: source }: { logger: BusLogger }) {
     const chosen = journals.find(j => j.id === journalId);
     const network = suggestion?.networkId || (existing ? existing.networkId || NS : chosen?.networkId || activeNetwork);
     const matches = source.fullJournals.filter(j => !j.networkId || j.networkId === network);
-    const target = [suggestion ? prefs.defaults[network] : journalId, prefs.defaults[network], source.defaultJournalId].map(id => matches.find(j => j.id === id)).find(Boolean) || matches[0];
-    setPrefill(existing ? {networkId:network,mode:existing.mode,operatorId:existing.operatorId,garageNumber:existing.garageNumber,
+    const target = [journalId, prefs.defaults[network], source.defaultJournalId].map(id => matches.find(j => j.id === id)).find(Boolean) || matches[0];
+    const kind = route.tab === "rides" && sightingFilter ? {entryKind:"sighting" as const} : {};
+    setPrefill(existing ? {...kind,networkId:network,mode:existing.mode,operatorId:existing.operatorId,garageNumber:existing.garageNumber,
       ...(!existing.garageNumber ? {lineNumber:existing.lineNumber,lineTitle:existing.lineTitle,routeId:existing.routeId} : {})}
-      : {networkId:network,mode:publicPage ? undefined : activeMode || undefined,...suggestion});
+      : {...kind,networkId:network,mode:publicPage ? undefined : activeMode || undefined,...suggestion});
     if (!target) { setCreating("then-log"); return; }
     setLogInto({ journalId:target.id });
   }
@@ -189,23 +206,34 @@ function Logbook({ logger: source }: { logger: BusLogger }) {
   const tone = statusTone(logger.syncState, !!session);
 
   const logTarget = route.tab === "rides" ? currentJournal : route.tab === "stats" ? statsScope : null;
+  function navLink(item: typeof NAV[number]) {
+    return <a key={item.tab} href={`#/${item.tab}`} className={active === item.tab ? "active" : ""} aria-current={active === item.tab ? "page" : undefined}
+      title={item.label} aria-label={item.label}><Icon name={item.icon} size={20}/><span>{item.label}</span></a>;
+  }
+  const dashboard = route.tab === "overview";
+  const action = <button type="button" aria-label={preview ? "Network settings" : "Log ride"} className="button button-primary header-log" onClick={logHere}>
+    <Icon name={preview ? "settings" : "plus"} size={19} /><span>{preview ? "Choose networks" : "Log entry"}</span>
+  </button>;
   return <div className="app" data-tab={active}>
     <button type="button" className="skip-main" onClick={() => main.current?.focus()}>Skip to content</button>
     <header className="site-header">
       <a className="brand" href="#/overview" aria-label="BusLogger overview">Bus<b>Logger</b></a>
-      <nav className="top-nav" aria-label="Main">{NAV.map((item) => <a key={item.tab} href={`#/${item.tab}`} className={active === item.tab ? "active" : ""} aria-current={active === item.tab ? "page" : undefined}>{item.label}</a>)}</nav>
+      <nav className="top-nav" aria-label="Main">{NAV.slice(0,5).map(navLink)}</nav>
       <div className="header-actions">
+        {!dashboard && action}
+        <div className="compact-community">{navLink(NAV[4])}</div>
+        <ThemeButton ready={logger.ready}/>
+        {navLink(NAV[5])}
         {logger.ready && (session
-          ? <a className="account-chip" href="#/settings" title={statusLabel(logger.syncState, true)} aria-label={`Account settings · ${session.record.username || session.record.display_name || session.record.email} · ${statusLabel(logger.syncState, true)} · ${logger.conflicts.length} conflicts`}><i className={`dot ${tone}`} /><span>{session.record.username || session.record.display_name || session.record.email}</span>{logger.conflicts.length > 0 && <b className="badge warning">{logger.conflicts.length}</b>}</a>
-          : <a className="account-chip guest" aria-label="Sign in" title="Sign in" href="#/settings"><Icon name="user" size={16} /><span>Sign in</span></a>)}
-        <button type="button" aria-label={preview ? "Network settings" : "Log ride"} className="button button-primary header-log" onClick={logHere}><Icon name={preview ? "settings" : "plus"} size={16} /><span>{preview ? "Choose networks" : "Log ride"}</span></button>
-        {route.tab === "overview" && <button type="button" className="fab" aria-label="Log a ride" onClick={logHere}><Icon name="plus" size={22} /></button>}
+          ? <a className="account-chip" href="#/settings" title={statusLabel(logger.syncState, true)} aria-label={`Account settings · ${session.record.username || session.record.display_name || session.record.email} · ${statusLabel(logger.syncState, true)} · ${logger.conflicts.length} conflicts`}>
+            <i className={`dot ${tone}`} />{(session.record.display_name || session.record.username || session.record.email).slice(0,2).toUpperCase()}{logger.conflicts.length > 0 && <b className="badge warning">{logger.conflicts.length}</b>}</a>
+          : <a className="account-chip guest" aria-label="Sign in" title="Sign in" href="#/settings"><Icon name="user" size={18} /></a>)}
       </div>
     </header>
 
     <main ref={main} className="page" id="main" tabIndex={-1}>
       {source.onboarding && !publicPage && <NetworkChoice logger={source} onDone={() => {}}/>}
-      {logger.ready && ["rides","overview","stats","routes","profile","community"].includes(route.tab) && (() => {
+      {logger.ready && ["rides","stats","routes","profile","community"].includes(route.tab) && (() => {
         const shared = route.tab === "profile" || route.tab === "community";
         const map = route.tab === "routes";
         const available = shared ? [NS,BG] : map && preview ? [routesCity] : prefs.enabled;
@@ -224,22 +252,43 @@ function Logbook({ logger: source }: { logger: BusLogger }) {
         </div>;
       })()}
       {logger.storageWarning && <p role="alert" className="notice warning">{logger.storageWarning}</p>}
-      {logger.ready && !publicPage && route.tab !== "profile" && route.tab !== "community" && <OpenLogs logger={logger} />}
+      {logger.ready && !dashboard && !publicPage && route.tab !== "profile" && route.tab !== "community" && <OpenLogs logger={logger} />}
       {!logger.ready ? <div className="page-loading" role="status"><span className="sr-only">Opening logbook…</span><div className="progress-indeterminate" /></div>
-        : route.tab === "overview" ? <Overview logger={logger} onLog={() => openLog()} onCreateJournal={() => setCreating("plain")} onOpenRides={openRides} onOpenStats={() => go("#/stats")} onOpenCommunity={() => go("#/community")} />
-        : route.tab === "rides" ? <Rides key={[currentJournal,current,activeMode].join(":")} logger={logger} journalId={currentJournal} onSelectJournal={setSelectedJournal} garage={route.garage} onOpenBus={(g, replace) => go(g ? `#/rides/bus/${encodeURIComponent(g)}` : "#/rides", replace)} onLog={openLog} onCreateJournal={() => setCreating("plain")} />
+        : route.tab === "overview" ? <Overview logger={logger} onLog={() => openLog()} onCreateJournal={() => setCreating("plain")}
+          onRepeat={(journal, choice) => openLog(journal, undefined, choice)} onOpenRides={openRides}
+          onOpenStats={() => { setStatsScope(null); go("#/stats/last7"); }} onOpenCommunity={() => go("#/community")}>
+          {prefs.enabled.length === 1
+            ? <span className="dash-city-name"><Icon name="pin" size={17}/>{cityName(prefs.enabled[0])}</span>
+            : <label className="dash-city"><Icon name="pin" size={17}/>
+            <select aria-label="City" value={current} onChange={e => {setFilter(e.target.value); setMode("");}}>
+              <option value="all">All cities</option>
+              {prefs.enabled.map(id => <option key={id} value={id}>{cityName(id)}</option>)}
+            </select><Icon name="chevron" size={15}/>
+          </label>}
+          {cities.includes(BG) && <select aria-label="Filter transport mode" className="dash-mode" value={activeMode} onChange={e => setMode(e.target.value)}>
+            <option value="">All modes</option>{modes.map(([id,label]) => <option key={id} value={id}>{label}</option>)}
+          </select>}
+          {action}
+        </Overview>
+        : route.tab === "rides" ? <Rides onFilterKindChange={setSightingFilter} key={[currentJournal,current,activeMode].join(":")} logger={logger} journalId={currentJournal} onSelectJournal={setSelectedJournal} garage={route.garage} onOpenBus={(g, replace) => go(g ? `#/rides/bus/${encodeURIComponent(g)}` : "#/rides", replace)} onLog={openLog} onCreateJournal={() => setCreating("plain")} />
         : route.tab === "cities" ? <HubPage key={JSON.stringify([route.city,route.target])} networkId={route.city} enabled={!preview}
           target={route.target} resume={route.resume} onRemember={rememberGuide}
           onCity={city => go("#/cities/" + city)} onMap={showMap} onLog={suggestion => openLog(undefined,undefined,suggestion)} />
         : route.tab === "routes" ? <Routes networkId={routesCity} line={route.line} transportMode={route.mode} variant={route.variant} preview={preview}
-          onLog={suggestion => preview ? go("#/settings") : openLog(currentJournal ?? undefined, undefined, {networkId:routesCity,...suggestion})} />
-        : route.tab === "stats" ? <Stats logger={logger} scope={statsScope} setScope={setStatsScope} onReview={() => openRides(statsScope ?? undefined)} />
+          onLog={suggestion => preview ? go("#/settings") : openLog(undefined, undefined, {networkId:routesCity,...suggestion})} />
+        : route.tab === "stats" ? <Stats key={String(route.weekly)} initialPeriod={route.weekly ? "last7" : undefined} logger={logger} scope={statsScope} setScope={setStatsScope} onReview={() => openRides(statsScope ?? undefined)} />
         : route.tab === "community" ? <Community key={publicCity} networkId={publicCity} signedIn={!!session?.record.verified} isPublic={!!session?.record.is_public} onOpenProfile={(u) => go(`#/u/${encodeURIComponent(u)}`)} onOpenSettings={() => go("#/settings")} />
         : route.tab === "profile" ? <PublicProfileView networkId={publicCity} key={route.username+publicCity} username={route.username} onBack={() => go("#/community")} />
         : <Settings logger={source} onOpenProfile={(u) => go(`#/u/${encodeURIComponent(u)}`)} />}
     </main>
 
-    <nav ref={bottomNav} className="bottom-nav" aria-label="Main">{NAV.map((item) => <a key={item.tab} href={`#/${item.tab}`} className={active === item.tab ? "active" : ""} aria-current={active === item.tab ? "page" : undefined}><i /><Icon name={item.icon} size={21} /><span>{item.label}</span></a>)}</nav>
+    <nav ref={bottomNav} className="bottom-nav" aria-label="Main">
+      {NAV.slice(0,2).map(navLink)}
+      <button type="button" className="fab" aria-label={preview ? "Network settings" : "Log a ride"} onClick={logHere}>
+        <Icon name={preview ? "settings" : "plus"} size={24}/>
+      </button>
+      {NAV.slice(2,4).map(navLink)}
+    </nav>
 
     {logInto && <RideDialog logger={logger} journalId={logInto.journalId} initialGarage={logInto.garage} prefill={prefill} onClose={() => setLogInto(null)} />}
     {creating && <CreateJournalDialog logger={logger} requiredCity={creating === "then-log" ? prefill?.networkId : undefined} onClose={() => setCreating(null)} onCreated={(journal) => { setSelectedJournal(journal.id); const then = creating === "then-log"; setCreating(null); if (then && (!journal.networkId || journal.networkId === prefill?.networkId)) setLogInto({ journalId: journal.id }); }} />}

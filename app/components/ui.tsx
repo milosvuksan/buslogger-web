@@ -7,9 +7,19 @@ import type { JournalEntry, Point } from "../lib/types";
 import { cityName, NS, vehicleLabel } from "../lib/identity";
 import { modeLabel } from "../lib/fleet.js";
 
-type IconName = "routes" | "overview" | "bus" | "stats" | "settings" | "community" | "plus" | "search" | "filter" | "sync" | "more" | "back" | "edit" | "trash" | "close" | "chevron" | "trophy" | "download" | "upload" | "merge" | "history" | "user" | "check";
+type IconName = "sun" | "moon" | "book" | "pin" | "clock" | "stop" | "arrow" | "right" | "live" | "eye" | "routes" | "overview" | "bus" | "stats" | "settings" | "community" | "plus" | "search" | "filter" | "sync" | "more" | "back" | "edit" | "trash" | "close" | "chevron" | "trophy" | "download" | "upload" | "merge" | "history" | "user" | "check";
 
 const PATHS: Record<IconName, ReactNode> = {
+  sun: <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></>,
+  moon: <path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/>,
+  pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></>,
+  clock: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
+  stop: <><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1"/></>,
+  arrow: <path d="M3 12h18m-7-7 7 7-7 7"/>,
+  right: <path d="m9 6 6 6-6 6"/>,
+  live: <><circle cx="12" cy="12" r="1.8"/><path d="M8 8a6 6 0 0 0 0 8m8 0a6 6 0 0 0 0-8M5 5a10 10 0 0 0 0 14m14 0a10 10 0 0 0 0-14"/></>,
+  eye: <><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></>,
+  book: <path d="M12 6Q10 3 2 4v15q8-1 10 2 2-3 10-2V4q-8-1-10 2v15"/>,
   routes: <><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15" /></>,
   overview: <><rect x="3" y="3" width="7" height="9" rx="1.5" /><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /><rect x="3" y="16" width="7" height="5" rx="1.5" /></>,
   bus: <><rect x="4" y="3" width="16" height="15" rx="3" /><path d="M4 11h16M8 18v3M16 18v3" /><circle cx="8" cy="14.5" r=".8" fill="currentColor" /><circle cx="16" cy="14.5" r=".8" fill="currentColor" /></>,
@@ -351,19 +361,30 @@ export function IconButton({ icon, label, onClick, filled, badge }: { icon: Icon
   return <button type="button" className={`icon-square${filled ? " filled" : ""}`} aria-label={label} title={label} onClick={onClick}><Icon name={icon} />{badge ? <b className="badge">{badge}</b> : null}</button>;
 }
 
-let toastListener: ((message: string) => void) | null = null;
-/** Shows a short confirmation like the app's Toast/Snackbar. */
-export function toast(message: string) { toastListener?.(message); }
+type ToastAction = { label: string; onClick: () => void };
+type Confirmation = { message: string; action?: ToastAction };
+let toastListener: ((item: Confirmation) => void) | null = null;
+
+export function toast(message: string, action?: ToastAction) { toastListener?.({message, action}); }
 
 export function ToastHost() {
-  const [items, setItems] = useState<{ id: number; message: string }[]>([]);
+  const [item, setItem] = useState<Confirmation>();
+  const [hovering, setHovering] = useState(false);
+  const [focused, setFocused] = useState(false);
   useEffect(() => {
-    toastListener = (message) => {
-      const id = Date.now() + Math.random();
-      setItems([{ id, message }]);
-      setTimeout(() => setItems((list) => list.filter((item) => item.id !== id)), 3200);
-    };
+    toastListener = next => { setItem(next); setFocused(false); setHovering(false); };
     return () => { toastListener = null; };
   }, []);
-  return <div className="toast-host" role="status" aria-live="polite">{items.map((item) => <div className="toast" key={item.id}>{item.message}</div>)}</div>;
+  useEffect(() => {
+    if (!item || hovering || focused) return;
+    const timeout = setTimeout(() => setItem(undefined), item.action ? 12000 : 3200);
+    return () => clearTimeout(timeout);
+  }, [item, hovering, focused]);
+  return <div className="toast-host" role="status" aria-live="polite">
+    {item && <div className="toast" onMouseEnter={() => setHovering(true)} onMouseLeave={() => setHovering(false)}
+      onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
+      {item.message}
+      {item.action && <button type="button" onClick={() => { setItem(undefined); item.action?.onClick(); }}>{item.action.label}</button>}
+    </div>}
+  </div>;
 }

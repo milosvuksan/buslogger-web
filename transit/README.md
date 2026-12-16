@@ -350,8 +350,8 @@ python3 transit/catalog.py publish --url http://127.0.0.1:8090
 unset PB_SUPERUSER_TOKEN
 ```
 
-See [the db.losmi.rs deployment runbook](https://github.com/milosvuksan/buslogger/blob/main/docs/TRANSIT-CATALOG-DEPLOYMENT.md)
-and [the next implementation phase](https://github.com/milosvuksan/buslogger/blob/main/docs/STATION-MAPS-AND-ANALYTICS-NEXT.md).
+See [the db.losmi.rs deployment runbook](../docs/TRANSIT-CATALOG-DEPLOYMENT.md)
+and [the next implementation phase](../docs/STATION-MAPS-AND-ANALYTICS-NEXT.md).
 
 Integration tests use a temporary database and localhost server, never production:
 

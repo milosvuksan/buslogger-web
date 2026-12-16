@@ -1,6 +1,6 @@
 # Fleet catalogs and city guides
 
-Visit `/#/cities/novi_sad` or `/#/cities/belgrade` on the web app. Both guides work without an account or network setup. Open a line to see stops and directions. **View map** opens the chosen direction. **Vehicle models** searches model names, operators and body styles. A documented model may have left service. [Sources and scope](https://github.com/milosvuksan/buslogger/blob/main/docs/HUB-SOURCES.md) describe coverage and terminology.
+Visit `/#/cities/novi_sad` or `/#/cities/belgrade` on the web app. Both guides work without an account or network setup. Open a line to see stops and directions. **View map** opens the chosen direction. **Vehicle models** searches model names, operators and body styles. A documented model may have left service. [Sources and scope](HUB-SOURCES.md) describe coverage and terminology.
 
 ### Personal additions
 
@@ -8,7 +8,7 @@ In the log form enter a new model name, then use the personal model action. This
 
 ### Server setup
 
-Back up the database and install the combined hooks and migrations as described in the [rollout guide](https://github.com/milosvuksan/buslogger/blob/main/docs/NETWORK-ROLLOUT.md). Migration `1794009606_fleet.js` seeds the public reference data once without changing journals or personal presets. Maintain it in the PocketBase dashboard using a superuser account. Raw collection access is locked. Each public endpoint returns only the reference data for that network.
+Back up the database and install the combined hooks and migrations as described in the [rollout guide](NETWORK-ROLLOUT.md). Migration `1794009606_fleet.js` seeds the public reference data once without changing journals or personal presets. Maintain it in the PocketBase dashboard using a superuser account. Raw collection access is locked. Each public endpoint returns only the reference data for that network.
 
 | Collection | What to edit |
 | --- | --- |
@@ -31,4 +31,4 @@ Compare `models`, `sizes` and `vehicles` to the intended update. A cross-city re
 
 Keep [reviewed source rows](../scripts/fleet_sources.json) current in this repository. Run `python3 scripts/build_fleet.py` for changes to legacy exact-number mappings and `python3 scripts/build_fleet_catalog.py` to refresh both offline snapshots. The generator preserves an existing migration. After the first release, ship subsequent database changes through new migrations or apply them in the admin dashboard. Test new installations and upgrades separately. Include future seed migrations in the fresh-install parity test.
 
-Run `python3 pocketbase/tests/catalog_smoke.py "$PB" --export-dir .` against the pinned local PocketBase executable. The test compares a fresh database to the offline files, adds a model and a new size, checks that ordinary accounts cannot change the shared catalog and rejects a mistaken cross-city reference. The [browser test](https://github.com/milosvuksan/buslogger/blob/main/docs/NETWORK-ROLLOUT.md) checks direct guide links, exact route directions, inline personal models, offline use and sharing.
+Run `python3 pocketbase/tests/catalog_smoke.py "$PB" --export-dir .` against the pinned local PocketBase executable. The test compares a fresh database to the offline files, adds a model and a new size, checks that ordinary accounts cannot change the shared catalog and rejects a mistaken cross-city reference. The [browser test](NETWORK-ROLLOUT.md) checks direct guide links, exact route directions, inline personal models, offline use and sharing.

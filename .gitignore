@@ -64,7 +64,7 @@ __pycache__/
 *.py[cod]
 *.log
 
-# Native projects belong in FindMyBusApp. Keep the Next.js app/ tree visible.
+# Native projects belong in buslogger-app. Keep the Next.js app/ tree visible.
 /android/
 /ios/
 /iosApp/

@@ -2,7 +2,7 @@
 
 **Your transit logbook, offline maps and community in one browser tab.** Save rides and sightings in Novi Sad and Belgrade. Start with a guest journal or sign in to sync across devices.
 
-This repository contains the **Next.js website, PocketBase backend and transit data tools**. The [Android and iOS apps](https://github.com/milosvuksan/FindMyBusApp) live in a separate repository. You can build and test the website from this checkout alone.
+This repository contains the **Next.js website, PocketBase backend and transit data tools**. The [Android and iOS apps](https://github.com/milosvuksan/buslogger-app) live in a separate repository. You can build and test the website from this checkout alone.
 
 [Quick start](#quick-start) · [Design preview](#design-preview) · [Log details](#log-details) · [Stats](#time-on-board) · [Backend](#backend-and-release)
 
@@ -20,8 +20,8 @@ This repository contains the **Next.js website, PocketBase backend and transit d
 Use Node.js 22.13 or newer and pnpm 11.19.0 as specified in [package.json](package.json). Run the Next.js commands from the repository root.
 
 ```sh
-git clone https://github.com/milosvuksan/buslogger.git
-cd buslogger
+git clone https://github.com/milosvuksan/buslogger-web.git
+cd buslogger-web
 pnpm install --frozen-lockfile
 pnpm dev
 ```

@@ -2,7 +2,7 @@
 
 Open the [web preview](index.html) or [mobile preview](mobile.html) in a browser. Both also run from disk. Each starts with an independent sample logbook. Reload or choose **Reset preview** to restore the trips.
 
-Use the sun or moon in the header to switch themes. The preview starts in dark mode and remembers the preference when browser storage is available. The wordmark, page rules and dark palette follow the existing [web theme](../app/globals.css) and [mobile title treatment](https://github.com/milosvuksan/FindMyBusApp/blob/main/app/src/main/java/com/losmi/findmybus/ui/components/Telemetry.kt).
+Use the sun or moon in the header to switch themes. The preview starts in dark mode and remembers the preference when browser storage is available. The wordmark, page rules and dark palette follow the existing [web theme](../app/globals.css) and [mobile title treatment](https://github.com/milosvuksan/buslogger-app/blob/main/app/src/main/java/com/losmi/findmybus/ui/components/Telemetry.kt).
 
 [Dark comparison](preview.png) • [Light comparison](preview-light.png)
 

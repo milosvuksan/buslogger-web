@@ -1,0 +1,10 @@
+# Run from the repository root with: gitleaks git --redact
+[extend]
+useDefault = true
+
+# Short, low-entropy provider keys can pass the generic secret detector.
+[[rules]]
+id = "hardcoded-provider-key"
+description = "API key literal in source or local configuration"
+regex = '''(?i)\b(?:[a-z0-9]+[_-])?api[_-]?key\b["']?\s*(?:[:=]|to\b)\s*["']?([a-z0-9_./+=-]{16,})'''
+secretGroup = 1

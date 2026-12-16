@@ -13,6 +13,16 @@
 *.keystore
 *.mobileprovision
 *.cer
+.envrc
+.netrc
+.aws/
+*.sql.gz
+*.dump
+*.har
+secrets.json
+service-account*.json
+.npmrc.local
+*.bak
 
 # Package managers
 node_modules/

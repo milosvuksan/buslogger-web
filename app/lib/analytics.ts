@@ -345,6 +345,33 @@ function addGroup(groups: Map<string, RideTotals>, label: string, span: number |
   groups.set(label, row);
 }
 
+/** The weekly chart counts all logs. Only confirmed ride spans contribute time. */
+export function overviewActivity(entries: JournalEntry[], today = todayIso()) {
+  const activity = buildDailyActivity(entries, 7, today);
+  const end = dayNumber(today)!;
+  const totals = { rides: 0, timed: 0, seconds: 0 };
+  const counts = new Map<string, {entry: JournalEntry; count: number}>();
+  for (const entry of entries) {
+    const day = dayNumber(entry.dateOfSighting);
+    if (day === null || day > end) continue;
+    if (day >= end - 6 && entry.entryKind === "ride" && entry.dateOfSighting.length === 10) {
+      addRide(totals, rideSeconds(clockSeconds(entry.timeOfSighting), clockSeconds(entry.exitTime), entry.exitNextDay === true));
+    }
+    const key = lineKey(entry).toUpperCase();
+    if (!key) continue;
+    const row = counts.get(key);
+    if (row) row.count++;
+    else counts.set(key, {entry, count: 1});
+  }
+  const lines = [...counts.values()].sort((a, b) => b.count - a.count ||
+    lineKey(a.entry).localeCompare(lineKey(b.entry), "en", {numeric: true})).slice(0, 3);
+  return {
+    activity, lines, total: activity.reduce((sum, day) => sum + day.value, 0),
+    duration: totals.timed ? durationText(totals.seconds) : "—",
+    coverage: totals.timed + " of " + totals.rides + " rides timed",
+  };
+}
+
 /** Calendar periods use the local boarding date, including the whole of a confirmed overnight ride. */
 export function buildRidePeriods(entries: JournalEntry[], today = todayIso()) {
   const day = dayNumber(today)!;

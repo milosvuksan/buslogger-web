@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import { buildDailyActivity, buildHomeStats, buildRidePeriods, dayNumber, durationLabel, inDateRange, percent, todayIso, weekdayOf } from "../lib/analytics";
+import { buildHomeStats, dayNumber, durationLabel, overviewActivity, percent, todayIso, weekdayOf } from "../lib/analytics";
 import { cityName, lineKey, NS } from "../lib/identity";
 import { modeLabel } from "../lib/fleet.js";
 import { kindLabels, sightingSortKey } from "../lib/store";
@@ -111,15 +111,14 @@ function RecentEntry({entry:e, today, onClick}: {entry:JournalEntry;today:string
   </button>;
 }
 
-function Week({rides, today, onOpenStats}:{rides:JournalEntry[];today:string;onOpenStats:()=>void}) {
-  const activity = buildDailyActivity(rides,7,today);
-  const peak = Math.max(1,...activity.map(day => day.value));
-  const totals = buildRidePeriods(rides.filter(e => inDateRange(e,"D7",today)), today).periods.find(p => p.label==="All time")!;
+function Week({week, onOpenStats}: {week: ReturnType<typeof overviewActivity>; onOpenStats: () => void}) {
+  const {activity, total, duration, coverage} = week;
+  const peak = Math.max(1, ...activity.map(day => day.value));
   return <section className="dash-panel">
     <div className="dash-heading"><h2>Last 7 days</h2><button type="button" className="dash-link" onClick={onOpenStats}>Stats <Icon name="right" size={16}/></button></div>
     <div className="dash-totals">
-      <div><strong>{totals.rides}</strong>Rides</div>
-      <div title={totals.coverage}><strong>{totals.duration}</strong>On board</div>
+      <div><strong>{total}</strong>Entries</div>
+      <div title={coverage}><strong>{duration}</strong>Time on board</div>
     </div>
     <div className="dash-chart">{activity.map(({label,value}) => <div key={label} title={label}>
       <b>{value}</b><span style={{height: 2 + value / peak * 68}}/>{weekdayOf(dayNumber(label)!)}
@@ -131,19 +130,10 @@ export default function Overview({ logger, onLog, onCreateJournal, onRepeat, onO
   const [editing, setEditing] = useState<OpenLog>();
   const today = todayIso();
   const entries = logger.allEntries;
-  const {done, commutes, rides, lines, stats} = useMemo(() => {
+  const {done, commutes, week, stats} = useMemo(() => {
     const done = logger.journals.flatMap(j => j.entries.filter(e => !e.isOpen).map(entry => ({journalId:j.id,entry})))
       .sort((a,b) => sightingSortKey(b.entry).localeCompare(sightingSortKey(a.entry)));
-    const rides = entries.filter(e => e.entryKind === "ride" && e.dateOfSighting <= today && dayNumber(e.dateOfSighting) !== null);
-    const counts = new Map<string,{entry:JournalEntry;count:number}>();
-    for (const entry of rides) {
-      const key = lineKey(entry).toUpperCase();
-      if (!key) continue;
-      const row = counts.get(key);
-      if (row) row.count++;
-      else counts.set(key,{entry,count:1});
-    }
-    return {done, commutes:commuteOptions(done), rides, lines:[...counts.values()].sort((a,b)=>b.count-a.count).slice(0,3), stats:buildHomeStats(entries)};
+    return {done, commutes: commuteOptions(done), week: overviewActivity(entries, today), stats: buildHomeStats(entries)};
   }, [logger.journals, entries, today]);
   const hasOpenLog = logger.journals.some(j => j.entries.some(e => e.isOpen));
   const journals = logger.journals.length;
@@ -179,13 +169,13 @@ export default function Overview({ logger, onLog, onCreateJournal, onRepeat, onO
         </section>}
       </div>
       <aside className="dash-stack">
-        <Week rides={rides} today={today} onOpenStats={onOpenStats}/>
+        <Week week={week} onOpenStats={onOpenStats}/>
         <section className="dash-panel">
-          <div className="dash-heading"><h2>Top lines</h2></div>
-          {lines.map(({entry,count}) => <div className="dash-rank" key={entry.id}>
-            <LineBadge entry={entry}/><strong>{entry.lineTitle || cityName(entry.networkId || NS)}</strong><span>{count} {count===1?"ride":"rides"}</span>
+          <div className="dash-heading"><h2>Top lines</h2><small className="muted">All time</small></div>
+          {week.lines.map(({entry,count}) => <div className="dash-rank" key={entry.id}>
+            <LineBadge entry={entry}/><strong>{entry.lineTitle || cityName(entry.networkId || NS)}</strong><span>{count} {count===1?"entry":"entries"}</span>
           </div>)}
-          {!lines.length && <p className="dash-empty">Log a ride with a line to see your rankings.</p>}
+          {!week.lines.length && <p className="dash-empty">Add a line to an entry to see your rankings.</p>}
         </section>
       </aside>
     </div>}

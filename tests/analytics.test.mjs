@@ -1,8 +1,33 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildDailyActivity, groupEntries, inDateRange } from "../app/lib/analytics.ts";
+import { buildDailyActivity, groupEntries, inDateRange, overviewActivity } from "../app/lib/analytics.ts";
 import { DatabaseSync } from "node:sqlite";
 import { community, profile } from "../pocketbase/pb_hooks/lib/findmybus_web.js";
+
+test("a week of unclassified entries counts on the dashboard without inventing rides", () => {
+  const logs = ["10", "11", "12", "15"].map((day, i) => ({
+    dateOfSighting: "2026-12-" + day, lineNumber: i % 2 ? "4A" : "4a",
+    entryKind: i % 2 ? "unknown" : undefined, timeOfSighting: "08:00", exitTime: "08:20",
+  }));
+  const {activity, total, lines, duration} = overviewActivity(logs, "2026-12-16");
+  assert.deepEqual(activity.map(p => p.value), [1, 1, 1, 0, 0, 1, 0]);
+  assert.equal(total, 4);
+  assert.equal(lines[0].count, 4);
+  assert.equal(duration, "—");
+});
+
+test("weekly time only counts confirmed rides, top lines span all dates and separate networks", () => {
+  const log = {lineNumber: "4", dateOfSighting: "2026-12-10", timeOfSighting: "23:55", exitTime: "00:10", exitNextDay: true, entryKind: "ride"};
+  const result = overviewActivity([
+    log, {...log, entryKind: "sighting"}, {...log, entryKind: "unknown"},
+    {...log, dateOfSighting: "2026-12-09"}, {...log, dateOfSighting: "2026-12-17"},
+    {...log, dateOfSighting: "invalid"}, {...log, networkId: "belgrade", exitNextDay: false},
+    {...log, lineNumber: "", exitTime: "", isOpen: true, dateOfSighting: "2026-12-16"},
+  ], "2026-12-16");
+  assert.equal(result.duration, "15m");
+  assert.equal(result.total, 5);
+  assert.deepEqual(result.lines.map(row => row.count), [4, 1]);
+});
 
 test("ride ranges agree with the daily chart across leap day", () => {
   const today = "2024-03-01";

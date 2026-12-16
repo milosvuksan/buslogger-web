@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bus Logger · Mobile preview</title>
+  <script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+body{display:grid;place-items:center;min-height:100dvh;background:var(--frame)}
+iframe{display:block;width:390px;height:min(844px,calc(100dvh - 98px));border:0;border-radius:30px;box-shadow:0 0 0 7px var(--rim),0 22px 60px #1b40662c}
+footer{margin:20px auto 0;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+@media(max-width:530px){iframe{height:100dvh;width:100%;border-radius:0;box-shadow:none}section{width:100%}footer{display:none}}
+</style>
+</head>
+<body>
+<section><iframe title="Bus Logger phone" src="index.html"></iframe>
+<footer><strong>Mobile preview</strong><a href="index.html" target="_blank" rel="noopener">Open fresh web preview</a></footer></section>
+</body>
+</html>

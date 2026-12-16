@@ -1,0 +1,103 @@
+.insights,.patterns,.comparisons,.measures,.breakdowns{display:grid;gap:22px}
+.insights{grid-template-columns:minmax(0,1fr)}
+.patterns{grid-template-columns:minmax(0,1fr) minmax(315px,.6fr);align-items:start}
+.patterns .frequent{grid-column:2;grid-row:1}
+.comparisons{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.insights .panel{overflow-wrap:anywhere}
+.insights .segment button{padding-inline:13px}
+.insights small{color:var(--slate)}
+.insights p{font-size:14px;line-height:1.55;padding-bottom:18px}
+.insights h3{font-size:16px;margin-bottom:12px}
+.insights details{padding:6px 0;gap:8px}
+.insights .rank{padding-block:10px}
+.insights .rank>span:last-child,.frequent>div>span{white-space:nowrap;font-size:14px;color:var(--slate)}
+.insights .rank>div{min-width:0}
+.vehicle-records>div,.frequent>div:not(.heading){border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:66px;padding:6px 0}
+.vehicle-records small,.frequent small{margin:0 0 4px}
+.vehicle-records strong,.frequent strong{display:flex;align-items:center;gap:9px;font-size:16px}
+.frequent .plate{min-height:24px;font-size:13px;min-width:34px;border-radius:6px}
+.activity .bars,.heat{overflow:auto;scrollbar-width:thin}
+.activity .chart{min-height:177px;margin:9px 0 3px;gap:4px;width:100%;padding-inline:1px}
+.activity .chart div{min-width:28px}
+.activity .chart.Month div{min-width:31px}
+.activity .chart.Month em{font-style:normal;text-align:center;line-height:1.3}
+.activity .chart.Hour div{white-space:nowrap}
+.activity .chart.Hour div span{font-size:11px}
+.activity .chart.Hour div{min-width:19px}
+.activity .chart div b{width:min(75%,48px);background:var(--bar)}
+.activity .chart .high b,.activity .chart div:hover b{background:var(--blue)}
+.activity .chart .high span{color:var(--blue)}
+.activity>small,.stops>small{margin:9px 0 17px}
+.heat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,272px),1fr))}
+.heat table{width:100%;font-size:11px;margin-bottom:12px;color:var(--ink)}
+.heat th{color:var(--slate);font-weight:500;background:var(--surface)}
+.heat tbody th{width:32px}
+.heat td{min-width:15px;height:21px;text-align:center;border-radius:3px;background:color-mix(in srgb,var(--blue) var(--level),var(--soft))}
+.measures{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));padding:10px 0 23px}
+.measures>div{font-size:14px;color:var(--slate)}
+.measures strong{display:block;font-size:23px;color:var(--ink);letter-spacing:-.8px;margin-bottom:5px}
+.breakdowns{grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:24px 36px;margin:10px 0}
+.breakdowns>div>div{font-size:14px;display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--rule);padding:9px 0;color:var(--slate)}
+.breakdowns b{color:var(--ink)}
+#stats-period{display:none}
+@media(max-width:970px){
+  .insights,.patterns,.comparisons{gap:15px}
+  .insights .segment button,.periods .segment button{padding-inline:9px;font-size:13px}
+  .activity .heading{flex-wrap:wrap;padding-block:14px}
+}
+@media(max-width:790px){
+  .patterns,.comparisons{grid-template-columns:minmax(0,1fr)}
+  .patterns .frequent{grid-column:auto}
+  .measures{grid-template-columns:1fr 1fr}
+  .vehicle-records>div,.frequent>div:not(.heading){min-height:58px}
+  .frequent>div>span{font-size:13px}
+  .insights .stat-grid{grid-template-columns:1fr 1fr;row-gap:18px;padding-block:18px}
+  .insights .stat-grid>div:nth-child(3){padding-left:0;border:0}
+  .insights .stat-grid>div:nth-child(even){padding-left:14px}
+  .toolbar.periods .segment:has(button){display:none}
+  #stats-period{display:block;flex:1}
+}
+@media(max-width:460px){
+  .insights .segment button{flex:1;padding-inline:6px}
+  .insights .switch .segment,.activity .segment{width:100%}
+  .insights h2{font-size:18px}
+  .activity .heading{display:grid;grid-template-columns:minmax(0,1fr)}
+  .insights .stat-grid strong{font-size:22px}
+  .activity .chart div b{width:75%}
+}
+@media(max-width:374px){
+  .insights .segment button{font-size:12px;padding-inline:4px}
+  .insights .stat-grid strong{font-size:20px}
+  .insights .stat-grid>div,.measures>div{font-size:13px}
+  .insights h2{font-size:17px}
+  .activity .chart.Month div{min-width:26px;font-size:11px}
+}
+.insights details[open]{display:block}
+.heat th,.heat td{white-space:nowrap}
+.heat th:first-child{text-align:left;padding-right:5px}
+.heat,.bars{overscroll-behavior-inline:contain}
+.insights .activity details summary{justify-content:space-between}
+@media(max-width:460px){
+  .activity .chart.Hour{gap:1px}
+  .activity .chart.Hour div{min-width:0;font-size:10px}
+  .activity .chart.Hour div:nth-child(even){color:transparent}
+  .activity .chart.Hour div span{font-size:10px}
+}
+.vehicle-records{margin:0 0 20px}
+.vehicle-records>div>span{color:var(--slate);font-size:14px}
+.rankings .rank small{font-size:12px}
+.rankings .rank>span:last-child small{justify-content:end}
+@media(max-width:374px){
+  .activity .chart.Hour div span{font-size:9px}
+  .heat td{min-width:14px}
+}
+.rankings button.rank{width:100%;justify-content:start;font-weight:400;gap:10px}
+.rankings button.rank:hover strong,.rankings button.rank:hover svg{color:var(--blue)}
+.rankings button.rank>svg:last-child{color:var(--blue)}
+.rankings .rank-name{min-width:0}
+.rankings .rank-value{white-space:nowrap;margin-left:auto;text-align:right}
+.rankings .rank-value small{justify-content:end}
+@media(max-width:374px){
+  .rankings button.rank{gap:7px}
+  .rankings .rank small{font-size:11px}
+}

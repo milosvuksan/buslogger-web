@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Bus Logger · Design preview</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stations.css">
+  <link rel="stylesheet" href="stats.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header id="header"></header>
+  <main id="content" tabindex="-1"></main>
+  <nav id="dock" aria-label="Mobile"></nav>
+  <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+  <dialog id="picker" aria-labelledby="picker-title"></dialog>
+  <dialog id="transfer" aria-labelledby="transfer-title"></dialog>
+  <dialog id="remove" aria-labelledby="remove-title" aria-describedby="remove-summary">
+    <div class="modal-body">
+      <h2 id="remove-title"></h2>
+      <p id="remove-summary"></p>
+    </div>
+    <div class="modal-actions">
+      <button data-act="keep-entry" autofocus>Cancel</button>
+      <button class="primary destructive" id="confirm-remove"></button>
+    </div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <noscript>Enable JavaScript to try the interactive Bus Logger prototype.</noscript>
+  <script src="assets/icons.js"></script>
+  <script src="assets/network.js"></script>
+  <script src="sample.js"></script>
+  <script src="stations.js"></script>
+  <script src="stats.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

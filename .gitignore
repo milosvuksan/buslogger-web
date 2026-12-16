@@ -1,43 +1,59 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Local settings and secrets
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example
+*.pem
+*.key
+*.p12
+*.pfx
 
-# dependencies
-/node_modules
-/.pnp
+# Package managers
+node_modules/
+.pnpm-store/
 .pnp.*
 .yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+!.yarn/patches/
+!.yarn/plugins/
+!.yarn/releases/
+!.yarn/versions/
 
-# testing
-/coverage
-
-# next.js
+# Next.js and deployment output
 /.next/
 /.vinext/
 /out/
-
-# misc
-.DS_Store
-*.pem
-.openai
-.claude
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-!.env.example
-
-# vercel
-.vercel
-
 /dist/
+/build/
+/.vercel/
 /.wrangler/
 /outputs/
 /work/
+next-env.d.ts
+*.tsbuildinfo
+
+# PocketBase keeps runtime state outside source control
+/pocketbase/pocketbase
+/pocketbase/pocketbase.exe
+pb_data/
+/pocketbase/backups/
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+
+# Local tests and transit build caches
+coverage/
+playwright-report/
+test-results/
+__pycache__/
+*.py[cod]
+/transit/belgrade/sources/*.zip
+*.log
+
+# Workstation files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp

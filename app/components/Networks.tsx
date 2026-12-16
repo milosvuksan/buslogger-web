@@ -12,9 +12,9 @@ import { exportJournal } from "./Rides";
 const choices = [{ cities:[NS], label:"Novi Sad" }, { cities:[BG], label:"Belgrade" }, { cities:[NS,BG], label:"Both cities" }];
 
 const detailChoices = [
-  ["minimum", "Minimum", "Line, make or model and vehicle size."],
-  ["recommended", "Recommended", "Add the garage number for vehicle history and suggestions."],
-  ["detailed", "Detailed", "Expand both times and exit station by default."],
+  ["minimum", "Minimum", "Line, make or model, and vehicle size."],
+  ["recommended", "Recommended", "Add the garage number and boarding stop."],
+  ["detailed", "Detailed", "Also show boarding and exit times and the exit stop."],
 ] as const;
 
 export function LogDetails({ value, onChange, disabled }: {
@@ -23,7 +23,7 @@ export function LogDetails({ value, onChange, disabled }: {
   const name = useId();
   return <fieldset className="log-details" disabled={disabled}>
     <legend>Log details</legend>
-    <p className="muted small">All levels start at the current time and suggest boarding stations.</p>
+    <p className="muted small">Choose what appears first. You can expand any entry to add more details.</p>
     {detailChoices.map(([level, label, hint]) => <label key={level}>
       <input type="radio" name={name} value={level} checked={level === value}
         aria-label={label} aria-describedby={name + level} onChange={() => onChange(level)} />

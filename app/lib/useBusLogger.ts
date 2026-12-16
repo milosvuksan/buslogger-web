@@ -6,6 +6,7 @@ import { useMemo, useSyncExternalStore } from "react";
 import { cloud } from "./cloud";
 import { DEFAULT_LINES, DEFAULT_MODELS } from "./defaults";
 import { classifyEntries, decodeJournalImport, journalStore, mergeJournals, newId } from "./store";
+import { canTransfer } from "./transfer";
 import type { EntryKind, Journal, JournalEntry, LineOption, Settings } from "./types";
 
 const serverCloud = { session: null, state: { kind: "disabled" as const } };
@@ -131,9 +132,22 @@ export function useBusLogger() {
         saveJournals(current.map((j) => j === journal ? updated : j));
         return updated.entries.filter((e, i) => e !== journal.entries[i]).length;
       }),
-      addEntry: (journalId: string, entry: Omit<JournalEntry, "id">) => edit((current) => {
+      addEntry: (journalId: string, entry: Omit<JournalEntry, "id">, transferFrom?: JournalEntry) => edit((current) => {
         const target = requireJournal(current, journalId);
-        saveJournals(current.map((j) => j === target ? { ...j, entries: [...j.entries, { ...entry, id: newId() }] } : j));
+        const previous = transferFrom && requireEntry(current, transferFrom);
+        if (transferFrom && !canTransfer(transferFrom, entry)) {
+          throw new Error("Check the boarding times before transferring.");
+        }
+        // One local write, even when the two legs belong to different collections.
+        const next = { ...entry, id: newId() };
+        saveJournals(current.map(j => {
+          if (j !== target && j !== previous) return j;
+          const entries = j.entries.map(e => e.id === transferFrom?.id
+            ? { ...e, isOpen: false, exitTime: entry.timeOfSighting, exitNextDay: false }
+            : e);
+          if (j === target) entries.push(next);
+          return { ...j, entries };
+        }));
         if (!journalStore.loadSettings(ns)?.defaultJournalId) saveSettings({ defaultJournalId: journalId });
       }),
       entryRevision(entryId: string) { return journalStore.entryRevision(ns, entryId); },
@@ -148,8 +162,16 @@ export function useBusLogger() {
         }), { [entry.id]: baseRevision });
       }),
       deleteEntry: (original: JournalEntry) => edit((current) => {
-        requireEntry(current, original);
-        saveJournals(current.map((j) => ({ ...j, entries: j.entries.filter((e) => e.id !== original.id) })));
+        const owner = requireEntry(current, original);
+        saveJournals(current.map(j => j === owner ? { ...j, entries: j.entries.filter(e => e.id !== original.id) } : j));
+        // Undo under the same account lock. Restore only this row and keep any newer changes.
+        return () => edit(latest => {
+          const target = requireJournal(latest, owner.id);
+          if (latest.some(j => j.entries.some(e => e.id === original.id))) {
+            throw new Error("This entry already exists. Check the logbook.");
+          }
+          saveJournals(latest.map(j => j === target ? { ...j, entries: [...j.entries, original] } : j));
+        });
       }),
       setDefaultJournal: (journalId: string) => edit((current) => {
         requireJournal(current, journalId);

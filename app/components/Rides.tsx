@@ -1,6 +1,6 @@
 "use client";
 
-import { ChangeEvent, useMemo, useState } from "react";
+import { ChangeEvent, useEffect, useMemo, useState } from "react";
 import { modeLabel } from "../lib/fleet.js";
 import { groupKey,vehicleLabel,cityName,lineKey } from "../lib/identity";
 import { modelOf, groupEntries, inDateRange, LogbookRange, LogbookSort, RANGES, SORT_LABELS } from "../lib/analytics";
@@ -9,6 +9,7 @@ import { stationSearchText, stationSummary } from "../lib/transit";
 import type { BusLogger } from "../lib/useBusLogger";
 import type { EntryKind, Journal, JournalEntry } from "../lib/types";
 import RideDialog from "./RideDialog";
+import { LineBadge } from "./OpenLogs";
 import { BusLogo, EmptyState, Eyebrow, Icon, IconButton, KeyValueRow, Menu, Modal, Panel, Pill, PillRow, ScreenHeader, SectionLabel, Tag, toast, unnumberedTitle, useShowMore } from "./ui";
 
 type Filters = { search: string; lines: string[]; models: string[]; sizes: string[] };
@@ -21,6 +22,7 @@ type Props = {
   garage: string | null;
   onOpenBus: (garage: string | null, replace?: boolean) => void;
   onLog: (journalId: string, garage?: string) => void;
+  onFilterKindChange?: (isSighting: boolean) => void;
   onCreateJournal: () => void;
 };
 
@@ -36,7 +38,7 @@ export function exportJournal(journal: Journal) {
 }
 
 /** JournalScreen.kt: rides grouped by vehicle inside the selected collection. */
-export default function Rides({ logger, journalId, onSelectJournal, garage, onOpenBus, onLog, onCreateJournal }: Props) {
+export default function Rides({ logger, journalId, onSelectJournal, garage, onOpenBus, onLog, onFilterKindChange, onCreateJournal }: Props) {
   const journals = logger.journals;
   const selected = journals.find((j) => j.id === journalId) ?? journals.find((j) => j.id === logger.defaultJournalId) ?? journals[0];
   const full = logger.fullJournals.find(j => j.id === selected?.id);
@@ -52,6 +54,10 @@ export default function Rides({ logger, journalId, onSelectJournal, garage, onOp
   const [sort, setSort] = useState<LogbookSort>("GARAGE_ASC");
   const [oldest, setOldest] = useState(false);
   const [kind, setKind] = useState<EntryKind | "all">("all");
+  useEffect(() => {
+    onFilterKindChange?.(kind === "sighting");
+    return () => onFilterKindChange?.(false);
+  }, [kind, onFilterKindChange]);
   const [review, setReview] = useState<Journal | null>(null);
   const [range, setRange] = useState<LogbookRange>("ALL");
   const [dialog, setDialog] = useState<"filters" | "export" | "delete" | "merge" | "rename" | null>(null);
@@ -113,7 +119,6 @@ export default function Rides({ logger, journalId, onSelectJournal, garage, onOp
         { label: "Merge into…", icon: "merge", onSelect: () => setDialog("merge"), disabled: journals.length < 2 },
         { label: "Delete collection", icon: "trash", onSelect: () => setDialog("delete"), danger: true },
       ]} />
-      <IconButton icon="plus" label="Log a ride" filled onClick={() => selected && onLog(selected.id)} />
     </ScreenHeader>
 
     {journals.length > 1 && <label className="collection-picker">Collection
@@ -122,13 +127,21 @@ export default function Rides({ logger, journalId, onSelectJournal, garage, onOp
       </select>
     </label>}
 
-    <div className="segmented-tabs logbook-views" role="group" aria-label="Logbook view">
-      <button type="button" className={byVehicle ? "" : "active"} aria-pressed={!byVehicle} onClick={() => changeView(false)}>Entries</button>
-      <button type="button" className={byVehicle ? "active" : ""} aria-pressed={byVehicle} onClick={() => changeView(true)}>By vehicle</button>
-    </div>
-    <div className="toolbar">
+    <div className="logbook-tools">
+      <div className="segmented-tabs logbook-views" role="group" aria-label="Logbook view">
+        <button type="button" className={byVehicle ? "" : "active"} aria-pressed={!byVehicle} onClick={() => changeView(false)}>Entries</button>
+        <button type="button" className={byVehicle ? "active" : ""} aria-pressed={byVehicle} onClick={() => changeView(true)}>By vehicle</button>
+      </div>
+      <select aria-label="Entry type" value={kind} onChange={e => setKind(e.target.value as EntryKind | "all")}>
+        <option value="all">All entries</option>
+        <option value="ride">Rides</option>
+        <option value="sighting">Sightings</option>
+        <option value="unknown">Unclassified</option>
+      </select>
+      <div className="toolbar">
       <label className="search-field"><Icon name="search" /><span className="sr-only">Search logbook</span><input type="search" value={filters.search} onChange={(e) => setFilters({ ...filters, search: e.target.value })} placeholder="Line, number, stop or model" /></label>
-      <IconButton icon="filter" label="Filters" badge={activeFilters} onClick={() => setDialog("filters")} />
+        <IconButton icon="filter" label="Filters" badge={activeFilters} onClick={() => setDialog("filters")} />
+      </div>
     </div>
     <div className="count-row"><span role="status"><Eyebrow tone="muted">{filtered.length} {filtered.length === 1 ? "entry" : "entries"}{byVehicle && <> · {groups.length} {groups.length === 1 ? "group" : "groups"}</>}</Eyebrow></span>{(activeFilters > 0 || filters.search) && <button type="button" className="text-button" onClick={clear}>Clear ×</button>}</div>
 
@@ -150,7 +163,6 @@ export default function Rides({ logger, journalId, onSelectJournal, garage, onOp
         setRange("ALL"); setKind("all"); setOldest(false); setSort("GARAGE_ASC");
       }}>Reset</button><button type="button" className="button button-primary" onClick={() => setDialog(null)}>Show {filtered.length} entries</button></>}>
     <div className="option-row entry-options">
-      <label className="option-chip"><Eyebrow tone="muted">Type</Eyebrow><select value={kind} onChange={(e) => setKind(e.target.value as EntryKind | "all")}><option value="all">All</option><option value="ride">Rides</option><option value="sighting">Sightings</option><option value="unknown">Unclassified</option></select></label>
       <label className="option-chip"><Eyebrow tone="muted">Sort</Eyebrow>{!byVehicle
         ? <select value={oldest ? "oldest" : "newest"} onChange={e => setOldest(e.target.value === "oldest")}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select>
         : <select value={sort} onChange={(e) => setSort(e.target.value as LogbookSort)}>{(Object.keys(SORT_LABELS) as LogbookSort[]).map((key) => <option key={key} value={key}>{SORT_LABELS[key]}</option>)}</select>}</label>
@@ -195,11 +207,11 @@ function EntryList({ entries, oldest, onEdit }: {
       const facts = [cityName(e.networkId || "novi_sad"),modeLabel(e.mode || "bus"),kindLabels[e.entryKind ?? "unknown"],
         e.operatorId,e.busModel,e.busSize,e.serviceNumber && `Service ${e.serviceNumber}`].filter(Boolean).join(" · ");
       return <button type="button" key={e.id} className="history-row" onClick={() => onEdit(e)}>
+        <LineBadge entry={e}/>
         <span className="entry-summary">
-          <span className="sr-only">Edit entry · </span>
-          <strong>{line || vehicle || unnumberedTitle(e)}{line && vehicle && <Tag>{vehicle}</Tag>}</strong>
-          <span>{facts}</span>
-          {stations && <span>{stations}</span>}
+          <span className="sr-only">Edit {kindLabels[e.entryKind ?? "unknown"]} · {line}</span>
+          <strong>{stations || e.lineTitle || line || vehicle || unnumberedTitle(e)}{e.isOpen && <Tag>Open</Tag>}</strong>
+          <span>{vehicle && "#" + vehicle + " · "}{facts}</span>
         </span>
         <span className="entry-date mono">
           <span>{e.dateOfSighting}</span>

@@ -3,7 +3,7 @@
 import { FormEvent, useMemo, useState } from "react";
 import { durationLabel, sanitizeGarageNumber, todayIso } from "../lib/analytics";
 import type { BusLogger } from "../lib/useBusLogger";
-import { canKeepOpen, currentRideTime, earlierExit, normalizeRideTime, vehicleHistory } from "../lib/store";
+import { canKeepOpen, currentRideTime, earlierExit, normalizeRideTime, sightingSortKey, vehicleHistory } from "../lib/store";
 import StationField from "./StationField";
 import type { EntryKind, JournalEntry, RideStationSelection } from "../lib/types";
 import belgrade from "../../public/network/belgrade/lines.json";
@@ -13,9 +13,20 @@ import { fleetVehicle, vehicleSuggestions, modelOptions } from "../lib/fleet-cat
 import { DEFAULT_MODELS } from "../lib/defaults";
 import { modes } from "../lib/networks";
 import type { LineOption } from "../lib/types";
-import { Modal, toast, unnumberedTitle } from "./ui";
+import { Icon, Modal, toast, unnumberedTitle } from "./ui";
+import { canTransfer } from "../lib/transfer";
+import "./ride-editor.css";
 
-export type RidePrefill = { busSize?:string; busModel?:string; networkId?:string; mode?:string; operatorId?:string; routeId?:string; garageNumber?: string; lineNumber?: string; lineTitle?: string; boardingStation?: RideStationSelection };
+type Draft = Omit<JournalEntry, "id">;
+type Transfer = { draft: Draft; active: JournalEntry[]; previous: JournalEntry };
+
+function legTitle(ride: Draft) {
+  return [ride.lineNumber && (ride.mode === "bg_voz" ? ride.lineNumber : "Line " + ride.lineNumber),
+    ride.garageNumber && "#" + ride.garageNumber, cityName(ride.networkId || NS), ride.timeOfSighting]
+    .filter(Boolean).join(" · ");
+}
+
+export type RidePrefill = { entryKind?: "sighting"; busSize?:string; busModel?:string; networkId?:string; mode?:string; operatorId?:string; routeId?:string; garageNumber?: string; lineNumber?: string; lineTitle?: string; boardingStation?: RideStationSelection };
 
 type Props = {
   prefill?: RidePrefill;
@@ -51,7 +62,7 @@ export default function RideDialog({ logger, journalId: initialJournal, entry, i
   const [lineTitle, setLineTitle] = useState(entry?.lineTitle ?? prefill?.lineTitle ?? "");
   const [titleEdited, setTitleEdited] = useState(() => Boolean(entry?.lineTitle &&
     !lineOptions.some((o) => o.number.toLowerCase() === entry.lineNumber.toLowerCase() && o.title === entry.lineTitle)));
-  const [entryKind, setKind] = useState<EntryKind>(entry ? entry.entryKind ?? "unknown" : "ride");
+  const [entryKind, setKind] = useState<EntryKind>(entry ? entry.entryKind ?? "unknown" : prefill?.entryKind ?? "ride");
   const [saving, setSaving] = useState(false);
   // Undefined means untouched. A deliberate blank remains blank even when the garage number changes.
   const [manualModel, setModel] = useState<string | undefined>(entry?.busModel ?? prefill?.busModel);
@@ -95,9 +106,11 @@ export default function RideDialog({ logger, journalId: initialJournal, entry, i
   const invalidTimes = normalizeRideTime(timeOfSighting) === null || normalizeRideTime(exitTime) === null;
   const reversed = boardingStation?.routeVariantId && boardingStation.routeVariantId === exitStation?.routeVariantId && boardingStation.catalogVersion === exitStation.catalogVersion && boardingStation.sequence != null && exitStation.sequence != null && exitStation.sequence < boardingStation.sequence;
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [transfer, setTransfer] = useState<Transfer>();
+  const savedKind = entry?.entryKind === "sighting" ? "sighting" : entry?.entryKind === "ride" ? "ride" : "entry";
   const editing = entry !== undefined;
   const [showGarage] = useState(() => detail !== "minimum" || Boolean(garageNumber.trim()));
-  const [showExtras, setShowExtras] = useState(() => Boolean(service || operator || lineTitle));
+  const [showExtras, setShowExtras] = useState(() => Boolean(service || operator || (entry && lineTitle)));
   const [showJourney, setShowJourney] = useState(() => detail === "detailed" ||
     Boolean(entry && (timeOfSighting || exitTime || exitNextDay || boardingStation || exitStation)));
   const openEligible = (entry ? !!entry.isOpen : dateOfSighting === startedToday) &&
@@ -131,12 +144,11 @@ export default function RideDialog({ logger, journalId: initialJournal, entry, i
     if (match && !lineNumber) setLine(match.number);
   }
 
-  async function submit(event: FormEvent) {
+  function submit(event: FormEvent) {
     event.preventDefault();
     if (cannotSave) return;
-    setSaving(true);
     const match = lineOptions.find(l => l.number.toUpperCase() === lineNumber.trim().toUpperCase());
-    const value = {
+    const value: Draft = {
       networkId,mode,operatorId,vehicleId:record?.vehicleId || (entry && entry.networkId === networkId && entry.mode === mode &&
         entry.garageNumber === garageNumber && entry.operatorId === operatorId ? entry.vehicleId || "" : ""),
       serviceNumber:rail ? service.trim() : "", routeId:(prefill?.networkId === networkId && prefill?.mode === mode && prefill?.lineNumber === lineNumber && prefill.routeId) || (entry?.networkId === networkId && entry.mode === mode && entry.lineNumber === lineNumber && entry.routeId) || match?.routeId || "",
@@ -149,22 +161,89 @@ export default function RideDialog({ logger, journalId: initialJournal, entry, i
       ...(entry?.boardingStation !== undefined || boardingTouched || !editing ? { boardingStation } : {}),
       ...(entry?.exitStation !== undefined || exitTouched || !editing ? { exitStation } : {}),
     };
+    if (!editing && value.isOpen) {
+      const active = allEntries.filter(e => e.isOpen).sort((a,b) => sightingSortKey(b).localeCompare(sightingSortKey(a)));
+      if (active.length) {
+        setTransfer({ draft: value, active, previous: active[0] });
+        return;
+      }
+    }
+    void save(value);
+  }
+
+  async function save(value: Draft, previous?: JournalEntry) {
+    if (saving) return;
+    setSaving(true);
     try {
       if (editing) {
         await logger.updateEntry(journalId, { ...value, id: entry.id }, entry, baseRevision);
         const target = groupKey({...value, id:entry.id});
         if (journalId !== initialJournal || target !== groupKey(entry)) onMoved?.(journalId, target);
         toast("Entry updated");
+      } else {
+        await logger.addEntry(journalId, value, previous);
+        toast(previous ? "Transferred at " + value.timeOfSighting :
+          value.isOpen ? "Log open · Close it when you get off" : rail ? "BG Voz logged" :
+          value.garageNumber ? "Vehicle " + value.garageNumber + " logged" : "Line " + value.lineNumber + " logged");
       }
-      else { await logger.addEntry(journalId, value); toast(isOpen ? "Log open · Close it when you get off" : rail ? "BG Voz logged" : garageNumber.trim() ? `Vehicle ${garageNumber.trim()} logged` : `Line ${lineNumber.trim()} logged`); }
       onClose();
-    } catch (reason) { setSaving(false); setError(reason instanceof Error ? reason.message : "Could not save this ride."); }
+    } catch (reason) {
+      setTransfer(undefined);
+      setSaving(false);
+      setError(reason instanceof Error ? reason.message : "Could not save this entry.");
+    }
+  }
+
+  if (transfer) {
+    const { active, previous, draft } = transfer;
+    const eligible = canTransfer(previous, draft);
+    const back = () => { if (!saving) setTransfer(undefined); };
+    return <Modal title="Transfer to a new ride?" onClose={back}
+      footer={<button type="button" className="button button-ghost" disabled={saving} onClick={back}>Back to entry</button>}>
+      {active.length > 1 && <label>Transfer from
+        <select value={previous.id} disabled={saving} onChange={e => {
+          const selected = active.find(ride => ride.id === e.target.value);
+          if (selected) setTransfer({ ...transfer, previous: selected });
+        }}>{active.map(ride => <option key={ride.id} value={ride.id}>{ride.dateOfSighting} · {legTitle(ride)}</option>)}</select>
+      </label>}
+      <div className="transfer-legs" aria-live="polite">
+        <div><span>Open ride · {previous.dateOfSighting}</span><strong>{legTitle(previous)}</strong></div>
+        <div><span>New ride · {draft.dateOfSighting}</span><strong>{legTitle(draft)}</strong></div>
+        <p>{eligible ? <>Transfer ends the selected ride at {draft.timeOfSighting} without adding an exit stop.
+          {previous.timeOfSighting === draft.timeOfSighting && " Both start together, so the first ride will have no duration."}
+          {active.length > 1 && " Other rides stay open."}</> :
+          previous.dateOfSighting !== draft.dateOfSighting ? "The dates differ. Close the old ride separately to confirm the exit day." :
+          "The new ride starts too early. Change the boarding time or keep the rides open."}</p>
+      </div>
+      <button className="button button-primary" disabled={!eligible || saving} onClick={() => save(draft, previous)}>Transfer</button>
+      <button className="button button-ghost" disabled={saving} onClick={() => save(draft)}>Keep {active.length === 1 ? "both" : "all"} open</button>
+    </Modal>;
   }
 
   if (confirmDelete && entry) {
-    return <Modal eyebrow="Logbook" title="Delete entry" subtitle="Remove this entry from your log." onClose={() => setConfirmDelete(false)}
-      footer={<><button type="button" className="button button-ghost" onClick={() => setConfirmDelete(false)}>Cancel</button><button type="button" className="button button-danger" disabled={saving} onClick={async () => { setSaving(true); try { await logger.deleteEntry(entry); toast("Entry deleted"); onDeleted?.(); onClose(); } catch (e) { setSaving(false); setConfirmDelete(false); setError(e instanceof Error ? e.message : "Could not delete"); } }}>Delete</button></>}>
-      <p className="muted">{entry.garageNumber ? vehicleLabel(entry) : unnumberedTitle(entry)} on {entry.dateOfSighting}. {logger.session ? "The deletion syncs to your other devices." : "This cannot be undone."}</p>
+    const cancel = () => { if (!saving) setConfirmDelete(false); };
+    return <Modal eyebrow="Logbook" title={"Delete " + savedKind + "?"} onClose={cancel}
+      footer={<>
+        <button type="button" className="button button-ghost" disabled={saving} onClick={cancel}>Cancel</button>
+        <button type="button" className="button button-danger" disabled={saving} onClick={async () => {
+          setSaving(true);
+          try {
+            const undo = await logger.deleteEntry(entry);
+            const label = savedKind[0].toUpperCase() + savedKind.slice(1);
+            toast(label + " deleted", { label:"Undo", onClick:() => {
+              void undo().then(() => toast(label + " restored")).catch(e => toast(e.message || "Could not restore the entry."));
+            } });
+            onDeleted?.();
+            onClose();
+          } catch (e) {
+            setSaving(false);
+            setConfirmDelete(false);
+            setError(e instanceof Error ? e.message : "Could not delete");
+          }
+        }}>Delete {savedKind}</button>
+      </>}>
+      <p>{entry.garageNumber ? vehicleLabel(entry) : unnumberedTitle(entry)} on {entry.dateOfSighting}.</p>
+      <p className="muted">This removes the {savedKind} from your logbook and stats.{logger.session && " The deletion syncs to your other devices."}</p>
     </Modal>;
   }
 
@@ -190,14 +269,18 @@ export default function RideDialog({ logger, journalId: initialJournal, entry, i
       </label>
     </div>
   </details>;
-  const boardNearLine = !editing;
+  // Closed details still mount their children. Don't mount the location picker until requested.
+  const boardNearLine = !editing && (detail !== "minimum" || Boolean(prefill?.boardingStation && boardingStation));
   const boardingField = <StationField suggestClosest={!editing} networkId={networkId} transportMode={mode} endpoint={entryKind === "sighting" ? "sighting" : "boarding"} lineNumber={lineNumber}
         preferredVariantId={exitStation?.routeVariantId ?? undefined} value={boardingStation} onChange={(value) => { setBoardingStation(value); setBoardingTouched(true); }} />;
   const journey = <details className="wide ride-journey" open={showJourney} onToggle={e => setShowJourney(e.currentTarget.open)}>
     <summary>{entryKind === "sighting" ? "Sighting time and station" : "Times and stations"}</summary>
     <div className="form-grid">
+      <label className="wide">Date
+        <input type="date" required value={dateOfSighting} max="2100-12-31" onChange={(e) => setDate(e.target.value)} />
+      </label>
       <RideTimeField label={entryKind === "sighting" ? "Sighting time" : "Boarding time"} value={timeOfSighting} onChange={(value) => { setBoardingTime(value); setBoardingTimeTouched(true); if (!earlierExit(value, exitTime)) setExitNextDay(false); }} />
-      {!boardNearLine && boardingField}
+      {!boardNearLine && showJourney && boardingField}
       {(entryKind !== "sighting" || exitTime || exitStation) && <>
       <RideTimeField label="Exit time" value={exitTime} onChange={(value) => { setExitTime(value); setExitTimeTouched(true); if (!earlierExit(timeOfSighting, value)) setExitNextDay(false); }} />
       {entryKind !== "sighting" && canConfirmOvernight && <label className="toggle wide">
@@ -206,26 +289,39 @@ export default function RideDialog({ logger, journalId: initialJournal, entry, i
       </label>}
       {entryKind !== "sighting" && exitNextDay && !canConfirmOvernight && <p className="wide muted small">This entry is marked overnight. Check both times to include it in duration totals.</p>}
       {entryKind !== "sighting" && duration && <p role="status" className="wide ride-duration">Duration · {duration}</p>}
-      <StationField networkId={networkId} transportMode={mode} endpoint="exit" lineNumber={lineNumber}
-        preferredVariantId={boardingStation?.routeVariantId ?? undefined} boardingStation={boardingStation} value={exitStation} onChange={(value) => { setExitStation(value); setExitTouched(true); }} />
+      {showJourney && <StationField networkId={networkId} transportMode={mode} endpoint="exit" lineNumber={lineNumber}
+        preferredVariantId={boardingStation?.routeVariantId ?? undefined} boardingStation={boardingStation} value={exitStation} onChange={(value) => { setExitStation(value); setExitTouched(true); }} />}
       </>}
       {(boardingStation || exitStation) && <p className="wide muted small">Stations stay private and are kept when you change the line. Check the selected route or use All stations for detours.</p>}
       {reversed && <p className="wide notice warning">Exit appears before boarding in the unverified route order. Save to keep this order for a diversion or data error.</p>}
     </div>
   </details>;
 
-  return <Modal eyebrow={"Logbook · " + detail} title={editing ? "Edit entry" : "Log a journey"}
+  return <Modal eyebrow={"Logbook · " + detail} title={editing ? "Edit " + savedKind : "Log entry"}
     subtitle={legacyRail ? undefined : missing} onClose={onClose}
-    footer={<><button type="button" className="button button-ghost" onClick={onClose}>Cancel</button>
+    footer={<>
+      {editing && <button type="button" className="ride-delete" disabled={saving} aria-label={"Delete " + savedKind} onClick={() => setConfirmDelete(true)}>
+        <Icon name="trash" size={17}/> Delete
+      </button>}
+      <button type="button" className="button button-ghost" onClick={onClose} disabled={saving}>Cancel</button>
       <button type="submit" form="ride-form" className="button button-primary" disabled={cannotSave}>{editing ? "Save" : entryKind === "sighting" ? "Log sighting" : entryKind === "ride" ? "Log ride" : "Log entry"}</button></>}>
     <form id="ride-form" className="form-grid" data-log-detail={detail} onSubmit={submit}>
+      <fieldset className="entry-kinds wide">
+        <legend className="sr-only">Entry type</legend>
+        {(["ride", "sighting", "unknown"] as const).map(kind => <label key={kind}>
+          <input type="radio" name="entry-kind" checked={entryKind === kind} onChange={() => setKind(kind)} />
+          {kind === "unknown" ? "Unclassified" : kind === "ride" ? "Ride" : "Sighting"}
+        </label>)}
+      </fieldset>
+      {entry?.isOpen && entryKind !== "ride" && <p className="notice warning wide" role="status">
+        Saving as {entryKind === "sighting" ? "a sighting" : "unclassified"} ends the open ride without adding an exit time.
+      </p>}
       {logger.prefs.enabled.length > 1 && <label className={bg ? undefined : "wide"}>Network<select value={networkId} onChange={e => changeScope(e.target.value,e.target.value === BG ? logger.prefs.preferredMode : "bus")}>
         {logger.prefs.enabled.map(n => <option key={n} value={n}>{cityName(n)}</option>)}
       </select></label>}
       {bg && <label className={logger.prefs.enabled.length > 1 ? undefined : "wide"}>Transport mode<select value={mode} onChange={e => changeScope(networkId,e.target.value)}>
         {modes.map(([id,label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>}
-      {showGarage && garageField}
       {rail ? <label className={showGarage ? undefined : "wide"}>Rail corridor<select value={lineNumber} onChange={e => pickLine(e.target.value)}>
         <option value="">Unknown</option>
         {lineNumber && !lineOptions.some(l => l.number === lineNumber) && <option>{lineNumber}</option>}
@@ -233,7 +329,7 @@ export default function RideDialog({ logger, journalId: initialJournal, entry, i
       </select></label> : <label className={showGarage ? undefined : "wide"}>Line
         <input value={lineNumber} list="line-numbers" maxLength={50} autoComplete="off" placeholder="Line number" onChange={(e) => pickLine(e.target.value)} />
       </label>}
-      {boardNearLine && boardingField}
+      {showGarage && garageField}
       {openEligible && <label className="toggle wide">
         <input type="checkbox" aria-label="Keep log open" checked={keepOpen} onChange={e => setKeepOpen(e.target.checked)} />
         <span>Keep log open<small className="muted">Boarded at {timeOfSighting}. Close from Overview or Logbook when you get off.</small></span>
@@ -266,16 +362,7 @@ export default function RideDialog({ logger, journalId: initialJournal, entry, i
             onClick={() => setSize(undefined)} aria-label="Reset size to suggestion">Use suggested size · {automaticSize}</button>}
         </div>}
       </div>
-      <label>Date
-        <input type="date" required value={dateOfSighting} max="2100-12-31" onChange={(e) => setDate(e.target.value)} />
-      </label>
-      <label>Entry type
-        <select value={entryKind} onChange={(e) => setKind(e.target.value as EntryKind)}>
-          <option value="ride">Ride</option>
-          <option value="sighting">Sighting</option>
-          <option value="unknown">Unclassified</option>
-        </select>
-      </label>
+      {boardNearLine && boardingField}
       {targets.length > 1 && <label className="wide">Collection
         <select value={journalId} onChange={(e) => setJournalId(e.target.value)}>{targets.map((j) => <option key={j.id} value={j.id}>{j.name}</option>)}</select>
       </label>}
@@ -286,7 +373,6 @@ export default function RideDialog({ logger, journalId: initialJournal, entry, i
       <datalist id="line-numbers">{lineOptions.map((o) => <option key={`${o.number}-${o.title}`} value={o.number}>{o.title}</option>)}</datalist>
       <datalist id="line-titles">{lineOptions.map((o) => <option key={`${o.number}-${o.title}`} value={o.title}>{o.number}</option>)}</datalist>
       <datalist id="bus-models">{busModels.map((m) => <option key={m} value={m} />)}</datalist>
-      {editing && <button type="button" className="text-button danger wide" onClick={() => setConfirmDelete(true)}>Delete entry</button>}
     </form>
   </Modal>;
 }

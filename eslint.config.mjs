@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "pocketbase/**",
+    "prototype/**",
+    "transit/**",
   ]),
   eslint.configs.recommended,
   ...tseslint.configs.recommended,

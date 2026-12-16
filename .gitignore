@@ -8,6 +8,11 @@
 *.key
 *.p12
 *.pfx
+*.p8
+*.jks
+*.keystore
+*.mobileprovision
+*.cer
 
 # Package managers
 node_modules/
@@ -36,20 +41,59 @@ next-env.d.ts
 /pocketbase/pocketbase
 /pocketbase/pocketbase.exe
 pb_data/
+pb_types/
+/pocketbase/*.zip
+/pocketbase/*.tar.gz
+/pocketbase/backup/
+*.env.local
 /pocketbase/backups/
 *.sqlite*
 *.db
 *.db-wal
 *.db-shm
+*.db-journal
 
 # Local tests and transit build caches
 coverage/
 playwright-report/
+blob-report/
+playwright/.cache/
+/.playwright/
 test-results/
 __pycache__/
 *.py[cod]
-/transit/belgrade/sources/*.zip
 *.log
+
+# Native projects belong in FindMyBusApp. Keep the Next.js app/ tree visible.
+/android/
+/ios/
+/iosApp/
+/shared/
+/mobileAssets/
+/app/src/main/
+/app/src/androidTest/
+/app/src/test/java/
+/app/src/test/kotlin/
+/app/build/
+/app/proguard-rules.pro
+/gradle/
+.gradle/
+.kotlin/
+gradlew
+gradlew.bat
+gradle.properties
+*.gradle
+*.gradle.kts
+local.properties
+*.apk
+*.aab
+*.aar
+*.ipa
+*.xcarchive/
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+xcuserdata/
 
 # Workstation files
 .idea/
